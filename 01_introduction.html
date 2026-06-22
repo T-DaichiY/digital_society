@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>IB Digital Society — 01 Introduction</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#f5f7fa;--surface:#fff;--surface2:#eef1f6;--accent:#3b5bdb;--accent2:#0c8ee0;--accent3:#e03572;--accent4:#0ca678;--text:#1a1a2e;--muted:#5c6880;--border:#dce1ec;--shadow:rgba(59,91,219,0.12);}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+nav{position:sticky;top:0;z-index:100;background:rgba(245,247,250,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:.7rem 2rem;}
+.nav-brand{font-weight:800;font-size:.95rem;color:var(--accent);}
+.nav-links{display:flex;gap:1.2rem;flex-wrap:wrap;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);}
+.page-hero{padding:3.5rem 1.5rem 2rem;background:linear-gradient(155deg,#eef2ff,#f5f7fa 60%,#e0f2fe);text-align:center;}
+.eyebrow{font-size:.73rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);display:inline-block;margin-bottom:.7rem;}
+h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:.8rem;}
+.grad{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-lead{color:#5c6880;max-width:640px;margin:0 auto;font-size:1rem;}
+.sec{max-width:1000px;margin:0 auto;padding:3rem 1.5rem;}
+.sec-title{font-size:1.6rem;font-weight:800;margin-bottom:.5rem;}
+.sec-sub{color:#5c6880;margin-bottom:2rem;font-size:.93rem;}
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:1rem;padding:1.8rem;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+@media(max-width:700px){.two-col{grid-template-columns:1fr;}}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+@media(max-width:700px){.three-col{grid-template-columns:1fr;}}
+.divider{height:1px;background:var(--border);margin:0 1.5rem;}
+.term-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;}
+.term-card{background:var(--surface);border:1.5px solid var(--border);border-radius:.9rem;padding:1.3rem;}
+.term-card h4{font-size:.92rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;}
+.term-card p{font-size:.82rem;color:var(--muted);}
+.wave-wrap{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1.5rem;display:flex;flex-direction:column;align-items:center;gap:.7rem;}
+.milestone-bar{position:relative;padding:2rem 0 1rem;}
+.m-line{height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3),var(--accent4));border-radius:4px;margin-top:2.8rem;}
+.m-items{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;}
+.m-item{text-align:center;flex:1;min-width:80px;}
+.m-year{font-size:.73rem;font-weight:800;color:var(--accent);display:block;}
+.m-label{font-size:.71rem;color:var(--muted);display:block;margin-top:.2rem;}
+.m-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);margin:.35rem auto;border:2px solid var(--bg);}
+.info-box{background:#eef2ff;border:1px solid #c5d0f8;border-radius:.8rem;padding:1rem 1.3rem;font-size:.87rem;color:var(--text);}
+.info-box strong{color:var(--accent);}
+.warn-box{background:#fff7ed;border:1px solid #fed7aa;border-radius:.8rem;padding:1rem 1.3rem;font-size:.87rem;color:#7c3003;}
+.comp-table{width:100%;border-collapse:collapse;font-size:.85rem;}
+.comp-table th{background:rgba(255,255,255,0.05);padding:.75rem 1rem;text-align:left;font-weight:700;border-bottom:2px solid rgba(255,255,255,0.1);}
+.comp-table td{padding:.7rem 1rem;border-bottom:1px solid var(--border);vertical-align:top;}
+.comp-table tr:last-child td{border-bottom:none;}
+ul.check-list{list-style:none;display:flex;flex-direction:column;gap:.45rem;}
+ul.check-list li{display:flex;gap:.6rem;font-size:.87rem;color:#5c6880;}
+ul.check-list li::before{content:'✓';color:var(--accent4);font-weight:800;flex-shrink:0;}
+
+/* ========================================
+   1. DEFINITION ANIMATED DIAGRAM
+   Floating orbiting concept nodes
+   ======================================== */
+.def-diagram-wrap{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:1rem;padding:1.5rem;
+  display:flex;flex-direction:column;align-items:center;
+  overflow:hidden;position:relative;
+}
+.def-orbit-container{
+  position:relative;width:280px;height:280px;
+  flex-shrink:0;
+}
+/* Centre node */
+.def-center{
+  position:absolute;inset:0;margin:auto;
+  width:86px;height:86px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),#5c7cfa);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;font-size:.72rem;font-weight:800;text-align:center;line-height:1.3;
+  box-shadow:0 4px 24px var(--shadow);
+  z-index:3;
+  animation:pulse-center 3s ease-in-out infinite;
+}
+@keyframes pulse-center{
+  0%,100%{box-shadow:0 4px 24px var(--shadow),0 0 0 0 rgba(59,91,219,.25);}
+  50%{box-shadow:0 4px 24px var(--shadow),0 0 0 14px rgba(59,91,219,0);}
+}
+/* Orbit rings */
+.def-ring{
+  position:absolute;inset:0;margin:auto;
+  border-radius:50%;border:1px dashed rgba(59,91,219,.18);
+}
+.def-ring-1{width:160px;height:160px;animation:spin-slow 18s linear infinite;}
+.def-ring-2{width:240px;height:240px;animation:spin-slow 26s linear infinite reverse;}
+@keyframes spin-slow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+/* Satellite nodes */
+.def-node{
+  position:absolute;transform-origin:center;
+  display:flex;flex-direction:column;align-items:center;gap:.18rem;
+  text-align:center;
+}
+.def-node .dn-pill{
+  background:var(--surface2);border:1.5px solid var(--border);
+  border-radius:2rem;padding:.22rem .75rem;font-size:.68rem;font-weight:700;
+  color:var(--text);white-space:nowrap;
+  box-shadow:0 2px 8px rgba(0,0,0,.06);
+  transition:transform .2s,border-color .2s;
+}
+.def-node:hover .dn-pill{transform:scale(1.1);border-color:var(--accent);}
+.def-node .dn-sub{font-size:.6rem;color:var(--muted);max-width:72px;line-height:1.25;}
+/* Position each of the 6 nodes around the 240px orbit */
+/* Angles: 0°(top), 60°, 120°, 180°, 240°, 300° */
+.dn-0{left:50%;top:2px;transform:translateX(-50%);}
+.dn-1{right:8px;top:22%;}
+.dn-2{right:8px;bottom:22%;}
+.dn-3{left:50%;bottom:2px;transform:translateX(-50%);}
+.dn-4{left:8px;bottom:22%;}
+.dn-5{left:8px;top:22%;}
+/* Pill colours */
+.dn-0 .dn-pill{background:#eef2ff;border-color:#c5d0f8;color:var(--accent);}
+.dn-1 .dn-pill{background:#e0f2fe;border-color:#bae6fd;color:#0369a1;}
+.dn-2 .dn-pill{background:#dcfce7;border-color:#bbf7d0;color:#166534;}
+.dn-3 .dn-pill{background:#fce7f3;border-color:#fbcfe8;color:#9d174d;}
+.dn-4 .dn-pill{background:#fff7ed;border-color:#fed7aa;color:#9a3412;}
+.dn-5 .dn-pill{background:#f3e8ff;border-color:#e9d5ff;color:#6b21a8;}
+
+/* ========================================
+   3. CHARACTERISTICS — ANIMATED CARDS
+   ======================================== */
+.char-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;}
+.char-card{
+  background:var(--surface);border:1.5px solid var(--border);border-radius:1rem;
+  padding:1.5rem;overflow:hidden;position:relative;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  cursor:default;
+}
+.char-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 8px 28px var(--shadow);}
+/* Coloured top accent bar that grows on hover */
+.char-card::before{
+  content:'';position:absolute;top:0;left:0;height:3px;width:0;
+  background:var(--cbar-color,var(--accent));
+  border-radius:1rem 1rem 0 0;
+  transition:width .55s ease;
+}
+.char-card:hover::before{width:100%;}
+/* SVG mini illustration area */
+.char-visual{
+  width:100%;height:70px;margin-bottom:.9rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.char-card h4{font-size:1rem;font-weight:800;margin-bottom:.35rem;display:flex;align-items:center;gap:.5rem;}
+.char-card p{font-size:.83rem;color:var(--muted);}
+.char-stat-badge{
+  display:inline-block;margin-top:.7rem;font-size:.74rem;font-weight:700;
+  padding:.2rem .75rem;border-radius:2rem;
+  background:#eef2ff;color:var(--accent);border:1px solid #c5d0f8;
+}
+/* Count-up in char cards */
+.char-count{font-weight:800;color:var(--accent);}
+
+/* Progress ring animation */
+@keyframes ring-fill{from{stroke-dashoffset:282;}to{stroke-dashoffset:var(--target-offset);}}
+.ring-animate{animation:ring-fill 1.8s cubic-bezier(.4,0,.2,1) forwards;}
+
+/* ========================================
+   REVEAL
+   ======================================== */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s,transform .55s;}
+.reveal.vis{opacity:1;transform:none;}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}
+
+footer{text-align:center;padding:2rem 1.5rem;border-top:1px solid var(--border);color:var(--muted);font-size:.79rem;margin-top:2rem;}
+.nav-bottom{display:flex;justify-content:space-between;max-width:1000px;margin:0 auto;padding:1.5rem;}
+.btn-nav{background:var(--surface);border:1.5px solid var(--border);border-radius:.6rem;padding:.5rem 1.2rem;font-size:.82rem;font-weight:700;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.4rem;transition:background .2s;}
+.btn-nav:hover{background:var(--surface2);}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">🌐 IB Digital Society</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="01_introduction.html" class="active">01 Intro</a>
+    <a href="02_framework.html">02 Framework</a>
+    <a href="03_concepts.html">03 Concepts</a>
+    <a href="04_content_topics.html">04 Content</a>
+    <a href="05_contexts.html">05 Contexts</a>
+    <a href="06_assessment.html">06 Assessment</a>
+    <a href="07_ai_impact.html">07 AI Impact</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="eyebrow">Topic 1.1 — Introduction</div>
+  <h1>What is <span class="grad">Digital Society?</span></h1>
+  <p class="hero-lead">A contested term, a lived reality, and the starting point for all your inquiries in this course.</p>
+</div>
+
+<!-- ═══════════════════════════════════
+     SECTION 1 — DEFINING THE TERM
+     + ANIMATED ORBIT DIAGRAM
+     ═══════════════════════════════════ -->
+<section class="sec">
+  <h2 class="sec-title reveal">Defining "Digital Society"</h2>
+  <p class="sec-sub reveal d1">Before we can study digital society, we need to question the phrase itself.</p>
+
+  <div class="two-col">
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+      <div class="card reveal d1">
+        <h3 style="color:var(--accent);font-size:1rem;margin-bottom:.8rem;">📌 The IB Definition</h3>
+        <p style="font-size:.88rem;color:var(--muted);margin-bottom:1rem;">"Digital society" is a <strong style="color:var(--text);">contested term</strong> used to describe contemporary life shaped by digital systems. The IB keeps the definition intentionally open — different scholars, governments and communities define it differently.</p>
+        <div class="info-box">💡 <strong>Key insight:</strong> There may not be <em>one</em> digital society — there could be many, shaped by culture, geography, access and power.</div>
+      </div>
+      <div class="card reveal d2">
+        <h3 style="color:var(--accent2);font-size:1rem;margin-bottom:.8rem;">🤔 Why is it "contested"?</h3>
+        <ul class="check-list">
+          <li>Not everyone has equal access to digital systems (digital divide)</li>
+          <li>Different cultures experience digitalization differently</li>
+          <li>The same technology has opposite effects in different places</li>
+          <li>Some communities are partly or fully excluded</li>
+          <li>Power shapes who defines the term in the first place</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ✨ ANIMATED ORBIT DIAGRAM -->
+    <div class="def-diagram-wrap reveal d2">
+      <p style="font-size:.78rem;color:var(--muted);text-align:center;margin-bottom:.8rem;">Key ideas orbiting "Digital Society"</p>
+      <div class="def-orbit-container">
+        <!-- Rings -->
+        <div class="def-ring def-ring-1"></div>
+        <div class="def-ring def-ring-2"></div>
+        <!-- Centre -->
+        <div class="def-center">Digital<br>Society</div>
+        <!-- 6 satellite nodes -->
+        <div class="def-node dn-0">
+          <span class="dn-pill">🔗 Connected</span>
+          <span class="dn-sub">5.4B internet users</span>
+        </div>
+        <div class="def-node dn-1">
+          <span class="dn-pill">💡 Contested</span>
+          <span class="dn-sub">No single meaning</span>
+        </div>
+        <div class="def-node dn-2">
+          <span class="dn-pill">🤖 AI-Driven</span>
+          <span class="dn-sub">Algorithmic life</span>
+        </div>
+        <div class="def-node dn-3">
+          <span class="dn-pill">⚖️ Unequal</span>
+          <span class="dn-sub">Digital divide</span>
+        </div>
+        <div class="def-node dn-4">
+          <span class="dn-pill">🌐 Global</span>
+          <span class="dn-sub">Borderless data</span>
+        </div>
+        <div class="def-node dn-5">
+          <span class="dn-pill">🔄 Changing</span>
+          <span class="dn-sub">Always evolving</span>
+        </div>
+      </div>
+      <p style="font-size:.74rem;color:var(--muted);text-align:center;margin-top:.5rem;">Hover any node to highlight it</p>
+    </div>
+  </div>
+
+  <!-- Related Terms -->
+  <div style="margin-top:1.5rem;" class="reveal">
+    <div class="card">
+      <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem;color:var(--accent3);">🔄 Related Terms You Should Know</h3>
+      <div class="term-grid">
+        <div class="term-card"><h4>Information Age</h4><p>The era from ~1970s onward where information — not physical goods — became the primary economic resource. Driven by computing and the internet.</p></div>
+        <div class="term-card"><h4>Fourth Industrial Revolution</h4><p>Klaus Schwab's term for the current wave of technology (AI, robotics, IoT) that blurs physical, digital and biological boundaries.</p></div>
+        <div class="term-card"><h4>Network Society</h4><p>Manuel Castells' theory: modern society is organized around digital networks, not nations or traditional institutions.</p></div>
+        <div class="term-card"><h4>Digitalization</h4><p>Using digital technology to transform how processes and society work — broader than simply "digitizing" a document.</p></div>
+        <div class="term-card"><h4>Digital Divide</h4><p>The gap between those with meaningful access to digital technology and those without — across countries, genders, incomes and generations.</p></div>
+        <div class="term-card"><h4>Digital Native / Immigrant</h4><p>A generational metaphor: "natives" grew up with digital tech; "immigrants" adapted later. Widely debated — being young ≠ being digitally literate.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════
+     SECTION 2 — ANALOGUE VS DIGITAL
+     ═══════════════════════════════════ -->
+<section class="sec">
+  <h2 class="sec-title reveal">Analogue vs Digital: The Foundation</h2>
+  <p class="sec-sub reveal d1">Understanding the difference is fundamental — everything digital traces back to this distinction.</p>
+  <div class="two-col reveal d1">
+    <div class="wave-wrap">
+      <svg viewBox="0 0 300 90" width="100%" height="90">
+        <path d="M0 45 Q37 5 75 45 Q113 85 150 45 Q187 5 225 45 Q263 85 300 45" fill="none" stroke="#e03572" stroke-width="2.5"/>
+        <text x="150" y="82" text-anchor="middle" font-size="11" fill="#64748b">Analogue — continuous, infinite values</text>
+      </svg>
+      <div style="font-size:.82rem;color:var(--muted);text-align:center;max-width:280px;">A vinyl record, thermometer, or analogue clock captures a <strong style="color:var(--text);">continuous flow</strong> of information.</div>
+    </div>
+    <div class="wave-wrap">
+      <svg viewBox="0 0 300 90" width="100%" height="90">
+        <polyline points="0,75 0,20 60,20 60,75 120,75 120,20 180,20 180,75 240,75 240,20 300,20 300,75" fill="none" stroke="#3b5bdb" stroke-width="2.5"/>
+        <text x="150" y="82" text-anchor="middle" font-size="11" fill="#64748b">Digital — discrete steps, 0s &amp; 1s</text>
+      </svg>
+      <div style="font-size:.82rem;color:var(--muted);text-align:center;max-width:280px;">A digital file stores only <strong style="color:var(--text);">defined values</strong> — sampled and approximated.</div>
+    </div>
+  </div>
+  <div class="card reveal" style="margin-top:1.5rem;">
+    <h3 style="font-size:.95rem;margin-bottom:1rem;color:var(--accent2);">📊 Side-by-Side Comparison</h3>
+    <table class="comp-table">
+      <thead><tr><th>Property</th><th>Analogue</th><th>Digital</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600;">Signal type</td><td>Continuous wave</td><td>Discrete steps (bits)</td></tr>
+        <tr><td style="font-weight:600;">Examples</td><td>Vinyl, film photos, mercury thermometers, radio</td><td>MP3, JPEG, digital sensors, Wi-Fi</td></tr>
+        <tr><td style="font-weight:600;">Copy quality</td><td>Degrades each copy</td><td>Perfect copies — no loss</td></tr>
+        <tr><td style="font-weight:600;">Noise resistance</td><td>Vulnerable to interference</td><td>Errors detected &amp; corrected</td></tr>
+        <tr><td style="font-weight:600;">Processing</td><td>Limited by physical hardware</td><td>Instant transform &amp; transmit</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="three-col" style="margin-top:1.3rem;">
+    <div class="info-box reveal"><strong>Digitization</strong> — Converting analogue content into digital format. One-time process.</div>
+    <div class="info-box reveal d1"><strong>Digitalization</strong> — Using digital tech to transform how things work (e.g., online banking).</div>
+    <div class="info-box reveal d2"><strong>Digital Transformation</strong> — Fundamental rethinking of a whole organization or society around digital systems.</div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════
+     SECTION 3 — MILESTONES
+     ═══════════════════════════════════ -->
+<section class="sec">
+  <h2 class="sec-title reveal">Key Milestones in Computing</h2>
+  <p class="sec-sub reveal d1">Digital society didn't appear overnight — it emerged from decades of invention, failure, and breakthrough.</p>
+  <div class="milestone-bar reveal">
+    <div class="m-items">
+      <div class="m-item"><span class="m-year">1940s</span><div class="m-dot" style="background:#3b5bdb;"></div><span class="m-label">ENIAC — first general-purpose computer</span></div>
+      <div class="m-item"><span class="m-year">1960s</span><div class="m-dot" style="background:#0c8ee0;"></div><span class="m-label">Integrated circuit; ARPANET</span></div>
+      <div class="m-item"><span class="m-year">1970s</span><div class="m-dot" style="background:#f472b6;"></div><span class="m-label">Microprocessor; personal computers</span></div>
+      <div class="m-item"><span class="m-year">1980s</span><div class="m-dot" style="background:#0ca678;"></div><span class="m-label">Apple Mac, IBM PC; GUI</span></div>
+      <div class="m-item"><span class="m-year">1990s</span><div class="m-dot" style="background:#d97706;"></div><span class="m-label">World Wide Web; browsers; email</span></div>
+      <div class="m-item"><span class="m-year">2000s</span><div class="m-dot" style="background:#7c3aed;"></div><span class="m-label">Social media; smartphones</span></div>
+      <div class="m-item"><span class="m-year">2010s</span><div class="m-dot" style="background:#f472b6;"></div><span class="m-label">Cloud; big data; deep learning</span></div>
+      <div class="m-item"><span class="m-year">2020s</span><div class="m-dot" style="background:#3b5bdb;"></div><span class="m-label">Generative AI; LLMs; quantum prototypes</span></div>
+    </div>
+    <div class="m-line"></div>
+  </div>
+  <div class="card reveal" style="margin-top:1.5rem;">
+    <h3 style="font-size:.95rem;margin-bottom:1rem;color:var(--accent);">📐 Moore's Law — A Driving Force</h3>
+    <div class="two-col">
+      <div>
+        <p style="font-size:.87rem;color:var(--muted);margin-bottom:.8rem;">In 1965, Gordon Moore observed that transistor counts doubled roughly every two years while cost halved. This drove exponential growth in computing power for over 50 years.</p>
+        <ul class="check-list" style="margin-top:.5rem;">
+          <li>1971: Intel 4004 — ~2,300 transistors</li>
+          <li>2023: Apple M2 Ultra — ~134 billion transistors</li>
+          <li>Moore's Law is now slowing — physical limits of silicon</li>
+          <li>New approaches: 3D chips, quantum computing, neuromorphic chips</li>
+        </ul>
+      </div>
+      <div>
+        <svg viewBox="0 0 260 170" width="100%" height="170">
+          <defs><marker id="arw" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#64748b"/></marker></defs>
+          <line x1="30" y1="140" x2="250" y2="140" stroke:"#64748b" stroke-width="1.5" marker-end="url(#arw)"/>
+          <line x1="30" y1="140" x2="30" y2="15" stroke:"#64748b" stroke-width="1.5" marker-end="url(#arw)"/>
+          <text x="140" y="158" text-anchor="middle" font-size="9" fill="#64748b">Year →</text>
+          <polyline points="40,138 75,128 110,115 145,95 180,65 215,28" fill="none" stroke="#3b5bdb" stroke-width="2.5"/>
+          <circle cx="40" cy="138" r="3.5" fill="#3b5bdb"/><circle cx="75" cy="128" r="3.5" fill="#3b5bdb"/>
+          <circle cx="110" cy="115" r="3.5" fill="#3b5bdb"/><circle cx="145" cy="95" r="3.5" fill="#3b5bdb"/>
+          <circle cx="180" cy="65" r="3.5" fill="#3b5bdb"/><circle cx="215" cy="28" r="3.5" fill="#e03572"/>
+          <text x="220" y="26" font-size="8" fill="#e03572">2023</text>
+        </svg>
+        <p style="font-size:.77rem;color:var(--muted);text-align:center;">Exponential transistor growth (log scale)</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════
+     SECTION 4 — CHARACTERISTICS
+     ANIMATED CARDS WITH SVG MINI-VIZ
+     ═══════════════════════════════════ -->
+<section class="sec">
+  <h2 class="sec-title reveal">Characteristics of Digital Society</h2>
+  <p class="sec-sub reveal d1">What makes our era distinctly "digital"? Six defining features — each with an animated visual.</p>
+
+  <div class="char-grid">
+
+    <!-- 1. CONNECTIVITY -->
+    <div class="char-card reveal" style="--cbar-color:#3b5bdb;">
+      <div class="char-visual">
+        <!-- Animated network nodes -->
+        <svg viewBox="0 0 220 68" width="220" height="68" id="conn-svg">
+          <g id="conn-lines" opacity="0.35">
+            <line x1="30" y1="34" x2="80" y2="17" stroke="#3b5bdb" stroke-width="1.2"/>
+            <line x1="30" y1="34" x2="80" y2="51" stroke="#3b5bdb" stroke-width="1.2"/>
+            <line x1="80" y1="17" x2="130" y2="34" stroke="#3b5bdb" stroke-width="1.2"/>
+            <line x1="80" y1="51" x2="130" y2="34" stroke="#3b5bdb" stroke-width="1.2"/>
+            <line x1="130" y1="34" x2="180" y2="17" stroke="#3b5bdb" stroke-width="1.2"/>
+            <line x1="130" y1="34" x2="180" y2="51" stroke="#3b5bdb" stroke-width="1.2"/>
+            <line x1="80" y1="17" x2="180" y2="17" stroke="#3b5bdb" stroke-width="1.2" stroke-dasharray="4,3"/>
+          </g>
+          <circle cx="30" cy="34" r="8" fill="rgba(59,91,219,0.12)" stroke="#3b5bdb" stroke-width="1.8">
+            <animate attributeName="r" values="8;11;8" dur="2.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="80" cy="17" r="7" fill="rgba(59,91,219,0.12)" stroke="#3b5bdb" stroke-width="1.5"/>
+          <circle cx="80" cy="51" r="7" fill="rgba(59,91,219,0.12)" stroke="#3b5bdb" stroke-width="1.5"/>
+          <circle cx="130" cy="34" r="9" fill="rgba(59,91,219,0.15)" stroke="#3b5bdb" stroke-width="2">
+            <animate attributeName="r" values="9;12;9" dur="2.8s" repeatCount="indefinite" begin="0.5s"/>
+          </circle>
+          <circle cx="180" cy="17" r="7" fill="rgba(59,91,219,0.12)" stroke="#3b5bdb" stroke-width="1.5"/>
+          <circle cx="180" cy="51" r="7" fill="rgba(59,91,219,0.12)" stroke="#3b5bdb" stroke-width="1.5"/>
+          <!-- Travelling packet -->
+          <circle r="3.5" fill="#3b5bdb" opacity="0.9">
+            <animateMotion dur="2.5s" repeatCount="indefinite" path="M30,34 L80,17 L130,34 L180,17"/>
+          </circle>
+        </svg>
+      </div>
+      <h4>🔗 Connectivity</h4>
+      <p>Nearly <strong class="char-count" data-target="5.4" data-dec="1">0</strong>B people are online (2024). Every connected device is both a receiver and sender of information.</p>
+      <span class="char-stat-badge">67% of the world population</span>
+    </div>
+
+    <!-- 2. SPEED -->
+    <div class="char-card reveal d1" style="--cbar-color:#0c8ee0;">
+      <div class="char-visual">
+        <svg viewBox="0 0 220 68" width="220" height="68">
+          <!-- Speed meter arc -->
+          <path d="M 40 55 A 55 55 0 0 1 180 55" fill="none" stroke="#e0f2fe" stroke-width="10" stroke-linecap="round"/>
+          <path d="M 40 55 A 55 55 0 0 1 180 55" fill="none" stroke="#0c8ee0" stroke-width="10" stroke-linecap="round"
+            stroke-dasharray="172" stroke-dashoffset="172">
+            <animate attributeName="stroke-dashoffset" from="172" to="10" dur="1.8s" begin="0.3s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
+          </path>
+          <!-- Needle -->
+          <line x1="110" y1="55" x2="110" y2="18" stroke="#0c8ee0" stroke-width="2.5" stroke-linecap="round" transform-origin="110 55">
+            <animateTransform attributeName="transform" type="rotate" from="-80 110 55" to="80 110 55" dur="1.8s" begin="0.3s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
+          </line>
+          <circle cx="110" cy="55" r="5" fill="#0c8ee0"/>
+          <text x="110" y="47" text-anchor="middle" font-size="8" fill="#0369a1" font-weight="700">FAST</text>
+          <text x="35" y="64" font-size="8" fill="#64748b">Slow</text>
+          <text x="170" y="64" font-size="8" fill="#64748b">Fast</text>
+        </svg>
+      </div>
+      <h4>⚡ Speed</h4>
+      <p>Information travels near the speed of light. A tweet reaches the other side of the planet in under <strong>1 second</strong>. Reactions are instantaneous.</p>
+      <span class="char-stat-badge" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd;">~1ms trans-oceanic fiber</span>
+    </div>
+
+    <!-- 3. DATA AT SCALE -->
+    <div class="char-card reveal d2" style="--cbar-color:#0ca678;">
+      <div class="char-visual">
+        <!-- Animated bar chart - data growing -->
+        <svg viewBox="0 0 220 68" width="220" height="68">
+          <rect x="20" y="55" width="22" height="8" rx="2" fill="#0ca678" opacity="0.3"/>
+          <rect x="50" y="45" width="22" height="18" rx="2" fill="#0ca678" opacity="0.45"/>
+          <rect x="80" y="32" width="22" height="31" rx="2" fill="#0ca678" opacity="0.6">
+            <animate attributeName="height" from="5" to="31" dur="1.4s" fill="freeze"/>
+            <animate attributeName="y" from="58" to="32" dur="1.4s" fill="freeze"/>
+          </rect>
+          <rect x="110" y="18" width="22" height="45" rx="2" fill="#0ca678" opacity="0.75">
+            <animate attributeName="height" from="5" to="45" dur="1.5s" begin=".1s" fill="freeze"/>
+            <animate attributeName="y" from="58" to="18" dur="1.5s" begin=".1s" fill="freeze"/>
+          </rect>
+          <rect x="140" y="8" width="22" height="55" rx="2" fill="#0ca678" opacity="0.9">
+            <animate attributeName="height" from="5" to="55" dur="1.6s" begin=".2s" fill="freeze"/>
+            <animate attributeName="y" from="58" to="8" dur="1.6s" begin=".2s" fill="freeze"/>
+          </rect>
+          <text x="21" y="52" font-size="7" fill="#64748b">2000</text>
+          <text x="81" y="28" font-size="7" fill="#64748b">2010</text>
+          <text x="141" y="5" font-size="7.5" fill="#0ca678" font-weight="700">NOW</text>
+          <text x="185" y="35" font-size="8.5" fill="#0ca678" font-weight="800">2.5QB</text>
+          <text x="185" y="46" font-size="7" fill="#64748b">per day</text>
+        </svg>
+      </div>
+      <h4>📊 Data at Scale</h4>
+      <p>We generate <strong>2.5 quintillion bytes</strong> of data every day. Big data enables prediction, personalization — and surveillance.</p>
+      <span class="char-stat-badge" style="background:#dcfce7;color:#166534;border-color:#bbf7d0;">90% of data created in last 2 years</span>
+    </div>
+
+    <!-- 4. PARTICIPATION -->
+    <div class="char-card reveal" style="--cbar-color:#f472b6;">
+      <div class="char-visual">
+        <!-- People icons fading in -->
+        <svg viewBox="0 0 220 68" width="220" height="68">
+          <!-- Row of people icons with staggered fade-in -->
+          <g>
+            <circle cx="25" cy="22" r="9" fill="rgba(224,53,114,0.15)" stroke="#e03572" stroke-width="1.5">
+              <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="0s" fill="freeze"/>
+            </circle>
+            <rect x="16" y="36" width="18" height="22" rx="5" fill="rgba(224,53,114,0.12)" stroke="#e03572" stroke-width="1.5">
+              <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="0s" fill="freeze"/>
+            </rect>
+          </g>
+          <g>
+            <circle cx="60" cy="22" r="9" fill="rgba(224,53,114,0.15)" stroke="#e03572" stroke-width="1.5">
+              <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="0.2s" fill="freeze"/>
+            </circle>
+            <rect x="51" y="36" width="18" height="22" rx="5" fill="rgba(224,53,114,0.12)" stroke="#e03572" stroke-width="1.5">
+              <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="0.2s" fill="freeze"/>
+            </rect>
+          </g>
+          <g>
+            <circle cx="95" cy="22" r="9" fill="rgba(224,53,114,0.15)" stroke="#e03572" stroke-width="1.5">
+              <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="0.4s" fill="freeze"/>
+            </circle>
+            <rect x="86" y="36" width="18" height="22" rx="5" fill="rgba(224,53,114,0.12)" stroke="#e03572" stroke-width="1.5">
+              <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="0.4s" fill="freeze"/>
+            </rect>
+          </g>
+          <g>
+            <circle cx="130" cy="22" r="9" fill="rgba(224,53,114,0.15)" stroke="#e03572" stroke-width="1.5">
+              <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="0.6s" fill="freeze"/>
+            </circle>
+            <rect x="121" y="36" width="18" height="22" rx="5" fill="rgba(224,53,114,0.12)" stroke="#e03572" stroke-width="1.5">
+              <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="0.6s" fill="freeze"/>
+            </rect>
+          </g>
+          <!-- Speech bubble fading in -->
+          <rect x="150" y="12" width="58" height="26" rx="6" fill="rgba(224,53,114,0.12)" stroke="#e03572" stroke-width="1.2" opacity="0">
+            <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="1s" fill="freeze"/>
+          </rect>
+          <text x="179" y="28" text-anchor="middle" font-size="9" fill="#e03572" font-weight="700" opacity="0">
+            <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="1s" fill="freeze"/>
+            📢 Publisher
+          </text>
+          <line x1="150" y1="30" x2="148" y2="36" stroke="#e03572" stroke-width="1.2" opacity="0">
+            <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="1s" fill="freeze"/>
+          </line>
+        </svg>
+      </div>
+      <h4>🤝 Participation</h4>
+      <p>Web 2.0 turned every user into a potential publisher, creator and activist. There are now over <strong>500M tweets</strong> and <strong>95M Instagram posts</strong> per day.</p>
+      <span class="char-stat-badge" style="background:#fce7f3;color:#9d174d;border-color:#fbcfe8;">Everyone is a broadcaster</span>
+    </div>
+
+    <!-- 5. CONVERGENCE -->
+    <div class="char-card reveal d1" style="--cbar-color:#d97706;">
+      <div class="char-visual">
+        <!-- Icons converging into smartphone -->
+        <svg viewBox="0 0 220 68" width="220" height="68">
+          <!-- Orbiting icons collapsing into phone -->
+          <text x="18" y="22" font-size="14" opacity="0">📷<animate attributeName="opacity" values="0;1;0.8" dur="0.5s" begin="0.2s" fill="freeze"/>
+            <animateTransform attributeName="transform" type="translate" from="0 0" to="72 10" dur="1.2s" begin="0.5s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
+          </text>
+          <text x="18" y="42" font-size="14" opacity="0">🗺️<animate attributeName="opacity" values="0;1;0.8" dur="0.5s" begin="0.3s" fill="freeze"/>
+            <animateTransform attributeName="transform" type="translate" from="0 0" to="72 0" dur="1.2s" begin="0.6s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
+          </text>
+          <text x="18" y="62" font-size="14" opacity="0">💳<animate attributeName="opacity" values="0;1;0.8" dur="0.5s" begin="0.4s" fill="freeze"/>
+            <animateTransform attributeName="transform" type="translate" from="0 0" to="72 -10" dur="1.2s" begin="0.7s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
+          </text>
+          <!-- Phone -->
+          <rect x="88" y="8" width="44" height="54" rx="7" fill="rgba(217,119,6,0.1)" stroke="#d97706" stroke-width="2"/>
+          <rect x="94" y="16" width="32" height="36" rx="3" fill="rgba(217,119,6,0.08)" stroke="#d97706" stroke-width="1"/>
+          <circle cx="110" cy="56" r="3" fill="#d97706" opacity="0.6"/>
+          <text x="110" y="38" text-anchor="middle" font-size="18">📱</text>
+          <!-- Right side labels -->
+          <text x="148" y="18" font-size="9" fill="#64748b">📞 Phone</text>
+          <text x="148" y="32" font-size="9" fill="#64748b">🎵 Music</text>
+          <text x="148" y="46" font-size="9" fill="#64748b">🌐 Browser</text>
+          <text x="148" y="60" font-size="9" fill="#64748b">💳 Wallet</text>
+        </svg>
+      </div>
+      <h4>🔄 Convergence</h4>
+      <p>Phone, camera, wallet, map, and music player now live in one device. Industries once separate — media, finance, retail — have merged into digital platforms.</p>
+      <span class="char-stat-badge" style="background:#fff7ed;color:#9a3412;border-color:#fed7aa;">One device replacing many</span>
+    </div>
+
+    <!-- 6. UNEQUAL ACCESS -->
+    <div class="char-card reveal d2" style="--cbar-color:#6b21a8;">
+      <div class="char-visual">
+        <!-- Progress bars showing access divide -->
+        <svg viewBox="0 0 220 68" width="220" height="68">
+          <text x="10" y="14" font-size="8.5" fill="#64748b">North America</text>
+          <rect x="10" y="17" width="160" height="9" rx="4" fill="rgba(59,91,219,0.12)"/>
+          <rect x="10" y="17" width="0" height="9" rx="4" fill="#3b5bdb">
+            <animate attributeName="width" from="0" to="147" dur="1.5s" begin="0.1s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
+          </rect>
+          <text x="174" y="25" font-size="8" fill="#3b5bdb" font-weight="700">92%</text>
+
+          <text x="10" y="38" font-size="8.5" fill="#64748b">Southeast Asia</text>
+          <rect x="10" y="41" width="160" height="9" rx="4" fill="rgba(59,91,219,0.12)"/>
+          <rect x="10" y="41" width="0" height="9" rx="4" fill="#a855f7">
+            <animate attributeName="width" from="0" to="98" dur="1.5s" begin="0.3s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
+          </rect>
+          <text x="174" y="49" font-size="8" fill="#a855f7" font-weight="700">61%</text>
+
+          <text x="10" y="62" font-size="8.5" fill="#64748b">Sub-Saharan Africa</text>
+          <rect x="10" y="63" width="160" height="7" rx="3" fill="rgba(59,91,219,0.12)"/>
+          <rect x="10" y="63" width="0" height="7" rx="3" fill="#c084fc">
+            <animate attributeName="width" from="0" to="38" dur="1.5s" begin="0.5s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
+          </rect>
+          <text x="174" y="69" font-size="8" fill="#c084fc" font-weight="700">24%</text>
+        </svg>
+      </div>
+      <h4>⚖️ Unequal Access</h4>
+      <p>Half the world remains effectively offline. Within connected countries, differences in devices, skills and data costs create secondary divides.</p>
+      <span class="char-stat-badge" style="background:#f3e8ff;color:#6b21a8;border-color:#e9d5ff;">2.7B still offline (2024)</span>
+    </div>
+
+  </div>
+
+  <div class="warn-box reveal" style="margin-top:1.5rem;">
+    ⚠️ <strong style="color:#fbbf24;">IB Inquiry Prompt:</strong> "The benefits of digital society are shared equally." — Is this true? Who benefits, who doesn't, and why? Which of the 7 Contexts would you use to investigate this?
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════
+     SECTION 5 — WHY THIS SUBJECT MATTERS
+     Dark panel, real-world, outside syllabus
+     ═══════════════════════════════════ -->
+
+<div style="max-width:1000px;margin:0 auto;padding:0 1.5rem 2rem;">
+  <a href="07_ai_impact.html" style="display:flex;align-items:center;gap:1rem;background:#eef2ff;border:1.5px solid #c5d0f8;border-radius:1rem;padding:1.2rem 1.5rem;text-decoration:none;transition:background .2s;" onmouseover="this.style.background='#e0e7ff'" onmouseout="this.style.background='#eef2ff'">
+    <span style="font-size:2rem;">🤖</span>
+    <div>
+      <div style="font-size:.93rem;font-weight:800;color:#3b5bdb;">Beyond the Syllabus — AI & Industry Impact</div>
+      <div style="font-size:.82rem;color:#5c6880;margin-top:.2rem;">Explore how AI and technology are changing Healthcare, Education, Finance, Law, Media and 8 more industries in depth →</div>
+    </div>
+  </a>
+</div>
+
+<div class="nav-bottom">
+  <a href="index.html" class="btn-nav">← Home</a>
+  <a href="02_framework.html" class="btn-nav">02 Framework →</a>
+</div>
+<footer><p>IB Digital Society · 01 Introduction · <a href="index.html">Back to Home</a></p></footer>
+
+<script>
+/* ---- Scroll reveal ---- */
+const obs = new IntersectionObserver(entries =>
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); }),
+  { threshold: 0.08 }
+);
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* ---- Count-up for characteristics ---- */
+function countUp(el, target, dec, dur = 1200) {
+  let s = 0, step = target / (dur / 16);
+  const iv = setInterval(() => {
+    s = Math.min(s + step, target);
+    el.textContent = s.toFixed(dec ? 1 : 0);
+    if (s >= target) clearInterval(iv);
+  }, 16);
+}
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      cObs.unobserve(e.target);
+      const el = e.target.querySelector('.char-count');
+      if (el) countUp(el, parseFloat(el.dataset.target), el.dataset.dec === '1');
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.char-card').forEach(c => cObs.observe(c));
+
+/* ---- Why section stat count-up ---- */
+let whyDone = false;
+const whyObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting && !whyDone) {
+    whyDone = true;
+    document.querySelectorAll('[data-why-target]').forEach(el => {
+      const t = parseInt(el.dataset.whyTarget);
+      const suf = el.dataset.whySuffix || '';
+      let s = 0, step = t / 60;
+      const iv = setInterval(() => {
+        s = Math.min(s + step, t);
+        el.textContent = Math.floor(s) + suf;
+        if (s >= t) clearInterval(iv);
+      }, 16);
+    });
+  }
+}, { threshold: 0.2 });
+const whyStats = document.querySelector('.why-stats');
+if (whyStats) whyObs.observe(whyStats);
+
+/* ---- Jobs bar animation on scroll ---- */
+const barObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    barObs.unobserve(entries[0].target);
+    document.querySelectorAll('.jb-fill').forEach((bar, i) => {
+      setTimeout(() => { bar.style.width = bar.dataset.width; }, i * 120);
+    });
+  }
+}, { threshold: 0.3 });
+const jobsBar = document.querySelector('.jobs-bar');
+if (jobsBar) barObs.observe(jobsBar);
+</script>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>IB Digital Society — 03 Concepts</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#f5f7fa;--surface:#fff;--surface2:#eef1f6;--accent:#3b5bdb;--accent2:#0c8ee0;--accent3:#e03572;--accent4:#0ca678;--text:#1a1a2e;--muted:#5c6880;--border:#dce1ec;--shadow:rgba(59,91,219,0.12);}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+nav{position:sticky;top:0;z-index:100;background:rgba(245,247,250,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:.7rem 2rem;}
+.nav-brand{font-weight:800;font-size:.95rem;color:var(--accent);}
+.nav-links{display:flex;gap:1.2rem;flex-wrap:wrap;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);}
+.page-hero{padding:3.5rem 1.5rem 2rem;background:linear-gradient(155deg,#eef2ff,#f5f7fa 60%,#e0f2fe);text-align:center;}
+.eyebrow{font-size:.73rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);display:inline-block;margin-bottom:.7rem;}
+h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:.8rem;}
+.grad{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-lead{color:var(--muted);max-width:640px;margin:0 auto;font-size:1rem;}
+.sec{max-width:1100px;margin:0 auto;padding:3rem 1.5rem;}
+.sec-title{font-size:1.6rem;font-weight:800;margin-bottom:.5rem;}
+.sec-sub{color:var(--muted);margin-bottom:2rem;font-size:.93rem;}
+.divider{height:1px;background:var(--border);margin:0 1.5rem;}
+.info-box{background:#eef2ff;border:1px solid #c5d0f8;border-radius:.8rem;padding:1rem 1.3rem;font-size:.87rem;color:var(--text);}
+
+/* =====================
+   HORIZONTAL EXPAND LAYOUT
+   =====================
+   Each row = concept card (left) + expandable panel (right)
+   Panel opens inline, side by side
+*/
+.concepts-list{display:flex;flex-direction:column;gap:1rem;}
+
+.concept-row{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:1rem;
+  align-items:start;
+}
+@media(max-width:720px){
+  .concept-row{grid-template-columns:1fr;} 
+}
+
+/* LEFT: concept summary card */
+.c-card{
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:1rem;
+  padding:1.4rem;
+  cursor:pointer;
+  transition:border-color .25s,box-shadow .25s,background .2s;
+  position:relative;
+  user-select:none;
+}
+.c-card:hover{border-color:var(--accent);box-shadow:0 4px 18px var(--shadow);}
+.c-card.open{border-color:var(--accent);background:#fafbff;box-shadow:0 4px 18px var(--shadow);}
+.c-card .c-top{display:flex;align-items:center;gap:.8rem;margin-bottom:.5rem;}
+.c-card .c-icon{font-size:1.8rem;flex-shrink:0;}
+.c-card h3{font-size:1rem;font-weight:800;}
+.c-card .c-tagline{font-size:.82rem;color:var(--muted);}
+.c-card .c-hint{font-size:.75rem;color:var(--accent);margin-top:.6rem;display:flex;align-items:center;gap:.3rem;}
+.c-card.open .c-hint{opacity:0;}
+.c-chevron{margin-left:auto;font-size:.9rem;color:var(--accent);transition:transform .3s;}
+.c-card.open .c-chevron{transform:rotate(90deg);}
+
+/* RIGHT: expandable panel */
+.c-panel{
+  background:var(--surface);
+  border:1.5px solid var(--accent);
+  border-radius:1rem;
+  overflow:hidden;
+  max-height:0;
+  opacity:0;
+  transition:max-height .45s ease, opacity .35s ease, padding .3s;
+}
+.c-panel.open{max-height:1200px;opacity:1;}
+.c-panel-inner{padding:1.5rem;}
+.c-panel h4{font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem;}
+.c-panel .q-head{color:var(--accent);}
+.c-panel .rle-head{color:var(--accent4);}
+.c-panel ul{list-style:none;display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem;}
+.c-panel ul li{font-size:.84rem;color:var(--text);display:flex;gap:.5rem;}
+.c-panel ul li::before{content:'▸';color:var(--accent);flex-shrink:0;margin-top:.07rem;}
+.c-panel ul.rle li::before{color:var(--accent4);}
+.c-panel .links-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem;}
+.link-tag{font-size:.72rem;padding:.2rem .7rem;border-radius:2rem;font-weight:600;background:#eef2ff;color:var(--accent);border:1px solid #c5d0f8;}
+
+/* SECTION: How Concepts Work */
+.concept-explainer{background:var(--surface);border:1.5px solid var(--border);border-radius:1rem;padding:1.8rem;margin-bottom:2rem;}
+.ce-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem;}
+.ce-item{background:var(--surface2);border-radius:.8rem;padding:1rem;font-size:.83rem;}
+.ce-item strong{display:block;color:var(--accent);margin-bottom:.3rem;font-size:.85rem;}
+.ce-item p{color:var(--muted);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s,transform .55s;}
+.reveal.vis{opacity:1;transform:none;}
+.d1{transition-delay:.08s;}.d2{transition-delay:.16s;}.d3{transition-delay:.24s;}
+/* FOOTER */
+footer{text-align:center;padding:2rem 1.5rem;border-top:1px solid var(--border);color:var(--muted);font-size:.79rem;margin-top:2rem;}
+.nav-bottom{display:flex;justify-content:space-between;max-width:1000px;margin:0 auto;padding:1.5rem;}
+.btn-nav{background:var(--surface);border:1.5px solid var(--border);border-radius:.6rem;padding:.5rem 1.2rem;font-size:.82rem;font-weight:700;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.4rem;transition:background .2s;}
+.btn-nav:hover{background:var(--surface2);}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">🌐 IB Digital Society</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="01_introduction.html">01 Intro</a>
+    <a href="02_framework.html">02 Framework</a>
+    <a href="03_concepts.html" class="active">03 Concepts</a>
+    <a href="04_content_topics.html">04 Content</a>
+    <a href="05_contexts.html">05 Contexts</a>
+    <a href="06_assessment.html">06 Assessment</a>
+    <a href="07_ai_impact.html">07 AI Impact</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="eyebrow">Topic 2 — The 7 Concepts</div>
+  <h1>Lenses for <span class="grad">Inquiry</span></h1>
+  <p class="hero-lead">Concepts are thinking tools — not topics to memorize. You use them to ask more powerful questions about digital systems. Click any concept to expand its full details.</p>
+</div>
+
+<section class="sec">
+  <!-- HOW CONCEPTS WORK -->
+  <div class="concept-explainer reveal">
+    <h3 style="font-size:1rem;font-weight:800;margin-bottom:.4rem;">🧠 What is a concept, and how do I use it?</h3>
+    <p style="font-size:.86rem;color:var(--muted);margin-bottom:.8rem;">A concept is a big, transferable idea that shows up across many different situations. In Digital Society, concepts give you a <strong style="color:var(--text);">lens</strong> — they help you see an aspect of a digital system that you might otherwise miss.</p>
+    <div class="ce-grid">
+      <div class="ce-item"><strong>Not a topic</strong><p>"Identity" isn't about studying what identity is in general — it's a lens you apply to a specific digital system (e.g., Instagram, VR avatars, fake accounts).</p></div>
+      <div class="ce-item"><strong>Generates questions</strong><p>A concept helps you form an inquiry question: "How does [system] affect/shape/challenge [concept]?" or "To what extent does [system] change [concept]?"</p></div>
+      <div class="ce-item"><strong>Transferable</strong><p>The same concept appears in many content areas and contexts. "Power" applies to Data, AI, Networks and Media — and to Cultural, Political and Economic contexts.</p></div>
+      <div class="ce-item"><strong>Debatable</strong><p>Concepts resist simple answers. "Does social media give people more power, or less?" — both sides are defensible. That tension is the heart of inquiry.</p></div>
+    </div>
+  </div>
+
+  <div class="info-box reveal" style="margin-bottom:1.8rem;">
+    💡 <strong>How to use this page:</strong> Click a concept card to expand detailed notes, sample inquiry questions, and real-world examples. Only one panel can be open at a time — keep the layout clean while you work.
+  </div>
+
+  <div class="concepts-list">
+
+    <!-- CHANGE -->
+    <div class="concept-row reveal">
+      <div class="c-card" onclick="toggleConcept('change')">
+        <div class="c-top">
+          <span class="c-icon">🔄</span>
+          <div>
+            <h3>Change</h3>
+            <div class="c-tagline">How digital systems evolve — and transform society</div>
+          </div>
+          <span class="c-chevron">›</span>
+        </div>
+        <p style="font-size:.81rem;color:var(--muted);">Change examines how digital systems develop over time and cause shifts — expected and unexpected — in how we live, work and relate.</p>
+        <div class="c-hint">👆 Click to expand questions &amp; examples</div>
+      </div>
+      <div class="c-panel" id="panel-change">
+        <div class="c-panel-inner">
+          <h4 class="q-head">❓ Sample Inquiry Questions</h4>
+          <ul>
+            <li>Is technological change inevitable, or is it shaped by specific social and economic forces?</li>
+            <li>How has the introduction of smartphones changed communication patterns in your community?</li>
+            <li>To what extent does digital technology represent a fundamental break from the past?</li>
+            <li>Who benefits and who loses when a community undergoes rapid digital change?</li>
+          </ul>
+          <h4 class="rle-head">🌍 Real-World Examples</h4>
+          <ul class="rle">
+            <li>The shift from physical music (CDs, tapes) to streaming — Spotify changed the entire music industry's business model, not just listening habits.</li>
+            <li>COVID-19 (2020–22) accelerating remote work and online learning worldwide — a decade of digital change compressed into two years.</li>
+            <li>The rise of cashless payments replacing banknotes in Sweden (almost 100% digital payments) vs countries where physical currency remains essential.</li>
+            <li>Thailand's digital payment ecosystem (PromptPay) transforming how people transfer money in under a decade.</li>
+          </ul>
+          <h4 style="color:var(--accent3);">🔗 Connects Well With</h4>
+          <div class="links-row">
+            <span class="link-tag">3.1 Data</span><span class="link-tag">3.6 AI</span><span class="link-tag">Economic Context</span><span class="link-tag">Human Knowledge Context</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPRESSION -->
+    <div class="concept-row reveal d1">
+      <div class="c-card" onclick="toggleConcept('expr')">
+        <div class="c-top">
+          <span class="c-icon">🎨</span>
+          <div>
+            <h3>Expression</h3>
+            <div class="c-tagline">How digital media shapes storytelling and self-representation</div>
+          </div>
+          <span class="c-chevron">›</span>
+        </div>
+        <p style="font-size:.81rem;color:var(--muted);">Expression explores how digital tools enable — and constrain — creative, political and personal communication in new ways.</p>
+        <div class="c-hint">👆 Click to expand questions &amp; examples</div>
+      </div>
+      <div class="c-panel" id="panel-expr">
+        <div class="c-panel-inner">
+          <h4 class="q-head">❓ Sample Inquiry Questions</h4>
+          <ul>
+            <li>In what ways do digital platforms both enable and limit self-expression?</li>
+            <li>Should AI-generated art be considered genuine creative expression?</li>
+            <li>How do memes function as a form of political expression and activism?</li>
+            <li>Does platform moderation restrict legitimate expression or protect it?</li>
+          </ul>
+          <h4 class="rle-head">🌍 Real-World Examples</h4>
+          <ul class="rle">
+            <li>TikTok enabling young creators with no industry connections to reach tens of millions of viewers — democratizing content creation.</li>
+            <li>The Black Lives Matter movement (2020) using Twitter/X hashtags to organize globally and shift public discourse in weeks.</li>
+            <li>AI-generated images winning art competitions (Jason Allen, Colorado State Fair, 2022) sparking debate about authorship and creativity.</li>
+            <li>Governments in multiple countries using platform pressure to silence political dissent online.</li>
+          </ul>
+          <h4 style="color:var(--accent3);">🔗 Connects Well With</h4>
+          <div class="links-row">
+            <span class="link-tag">3.5 Media</span><span class="link-tag">3.6 AI</span><span class="link-tag">Cultural Context</span><span class="link-tag">Political Context</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDENTITY -->
+    <div class="concept-row reveal d2">
+      <div class="c-card" onclick="toggleConcept('identity')">
+        <div class="c-top">
+          <span class="c-icon">🪪</span>
+          <div>
+            <h3>Identity</h3>
+            <div class="c-tagline">How online and offline selves are formed and intersect</div>
+          </div>
+          <span class="c-chevron">›</span>
+        </div>
+        <p style="font-size:.81rem;color:var(--muted);">Identity examines how people present themselves digitally, how communities are formed online, and whether digital identities are "real."</p>
+        <div class="c-hint">👆 Click to expand questions &amp; examples</div>
+      </div>
+      <div class="c-panel" id="panel-identity">
+        <div class="c-panel-inner">
+          <h4 class="q-head">❓ Sample Inquiry Questions</h4>
+          <ul>
+            <li>How do social media profiles shape how we present ourselves to others?</li>
+            <li>To what extent is an online identity "real"?</li>
+            <li>Does the use of avatars and usernames liberate or disguise identity?</li>
+            <li>How does the algorithmic curation of your feed shape who you think you are?</li>
+          </ul>
+          <h4 class="rle-head">🌍 Real-World Examples</h4>
+          <ul class="rle">
+            <li>Instagram filters and AI photo editing tools reshaping beauty standards globally — the "Instagram face" phenomenon.</li>
+            <li>Catfishing and fake profiles on dating apps (e.g., Tinder, LINE) — the gap between presented and actual identity.</li>
+            <li>LGBTQ+ youth in conservative countries using anonymous platforms to explore identity safely before coming out offline.</li>
+            <li>Professional identity on LinkedIn vs personal identity on Instagram — the deliberate construction of multiple digital selves.</li>
+          </ul>
+          <h4 style="color:var(--accent3);">🔗 Connects Well With</h4>
+          <div class="links-row">
+            <span class="link-tag">3.5 Media</span><span class="link-tag">3.1 Data</span><span class="link-tag">Social Context</span><span class="link-tag">Health Context</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POWER -->
+    <div class="concept-row reveal">
+      <div class="c-card" onclick="toggleConcept('power')">
+        <div class="c-top">
+          <span class="c-icon">⚡</span>
+          <div>
+            <h3>Power</h3>
+            <div class="c-tagline">Who controls, who benefits, who is excluded</div>
+          </div>
+          <span class="c-chevron">›</span>
+        </div>
+        <p style="font-size:.81rem;color:var(--muted);">Power explores how digital systems distribute or concentrate influence — across individuals, corporations, governments and communities.</p>
+        <div class="c-hint">👆 Click to expand questions &amp; examples</div>
+      </div>
+      <div class="c-panel" id="panel-power">
+        <div class="c-panel-inner">
+          <h4 class="q-head">❓ Sample Inquiry Questions</h4>
+          <ul>
+            <li>Is it inevitable that power in digital society is unequally distributed?</li>
+            <li>How do Big Tech companies exercise power over users and governments?</li>
+            <li>Can digital tools give ordinary citizens power over authoritarian governments?</li>
+            <li>To what extent does data ownership represent a form of power?</li>
+          </ul>
+          <h4 class="rle-head">🌍 Real-World Examples</h4>
+          <ul class="rle">
+            <li>Meta's decision to ban Donald Trump from Facebook and Instagram after January 6, 2021 — a private company wielding power over a sitting US President.</li>
+            <li>WikiLeaks (2010–2013) releasing classified government documents, giving citizens unprecedented access to state secrets.</li>
+            <li>China's Great Firewall restricting internet access for 1.4 billion people — the state using digital infrastructure as a tool of control.</li>
+            <li>The EU's GDPR and Digital Services Act forcing global tech companies to change their practices — regulatory power over Silicon Valley.</li>
+          </ul>
+          <h4 style="color:var(--accent3);">🔗 Connects Well With</h4>
+          <div class="links-row">
+            <span class="link-tag">3.2 Algorithms</span><span class="link-tag">3.4 Networks</span><span class="link-tag">Political Context</span><span class="link-tag">Economic Context</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPACE -->
+    <div class="concept-row reveal d1">
+      <div class="c-card" onclick="toggleConcept('space')">
+        <div class="c-top">
+          <span class="c-icon">🗺️</span>
+          <div>
+            <h3>Space</h3>
+            <div class="c-tagline">How digital systems reshape physical, virtual and social spaces</div>
+          </div>
+          <span class="c-chevron">›</span>
+        </div>
+        <p style="font-size:.81rem;color:var(--muted);">Space asks how geography, borders and physical presence are changed by digital systems — and what new kinds of space are created.</p>
+        <div class="c-hint">👆 Click to expand questions &amp; examples</div>
+      </div>
+      <div class="c-panel" id="panel-space">
+        <div class="c-panel-inner">
+          <h4 class="q-head">❓ Sample Inquiry Questions</h4>
+          <ul>
+            <li>Do political or physical borders still have meaning in a digital society?</li>
+            <li>How does remote work change our concept of "workplace" and urban space?</li>
+            <li>In what ways do smart cities use digital systems to manage and reshape urban space?</li>
+            <li>Who controls virtual spaces, and what rules apply there?</li>
+          </ul>
+          <h4 class="rle-head">🌍 Real-World Examples</h4>
+          <ul class="rle">
+            <li>Zoom making geography irrelevant for office work (2020–present) — cities like San Francisco lost population as workers moved away.</li>
+            <li>Singapore's Smart Nation initiative using sensors, cameras and data to optimize traffic, waste collection and energy use.</li>
+            <li>Metaverse platforms (Meta Horizon, Roblox, Decentraland) creating virtual social spaces with their own economies and communities.</li>
+            <li>The dark web — an entirely separate digital "space" invisible to most users, with its own economies and governance.</li>
+          </ul>
+          <h4 style="color:var(--accent3);">🔗 Connects Well With</h4>
+          <div class="links-row">
+            <span class="link-tag">3.3 Computers</span><span class="link-tag">3.4 Networks</span><span class="link-tag">Social Context</span><span class="link-tag">Economic Context</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SYSTEMS -->
+    <div class="concept-row reveal d2">
+      <div class="c-card" onclick="toggleConcept('systems')">
+        <div class="c-top">
+          <span class="c-icon">⚙️</span>
+          <div>
+            <h3>Systems</h3>
+            <div class="c-tagline">Interconnected parts, feedback loops, unintended consequences</div>
+          </div>
+          <span class="c-chevron">›</span>
+        </div>
+        <p style="font-size:.81rem;color:var(--muted);">Systems thinking helps you understand how complex, interconnected digital and social systems behave — and produce unexpected outcomes.</p>
+        <div class="c-hint">👆 Click to expand questions &amp; examples</div>
+      </div>
+      <div class="c-panel" id="panel-systems">
+        <div class="c-panel-inner">
+          <h4 class="q-head">❓ Sample Inquiry Questions</h4>
+          <ul>
+            <li>How might introducing one new technology cause cascading, unintended changes across a complex system?</li>
+            <li>Are digital systems distinct from social systems, or are they always intertwined?</li>
+            <li>What are the human elements embedded in a system we call a "machine" system?</li>
+            <li>How do feedback loops in algorithmic systems amplify or dampen social trends?</li>
+          </ul>
+          <h4 class="rle-head">🌍 Real-World Examples</h4>
+          <ul class="rle">
+            <li>YouTube's recommendation algorithm creating "rabbit holes" — a small change in one variable (watch time optimization) produced extreme radicalization as an unintended consequence.</li>
+            <li>The 2010 "Flash Crash" — automated trading algorithms interacting to cause a US stock market drop of 9% in 36 minutes, then recovery — a classic emergent system failure.</li>
+            <li>Smartphone adoption (from ~2007) leading to unexpected decline in teen in-person socializing, rising anxiety and changing sleep patterns — second-order social effects.</li>
+            <li>GPS and mapping apps reducing humans' ability to navigate without assistance — atrophying a skill the system was meant to support.</li>
+          </ul>
+          <h4 style="color:var(--accent3);">🔗 Connects Well With</h4>
+          <div class="links-row">
+            <span class="link-tag">3.2 Algorithms</span><span class="link-tag">3.6 AI</span><span class="link-tag">3.7 Robots</span><span class="link-tag">Health Context</span><span class="link-tag">Environmental Context</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VALUES & ETHICS -->
+    <div class="concept-row reveal">
+      <div class="c-card" onclick="toggleConcept('ethics')">
+        <div class="c-top">
+          <span class="c-icon">⚖️</span>
+          <div>
+            <h3>Values &amp; Ethics</h3>
+            <div class="c-tagline">Right/wrong, fair/unfair, legal/illegal in digital life</div>
+          </div>
+          <span class="c-chevron">›</span>
+        </div>
+        <p style="font-size:.81rem;color:var(--muted);">Values &amp; Ethics examines how we make moral judgments about digital systems — and whose values shape those judgments.</p>
+        <div class="c-hint">👆 Click to expand questions &amp; examples</div>
+      </div>
+      <div class="c-panel" id="panel-ethics">
+        <div class="c-panel-inner">
+          <h4 class="q-head">❓ Sample Inquiry Questions</h4>
+          <ul>
+            <li>Can universal digital ethics exist across different cultures and legal systems?</li>
+            <li>Who is responsible when an AI system causes harm — the developer, the company, or the user?</li>
+            <li>Is it ethical to use AI to generate content without disclosing it?</li>
+            <li>Should companies that profit from user data have an ethical obligation to protect it?</li>
+          </ul>
+          <h4 class="rle-head">🌍 Real-World Examples</h4>
+          <ul class="rle">
+            <li>The Cambridge Analytica scandal (2018) — 87 million Facebook users' data used to influence elections without consent, exposing a fundamental values conflict between profit and privacy.</li>
+            <li>The EU Artificial Intelligence Act (2024) — the first major attempt to legally regulate AI based on risk level, encoding European values into global tech standards.</li>
+            <li>Schools banning ChatGPT (2023), then reconsidering — the academic integrity debate reflects competing values: learning vs efficiency, trust vs verification.</li>
+            <li>Amazon's Ring doorbell cameras creating neighborhood surveillance networks — the ethics of one person's security vs another's privacy.</li>
+          </ul>
+          <h4 style="color:var(--accent3);">🔗 Connects Well With</h4>
+          <div class="links-row">
+            <span class="link-tag">3.1 Data</span><span class="link-tag">3.6 AI</span><span class="link-tag">Political Context</span><span class="link-tag">Human Knowledge Context</span><span class="link-tag">Health Context</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end concepts-list -->
+</section>
+
+<div class="nav-bottom">
+  <a href="02_framework.html" class="btn-nav">← 02 Framework</a>
+  <a href="04_content_topics.html" class="btn-nav">04 Content →</a>
+</div>
+<footer><p>IB Digital Society · 03 Concepts · <a href="index.html">Back to Home</a></p></footer>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+function toggleConcept(id){
+  const panel=document.getElementById('panel-'+id);
+  const card=panel.previousElementSibling;
+  const isOpen=panel.classList.contains('open');
+  // close all
+  document.querySelectorAll('.c-panel').forEach(p=>p.classList.remove('open'));
+  document.querySelectorAll('.c-card').forEach(c=>c.classList.remove('open'));
+  // open this one if it wasn't already open
+  if(!isOpen){panel.classList.add('open');card.classList.add('open');}
+}
+</script>
+</body>
+</html>

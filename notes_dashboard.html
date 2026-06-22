@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Apple Notes Dashboard</title>
+<style>
+  :root { color-scheme: light; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f5f5f7; color: #1d1d1f; font-size: 14px; line-height: 1.5;
+  }
+  header {
+    background: #fff; border-bottom: 1px solid #e0e0e0;
+    padding: 14px 20px; display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 50;
+  }
+  .logo { font-size: 22px; }
+  header h1 { font-size: 17px; font-weight: 700; color: #1d1d1f; flex: 1; }
+  .reload-btn {
+    background: #ffd60a; border: none; border-radius: 8px;
+    padding: 6px 14px; font-size: 13px; font-weight: 600;
+    cursor: pointer; color: #1d1d1f; transition: opacity 0.2s;
+  }
+  .reload-btn:hover { opacity: 0.8; }
+  .reload-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .last-updated { font-size: 11px; color: #888; white-space: nowrap; }
+
+  /* STATS */
+  .stats-bar {
+    display: flex; gap: 12px; padding: 14px 20px; flex-wrap: wrap;
+    background: #fff; border-bottom: 1px solid #e0e0e0;
+  }
+  .stat-card {
+    background: #f5f5f7; border-radius: 10px; padding: 10px 16px;
+    min-width: 110px; text-align: center;
+  }
+  .stat-num { font-size: 22px; font-weight: 700; color: #ffd60a; display: block; }
+  .stat-label { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* TOOLBAR */
+  .toolbar {
+    display: flex; gap: 10px; padding: 12px 20px; align-items: center;
+    background: #f5f5f7; flex-wrap: wrap; border-bottom: 1px solid #e0e0e0;
+  }
+  .search-box {
+    flex: 1; min-width: 180px; padding: 7px 12px; border: 1px solid #d2d2d7;
+    border-radius: 8px; font-size: 13px; background: #fff;
+    outline: none;
+  }
+  .search-box:focus { border-color: #0071e3; }
+  .filter-btn {
+    padding: 6px 12px; border: 1px solid #d2d2d7; border-radius: 8px;
+    font-size: 12px; background: #fff; cursor: pointer; transition: all 0.15s;
+    color: #444;
+  }
+  .filter-btn.active { background: #1d1d1f; color: #fff; border-color: #1d1d1f; }
+  .sort-select {
+    padding: 6px 10px; border: 1px solid #d2d2d7; border-radius: 8px;
+    font-size: 12px; background: #fff; cursor: pointer; color: #444;
+  }
+
+  /* NOTES GRID */
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px; padding: 16px 20px;
+  }
+
+  .note-card {
+    background: #fff; border: 1px solid #e5e5ea; border-radius: 12px;
+    padding: 14px; cursor: pointer; transition: box-shadow 0.2s, transform 0.15s;
+    display: flex; flex-direction: column; gap: 8px;
+    position: relative; overflow: hidden;
+  }
+  .note-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.1); transform: translateY(-2px); }
+  .note-card.expanded { grid-column: span 2; }
+
+  .note-age-bar {
+    position: absolute; top: 0; left: 0; height: 3px; border-radius: 12px 12px 0 0;
+  }
+
+  .note-title {
+    font-size: 13px; font-weight: 700; color: #1d1d1f;
+    overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; line-height: 1.4;
+  }
+  .note-preview {
+    font-size: 12px; color: #555; overflow: hidden;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+    line-height: 1.5;
+  }
+  .note-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: auto; padding-top: 6px; border-top: 1px solid #f0f0f5;
+  }
+  .note-date { font-size: 11px; color: #888; }
+  .note-age-badge {
+    font-size: 10px; font-weight: 600; padding: 2px 7px;
+    border-radius: 10px; white-space: nowrap;
+  }
+  .badge-today { background: #ffd60a22; color: #b07d00; }
+  .badge-week  { background: #34c75922; color: #1a7a38; }
+  .badge-month { background: #0071e322; color: #004e9e; }
+  .badge-older { background: #f0f0f5; color: #888; }
+
+  /* EMPTY / LOADING */
+  .state-msg {
+    text-align: center; padding: 60px 20px; color: #888; grid-column: 1/-1;
+  }
+  .state-msg .spinner {
+    display: inline-block; width: 28px; height: 28px;
+    border: 3px solid #e0e0e0; border-top-color: #ffd60a;
+    border-radius: 50%; animation: spin 0.8s linear infinite;
+    margin-bottom: 12px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .empty-state { font-size: 32px; margin-bottom: 8px; }
+
+  /* TAG CHIPS (auto-detected keywords) */
+  .note-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag-chip {
+    font-size: 10px; padding: 2px 7px; border-radius: 10px;
+    background: #f0f0f5; color: #555;
+  }
+  .tag-chip.tag-ai     { background: #f0e6ff; color: #6b21a8; }
+  .tag-chip.tag-cs     { background: #e0f2ff; color: #0369a1; }
+  .tag-chip.tag-ib     { background: #fef9c3; color: #854d0e; }
+  .tag-chip.tag-ds     { background: #dcfce7; color: #166534; }
+  .tag-chip.tag-jp     { background: #ffe4e6; color: #9f1239; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="logo">🍎</span>
+  <h1>Apple Notes</h1>
+  <span class="last-updated" id="lastUpdated">Loading…</span>
+  <button class="reload-btn" id="reloadBtn" onclick="loadNotes()">↻ Refresh</button>
+</header>
+
+<div class="stats-bar" id="statsBar">
+  <div class="stat-card"><span class="stat-num" id="statTotal">—</span><span class="stat-label">Total Notes</span></div>
+  <div class="stat-card"><span class="stat-num" id="statToday">—</span><span class="stat-label">Today</span></div>
+  <div class="stat-card"><span class="stat-num" id="statWeek">—</span><span class="stat-label">This Week</span></div>
+  <div class="stat-card"><span class="stat-num" id="statMonth">—</span><span class="stat-label">This Month</span></div>
+</div>
+
+<div class="toolbar">
+  <input class="search-box" id="searchBox" placeholder="🔍  Search notes…" oninput="renderNotes()"/>
+  <button class="filter-btn active" data-filter="all"    onclick="setFilter('all',this)">All</button>
+  <button class="filter-btn"       data-filter="today"  onclick="setFilter('today',this)">Today</button>
+  <button class="filter-btn"       data-filter="week"   onclick="setFilter('week',this)">This week</button>
+  <button class="filter-btn"       data-filter="ai"     onclick="setFilter('ai',this)">🤖 AI / DS</button>
+  <button class="filter-btn"       data-filter="ib"     onclick="setFilter('ib',this)">📚 IB</button>
+  <button class="filter-btn"       data-filter="jp"     onclick="setFilter('jp',this)">🇯🇵 日本語</button>
+  <select class="sort-select" id="sortSelect" onchange="renderNotes()">
+    <option value="modified">Sort: Latest modified</option>
+    <option value="created">Sort: Newest created</option>
+    <option value="az">Sort: A → Z</option>
+  </select>
+</div>
+
+<div class="notes-grid" id="notesGrid">
+  <div class="state-msg">
+    <div class="spinner"></div>
+    <p>Loading your notes…</p>
+  </div>
+</div>
+
+<script>
+let allNotes = [];
+let activeFilter = 'all';
+
+function ageColor(days) {
+  if (days < 1)  return '#ffd60a';
+  if (days < 7)  return '#34c759';
+  if (days < 30) return '#0071e3';
+  return '#d2d2d7';
+}
+
+function ageBadge(days) {
+  if (days < 1)  return ['Today',  'badge-today'];
+  if (days < 7)  return ['This week','badge-week'];
+  if (days < 30) return ['This month','badge-month'];
+  const w = Math.round(days/7);
+  return [w+'w ago','badge-older'];
+}
+
+function stripHtml(html) {
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  return (tmp.textContent || tmp.innerText || '').replace(/\s+/g,' ').trim();
+}
+
+function detectTags(title, preview) {
+  const text = (title+' '+preview).toLowerCase();
+  const tags = [];
+  if (/ai|chatgpt|machine learning|neural|gpt|llm|claude|gemini|logistic/.test(text)) tags.push(['AI','tag-ai']);
+  if (/python|algorithm|pseudocode|code|programming|arduino|raspberry/.test(text))     tags.push(['CS','tag-cs']);
+  if (/ib|inquiry|digital society|syllabus|criterion|rubric/.test(text))              tags.push(['IB','tag-ib']);
+  if (/data science|data analytics|regression|dataset|statistics/.test(text))         tags.push(['Data Sci','tag-ds']);
+  if (/[぀-ヿ一-鿿]/.test(title+preview))                             tags.push(['日本語','tag-jp']);
+  return tags;
+}
+
+function hasJapanese(s) { return /[぀-ヿ一-鿿]/.test(s); }
+
+function setFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderNotes();
+}
+
+function passesFilter(note) {
+  const now = new Date();
+  const mod = new Date(note.modification_date);
+  const days = (now - mod) / 86400000;
+  const text = (note.name + ' ' + (note._preview||'')).toLowerCase();
+  if (activeFilter === 'today')  return days < 1;
+  if (activeFilter === 'week')   return days < 7;
+  if (activeFilter === 'ai')     return /ai|chatgpt|machine learning|neural|gpt|llm|data science|logistic|regression/.test(text);
+  if (activeFilter === 'ib')     return /ib|inquiry|digital society|syllabus|criterion|rubric/.test(text);
+  if (activeFilter === 'jp')     return hasJapanese(note.name + (note._preview||''));
+  return true;
+}
+
+function formatDate(dateStr) {
+  const d = new Date(dateStr);
+  return d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+}
+
+function renderNotes() {
+  const query  = document.getElementById('searchBox').value.toLowerCase();
+  const sortBy = document.getElementById('sortSelect').value;
+  const grid   = document.getElementById('notesGrid');
+
+  let notes = allNotes.filter(n => {
+    if (!passesFilter(n)) return false;
+    if (!query) return true;
+    return (n.name + ' ' + (n._preview||'')).toLowerCase().includes(query);
+  });
+
+  // Sort
+  notes.sort((a,b) => {
+    if (sortBy === 'modified') return new Date(b.modification_date) - new Date(a.modification_date);
+    if (sortBy === 'created')  return new Date(b.creation_date)     - new Date(a.creation_date);
+    return a.name.localeCompare(b.name);
+  });
+
+  if (notes.length === 0) {
+    grid.innerHTML = '<div class="state-msg"><div class="empty-state">📭</div><p>No notes match your filter.</p></div>';
+    return;
+  }
+
+  const now = new Date();
+  grid.innerHTML = notes.map(note => {
+    const days   = (now - new Date(note.modification_date)) / 86400000;
+    const color  = ageColor(days);
+    const [label, cls] = ageBadge(days);
+    const preview = (note._preview || '').slice(0, 160);
+    const tags   = detectTags(note.name, preview);
+    const tagHtml = tags.map(([t,c]) => `<span class="tag-chip ${c}">${t}</span>`).join('');
+
+    // Truncate long titles that are really prompts
+    let title = note.name;
+    if (title.length > 80) title = title.slice(0,77)+'…';
+
+    return `
+      <div class="note-card">
+        <div class="note-age-bar" style="background:${color};width:100%"></div>
+        <div class="note-title">${escHtml(title)}</div>
+        ${preview ? `<div class="note-preview">${escHtml(preview)}</div>` : ''}
+        ${tagHtml ? `<div class="note-tags">${tagHtml}</div>` : ''}
+        <div class="note-footer">
+          <span class="note-date">✏️ ${formatDate(note.modification_date)}</span>
+          <span class="note-age-badge ${cls}">${label}</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function updateStats(notes) {
+  const now = new Date();
+  const today = notes.filter(n => (now - new Date(n.modification_date)) < 86400000).length;
+  const week  = notes.filter(n => (now - new Date(n.modification_date)) < 7*86400000).length;
+  const month = notes.filter(n => (now - new Date(n.modification_date)) < 30*86400000).length;
+  document.getElementById('statTotal').textContent = notes.length;
+  document.getElementById('statToday').textContent = today;
+  document.getElementById('statWeek').textContent  = week;
+  document.getElementById('statMonth').textContent = month;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+async function loadNotes() {
+  const btn  = document.getElementById('reloadBtn');
+  const grid = document.getElementById('notesGrid');
+  btn.disabled = true;
+  btn.textContent = '↻ Loading…';
+  grid.innerHTML = '<div class="state-msg"><div class="spinner"></div><p>Fetching notes from Apple Notes…</p></div>';
+
+  try {
+    // Fetch up to 50 notes
+    const r = await window.cowork.callMcpTool(
+      'mcp__Read_and_Write_Apple_Notes__list_notes',
+      { limit: 50 }
+    );
+
+    let notes = [];
+    if (r.structuredContent) {
+      notes = r.structuredContent;
+    } else {
+      const raw = r.content?.[0]?.text || '[]';
+      notes = JSON.parse(raw);
+    }
+
+    // Strip HTML from names (some notes have HTML in names)
+    notes = notes.map(n => ({
+      ...n,
+      name: stripHtml(n.name) || 'Untitled',
+      _preview: stripHtml(n.name).length > 60 ? stripHtml(n.name).slice(60) : ''
+    }));
+
+    allNotes = notes;
+    updateStats(notes);
+    renderNotes();
+
+    document.getElementById('lastUpdated').textContent =
+      'Updated ' + new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  } catch(e) {
+    grid.innerHTML = `<div class="state-msg"><div class="empty-state">⚠️</div><p>Could not load notes.<br><small>${e.message}</small></p></div>`;
+  }
+
+  btn.disabled = false;
+  btn.textContent = '↻ Refresh';
+}
+
+// Auto-load on open
+loadNotes();
+</script>
+</body>
+</html>

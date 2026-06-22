@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>IB Digital Society — 06 Assessment &amp; HL Extension</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#f5f7fa;--surface:#fff;--surface2:#eef1f6;--accent:#3b5bdb;--accent2:#0c8ee0;--accent3:#e03572;--accent4:#0ca678;--text:#1a1a2e;--muted:#5c6880;--border:#dce1ec;--shadow:rgba(59,91,219,0.12);}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+nav{position:sticky;top:0;z-index:100;background:rgba(245,247,250,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:.7rem 2rem;}
+.nav-brand{font-weight:800;font-size:.95rem;color:var(--accent);}
+.nav-links{display:flex;gap:1.2rem;flex-wrap:wrap;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);}
+.page-hero{padding:3.5rem 1.5rem 2rem;background:linear-gradient(155deg,#f0fdf4 0%,#f5f7fa 55%,#fce7f3 100%);text-align:center;}
+.eyebrow{font-size:.73rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent4);display:inline-block;margin-bottom:.7rem;}
+h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:.8rem;}
+.grad{background:linear-gradient(120deg,var(--accent4),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-lead{color:var(--muted);max-width:640px;margin:0 auto;font-size:1rem;}
+.sec{max-width:1100px;margin:0 auto;padding:3rem 1.5rem;}
+.sec-title{font-size:1.6rem;font-weight:800;margin-bottom:.5rem;}
+.sec-sub{color:var(--muted);margin-bottom:2rem;font-size:.93rem;}
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:1rem;padding:1.8rem;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.divider{height:1px;background:var(--border);margin:0 1.5rem;}
+.info-box{background:#eef2ff;border:1px solid #c5d0f8;border-radius:.8rem;padding:1rem 1.3rem;font-size:.87rem;color:var(--text);}
+ul.bl{list-style:none;display:flex;flex-direction:column;gap:.4rem;}
+ul.bl li{display:flex;gap:.5rem;font-size:.85rem;color:var(--muted);}
+ul.bl li::before{content:'▸';color:var(--accent);flex-shrink:0;}
+
+/* ASSESSMENT CARDS */
+.assess-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem;}
+.assess-card{background:var(--surface);border:1.5px solid var(--border);border-radius:1rem;padding:1.6rem;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.badge{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.18rem .65rem;border-radius:2rem;margin-bottom:.8rem;}
+.badge-sl{background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;}
+.badge-hl{background:#fce7f3;color:#9d174d;border:1px solid #fbcfe8;}
+.badge-both{background:#dcfce7;color:#166534;border:1px solid #bbf7d0;}
+.assess-card h3{font-size:1rem;font-weight:800;margin-bottom:.45rem;}
+.assess-card p{font-size:.84rem;color:var(--muted);margin-bottom:.6rem;}
+.assess-card .detail{font-size:.8rem;color:var(--muted);}
+.assess-card .detail strong{color:var(--text);}
+
+/* HOURS TABLE */
+table{width:100%;border-collapse:collapse;font-size:.84rem;}
+th{text-align:left;padding:.75rem 1rem;color:var(--accent);border-bottom:2px solid var(--border);font-weight:700;}
+td{padding:.7rem 1rem;border-bottom:1px solid var(--border);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--surface2);}
+
+/* HL EXTENSION — horizontal expand layout */
+.hl-list{display:flex;flex-direction:column;gap:1rem;}
+.hl-row{display:grid;grid-template-columns:280px 1fr;gap:1rem;align-items:start;}
+@media(max-width:720px){.hl-row{grid-template-columns:1fr;}}
+.hl-card{background:var(--surface);border:1.5px solid #fbcfe8;border-radius:1rem;padding:1.4rem;cursor:pointer;transition:border-color .25s,box-shadow .25s;user-select:none;}
+.hl-card:hover,.hl-card.open{border-color:var(--accent3);box-shadow:0 4px 18px rgba(224,53,114,.12);}
+.hl-card .hl-top{display:flex;align-items:center;gap:.8rem;margin-bottom:.4rem;}
+.hl-card .hl-icon{font-size:1.8rem;}
+.hl-card h3{font-size:.97rem;font-weight:800;}
+.hl-card p{font-size:.82rem;color:var(--muted);}
+.hl-badge{position:absolute;top:.9rem;right:.9rem;font-size:.66rem;font-weight:800;letter-spacing:.1em;color:var(--accent3);background:#fce7f3;border:1px solid #fbcfe8;border-radius:2rem;padding:.12rem .5rem;}
+.hl-card{position:relative;}
+.hl-chevron{margin-left:auto;font-size:.9rem;color:var(--accent3);transition:transform .3s;}
+.hl-card.open .hl-chevron{transform:rotate(90deg);}
+.hl-panel{background:var(--surface);border:1.5px solid var(--accent3);border-radius:1rem;overflow:hidden;max-height:0;opacity:0;transition:max-height .45s ease,opacity .35s ease;}
+.hl-panel.open{max-height:1000px;opacity:1;}
+.hl-panel-inner{padding:1.5rem;}
+.hl-panel h4{font-size:.77rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;margin-bottom:.55rem;}
+.q-head{color:var(--accent);}
+.rle-head{color:var(--accent4);}
+.hl-panel ul{list-style:none;display:flex;flex-direction:column;gap:.38rem;margin-bottom:1rem;}
+.hl-panel ul li{font-size:.84rem;color:var(--text);display:flex;gap:.5rem;}
+.hl-panel ul li::before{content:'▸';flex-shrink:0;}
+.hl-panel .q-ul li::before{color:var(--accent);}
+.hl-panel .rle-ul li::before{color:var(--accent4);}
+
+/* ATTRIBUTES */
+.attr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:1rem;}
+.attr-card{background:var(--surface);border:1.5px solid var(--border);border-radius:.9rem;padding:1.2rem;text-align:center;transition:transform .3s,border-color .3s;}
+.attr-card:hover{transform:scale(1.04);border-color:var(--accent);}
+.attr-card .ico{font-size:1.9rem;margin-bottom:.5rem;display:block;}
+.attr-card strong{display:block;font-size:.88rem;margin-bottom:.25rem;}
+.attr-card p{font-size:.79rem;color:var(--muted);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s,transform .55s;}
+.reveal.vis{opacity:1;transform:none;}
+.d1{transition-delay:.08s;}.d2{transition-delay:.16s;}.d3{transition-delay:.24s;}
+footer{text-align:center;padding:2rem 1.5rem;border-top:1px solid var(--border);color:var(--muted);font-size:.79rem;margin-top:2rem;}
+.nav-bottom{display:flex;justify-content:space-between;max-width:1000px;margin:0 auto;padding:1.5rem;}
+.btn-nav{background:var(--surface);border:1.5px solid var(--border);border-radius:.6rem;padding:.5rem 1.2rem;font-size:.82rem;font-weight:700;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.4rem;transition:background .2s;}
+.btn-nav:hover{background:var(--surface2);}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">🌐 IB Digital Society</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="01_introduction.html">01 Intro</a>
+    <a href="02_framework.html">02 Framework</a>
+    <a href="03_concepts.html">03 Concepts</a>
+    <a href="04_content_topics.html">04 Content</a>
+    <a href="05_contexts.html">05 Contexts</a>
+    <a href="06_assessment.html" class="active">06 Assessment</a>
+    <a href="07_ai_impact.html">07 AI Impact</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="eyebrow">Assessment + HL Extension</div>
+  <h1>How You'll Be <span class="grad">Assessed</span></h1>
+  <p class="hero-lead">A mix of written examinations and an independent Inquiry Project. HL students additionally complete three Challenge Topics and a Paper 3. All assessments reward genuine inquiry over memorization.</p>
+</div>
+
+<!-- OVERVIEW -->
+<section class="sec">
+  <h2 class="sec-title reveal">Assessment Components</h2>
+  <p class="sec-sub reveal d1">Every component requires you to connect concepts, content, and real-world contexts — not recall isolated facts.</p>
+
+  <div class="assess-grid">
+    <div class="assess-card reveal">
+      <span class="badge badge-sl">SL Only</span>
+      <h3>📄 Paper 1 (SL)</h3>
+      <p>Written examination covering the full SL syllabus. Questions require you to discuss real-world examples integrated with course concepts and content topics.</p>
+      <div class="detail"><strong>Duration:</strong> 1 hour 45 minutes<br><strong>Marks:</strong> 40<br><strong>Weight:</strong> 35% of SL grade<br><strong>Format:</strong> Short-answer and extended-response questions</div>
+    </div>
+    <div class="assess-card reveal d1">
+      <span class="badge badge-hl">HL Only</span>
+      <h3>📄 Paper 1 (HL)</h3>
+      <p>Covers the full SL syllabus plus the HL extension challenge topics. Questions are more complex, requiring evaluation and synthesis across multiple course elements.</p>
+      <div class="detail"><strong>Duration:</strong> 2 hours 15 minutes<br><strong>Marks:</strong> 55<br><strong>Weight:</strong> 35% of HL grade<br><strong>Format:</strong> Short-answer and extended-response questions</div>
+    </div>
+    <div class="assess-card reveal d2">
+      <span class="badge badge-both">SL &amp; HL</span>
+      <h3>🗂️ Paper 2</h3>
+      <p>Source-based examination. You analyze and respond to a set of provided materials — which may include text extracts, images, infographics, data tables, news articles, or social media posts from the real world.</p>
+      <div class="detail"><strong>Duration:</strong> 1 hour 45 minutes (SL) / 1 hour 45 minutes (HL)<br><strong>Marks:</strong> 40<br><strong>Weight:</strong> 35% of SL / 25% of HL<br><strong>Key skill:</strong> Source evaluation and integration</div>
+    </div>
+    <div class="assess-card reveal d3">
+      <span class="badge badge-hl">HL Only</span>
+      <h3>📋 Paper 3</h3>
+      <p>Extended response examining a real-world intervention related to one of the HL challenge topics (Global Well-Being, Governance &amp; Human Rights, or Sustainable Development). You evaluate the intervention and recommend future steps.</p>
+      <div class="detail"><strong>Duration:</strong> 1 hour<br><strong>Marks:</strong> 30<br><strong>Weight:</strong> 20% of HL grade<br><strong>Format:</strong> One extended essay question</div>
+    </div>
+    <div class="assess-card reveal" style="grid-column:span 2;">
+      <span class="badge badge-both">SL &amp; HL — Internal Assessment</span>
+      <h3>🔍 Inquiry Project (IA)</h3>
+      <p>Your most important piece of work. An independent investigation into the impacts and implications of a real-world digital system for a specific community. You choose the digital system, the context, and the inquiry question — then follow the full inquiry cycle.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.9rem;font-size:.83rem;">
+        <div>
+          <strong style="color:var(--accent);display:block;margin-bottom:.4rem;">What you produce:</strong>
+          <ul class="bl">
+            <li>A written process document showing all stages of inquiry</li>
+            <li>A multimedia presentation (video, slides, website, podcast, etc.)</li>
+            <li>A bibliography of diverse, properly cited sources</li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color:var(--accent);display:block;margin-bottom:.4rem;">What makes a good IA:</strong>
+          <ul class="bl">
+            <li>A focused, specific, arguable inquiry question</li>
+            <li>Sources from multiple perspectives and origins</li>
+            <li>Clear connection between digital system, concept, content and context</li>
+            <li>Evidence of genuine reflection and revision</li>
+          </ul>
+        </div>
+      </div>
+      <div class="detail" style="margin-top:.9rem;"><strong>Teaching time:</strong> ~30 hours &nbsp;|&nbsp; <strong>Weight:</strong> 30% of both SL and HL grade &nbsp;|&nbsp; <strong>Internally assessed, externally moderated</strong></div>
+    </div>
+  </div>
+
+  <!-- Hours table -->
+  <div class="card reveal" style="margin-top:1.8rem;">
+    <h3 style="font-size:.95rem;margin-bottom:1rem;color:var(--accent2);">⏱ Teaching Hours — SL vs HL</h3>
+    <table>
+      <thead><tr><th>Component</th><th>SL Hours</th><th>HL Hours</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600;">Introduction (1.1)</td><td>10–15</td><td>10–15</td><td style="color:var(--muted);">What is digital society? Analogue vs digital</td></tr>
+        <tr><td style="font-weight:600;">Concepts + Content + Contexts</td><td>105–110</td><td>105–110</td><td style="color:var(--muted);">Topics 2, 3 and 4 — taught in integrated way</td></tr>
+        <tr><td style="font-weight:600;">Inquiry Project (IA)</td><td>30</td><td>30</td><td style="color:var(--muted);">Supervised independent work time</td></tr>
+        <tr><td style="font-weight:600;">HL Extension (Topic 5)</td><td>—</td><td>90</td><td style="color:var(--muted);">Challenge topics + Paper 3 preparation</td></tr>
+        <tr style="background:var(--surface2);"><td style="font-weight:800;">Total</td><td style="font-weight:800;color:var(--accent);">150 hrs</td><td style="font-weight:800;color:var(--accent);">240 hrs</td><td style="color:var(--muted);">First assessment: May 2024</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- HL EXTENSION -->
+<section class="sec">
+  <h2 class="sec-title reveal" style="color:var(--accent3);">HL Extension — Topic 5: Challenge Topics</h2>
+  <p class="sec-sub reveal d1">HL students investigate one of three global challenges in depth, then propose and evaluate digital interventions. Click each topic to expand full details.</p>
+
+  <div class="info-box reveal" style="margin-bottom:1.5rem;">
+    📌 <strong>What makes HL different:</strong> HL students are expected to go beyond analysis to <em>evaluation</em> and <em>recommendation</em>. Paper 3 asks you to evaluate a real-world intervention and suggest what should happen next. This requires connecting course ideas to global challenges at a policy level.
+  </div>
+
+  <div class="hl-list">
+
+    <div class="hl-row reveal">
+      <div class="hl-card" onclick="toggleHL('hl1')">
+        <span class="hl-badge">HL</span>
+        <div class="hl-top">
+          <span class="hl-icon">🌍</span>
+          <div>
+            <h3>5.1 Global Well-Being</h3>
+            <span class="hl-chevron">›</span>
+          </div>
+        </div>
+        <p>Inequalities, changing populations, the future of work, and digital technology's role in human flourishing.</p>
+      </div>
+      <div class="hl-panel" id="hl1">
+        <div class="hl-panel-inner">
+          <p style="font-size:.86rem;color:var(--muted);margin-bottom:1rem;">This topic explores how digital systems interact with global well-being — including economic inequality, demographic change (aging populations, youth unemployment), access to healthcare and education, and the future of work in an automated world. HL students investigate a specific intervention designed to address one of these challenges.</p>
+          <h4 class="q-head">❓ Sample Inquiry Questions</h4>
+          <ul class="q-ul">
+            <li>How can digital technologies reduce — rather than widen — the global inequality gap?</li>
+            <li>To what extent should governments provide Universal Basic Income as a response to automation-driven unemployment?</li>
+            <li>How are digital tools being used to support aging populations in Thailand and Japan?</li>
+            <li>Does access to mobile banking (fintech) genuinely improve well-being for unbanked populations in developing countries?</li>
+          </ul>
+          <h4 class="rle-head">🌍 Real-World Examples / Interventions</h4>
+          <ul class="rle-ul">
+            <li>UBI pilots in Finland (2017–2018) and Kenya (GiveDirectly) testing whether guaranteed income improves well-being for automation-displaced workers</li>
+            <li>M-Pesa (Kenya) — mobile money system giving millions of unbanked people their first access to financial services via SMS</li>
+            <li>PARO robotic seal used in Japanese elder care to reduce dementia patients' anxiety levels — digital intervention for an aging society</li>
+            <li>Coursera and edX providing free university-level education to millions globally — democratizing access to knowledge</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="hl-row reveal d1">
+      <div class="hl-card" onclick="toggleHL('hl2')">
+        <span class="hl-badge">HL</span>
+        <div class="hl-top">
+          <span class="hl-icon">🏛️</span>
+          <div>
+            <h3>5.2 Governance &amp; Human Rights</h3>
+            <span class="hl-chevron">›</span>
+          </div>
+        </div>
+        <p>Conflict, peace, democratic participation, representation, diversity, discrimination, and digital rights.</p>
+      </div>
+      <div class="hl-panel" id="hl2">
+        <div class="hl-panel-inner">
+          <p style="font-size:.86rem;color:var(--muted);margin-bottom:1rem;">This topic examines how digital systems interact with political systems, human rights frameworks and governance structures. It asks who should govern digital systems — and whether existing frameworks (national laws, international treaties) are adequate for a global, borderless digital society.</p>
+          <h4 class="q-head">❓ Sample Inquiry Questions</h4>
+          <ul class="q-ul">
+            <li>Should the internet be governed by a single global body, or is national fragmentation inevitable and even desirable?</li>
+            <li>How effective has the EU's GDPR been in protecting digital rights — and what can other regions learn from it?</li>
+            <li>To what extent do digital tools strengthen or undermine democratic participation in authoritarian states?</li>
+            <li>How should international law respond to cyberwarfare and state-sponsored hacking?</li>
+          </ul>
+          <h4 class="rle-head">🌍 Real-World Examples / Interventions</h4>
+          <ul class="rle-ul">
+            <li>EU GDPR (2018) — the most comprehensive attempt to create enforceable digital rights, now influencing laws globally (including Thailand's PDPA)</li>
+            <li>Taiwan's vTaiwan platform using digital tools for citizen deliberation on tech regulation — a democratic innovation</li>
+            <li>Cyber Peace Institute documenting cyberattacks on civilian infrastructure in Ukraine (2022) — building evidence for international law</li>
+            <li>Internet shutdowns tracker (Access Now) documenting 187 government internet shutdowns in 2022 alone</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="hl-row reveal d2">
+      <div class="hl-card" onclick="toggleHL('hl3')">
+        <span class="hl-badge">HL</span>
+        <div class="hl-top">
+          <span class="hl-icon">♻️</span>
+          <div>
+            <h3>5.3 Sustainable Development</h3>
+            <span class="hl-chevron">›</span>
+          </div>
+        </div>
+        <p>Climate action, resource management, pollution, biodiversity, and digital sustainability.</p>
+      </div>
+      <div class="hl-panel" id="hl3">
+        <div class="hl-panel-inner">
+          <p style="font-size:.86rem;color:var(--muted);margin-bottom:1rem;">This topic examines how digital systems contribute to and respond to sustainability challenges. It connects the UN Sustainable Development Goals (SDGs) with real-world digital interventions — asking both what digital technology can do for sustainability, and what sustainability means for digital technology itself.</p>
+          <h4 class="q-head">❓ Sample Inquiry Questions</h4>
+          <ul class="q-ul">
+            <li>Can AI help solve the climate crisis, or will its energy demand and resource requirements make it worse?</li>
+            <li>How should e-waste be managed in developing countries — and who bears responsibility?</li>
+            <li>To what extent can precision agriculture (using sensors, drones and AI) reduce food production's environmental footprint?</li>
+            <li>Is the circular economy model for electronics feasible — and what digital systems would it require?</li>
+          </ul>
+          <h4 class="rle-head">🌍 Real-World Examples / Interventions</h4>
+          <ul class="rle-ul">
+            <li>Google using DeepMind AI to reduce its data center cooling energy by 40% — AI optimizing its own infrastructure's footprint</li>
+            <li>The Basel Action Network tracking illegal e-waste exports from rich countries using GPS trackers hidden in old electronics</li>
+            <li>Fairphone (Netherlands) — a modular, repairable smartphone designed for longevity as an alternative to planned obsolescence</li>
+            <li>Thailand's SCCC (SCG Packaging) using IoT sensors and AI to reduce paper mill water consumption by 30%</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ATTRIBUTES -->
+<section class="sec">
+  <h2 class="sec-title reveal">Learner Attributes</h2>
+  <p class="sec-sub reveal d1">The IB Digital Society course develops five overarching attributes that go beyond the final exam grade.</p>
+  <div class="attr-grid">
+    <div class="attr-card reveal">
+      <span class="ico">💡</span>
+      <strong>Innovative Thinker</strong>
+      <p>Understand digital society in new and original ways — not just describe, but reframe, question, and imagine alternatives.</p>
+    </div>
+    <div class="attr-card reveal d1">
+      <span class="ico">🔬</span>
+      <strong>Resourceful Researcher</strong>
+      <p>Approach diverse sources with insight and imagination — evaluate, triangulate and construct knowledge from evidence.</p>
+    </div>
+    <div class="attr-card reveal d2">
+      <span class="ico">🛠️</span>
+      <strong>Curious Creator</strong>
+      <p>Link practical experience to conceptual understanding — build, test, make, and reflect as part of learning.</p>
+    </div>
+    <div class="attr-card reveal d3">
+      <span class="ico">🧭</span>
+      <strong>Ethical Agent</strong>
+      <p>Navigate digital dilemmas with principled judgment — consider rights, responsibilities, consequences and values.</p>
+    </div>
+    <div class="attr-card reveal">
+      <span class="ico">🗣️</span>
+      <strong>Collaborative Communicator</strong>
+      <p>Share discoveries in multiple modes and media — written, oral, digital — for diverse audiences with different needs.</p>
+    </div>
+  </div>
+
+  <div class="info-box reveal" style="margin-top:1.5rem;">
+    🎓 <strong>IB Learner Profile connection:</strong> These attributes map directly to the IB Learner Profile (Inquirers, Thinkers, Communicators, Principled, Open-minded, Caring, Risk-takers, Balanced, Reflective). Developing these attributes is the <em>purpose</em> of the course — assessment is how we verify they've developed.
+  </div>
+</section>
+
+<div class="nav-bottom">
+  <a href="05_contexts.html" class="btn-nav">← 05 Contexts</a>
+  <a href="index.html" class="btn-nav">🏠 Home</a>
+</div>
+<footer><p>IB Digital Society · 06 Assessment &amp; HL Extension · <a href="index.html">Back to Home</a></p></footer>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+function toggleHL(id){
+  const panel=document.getElementById(id);
+  const card=panel.previousElementSibling;
+  const isOpen=panel.classList.contains('open');
+  document.querySelectorAll('.hl-panel').forEach(p=>p.classList.remove('open'));
+  document.querySelectorAll('.hl-card').forEach(c=>c.classList.remove('open'));
+  if(!isOpen){panel.classList.add('open');card.classList.add('open');}
+}
+</script>
+</body>
+</html>

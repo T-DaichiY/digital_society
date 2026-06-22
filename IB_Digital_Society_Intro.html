@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>IB Digital Society — Welcome</title>
+<style>
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#f5f7fa;
+  --surface:#ffffff;
+  --surface2:#eef1f6;
+  --accent:#3b5bdb;
+  --accent2:#0c8ee0;
+  --accent3:#e03572;
+  --accent4:#0ca678;
+  --text:#1a1a2e;
+  --muted:#5c6880;
+  --border:#dce1ec;
+  --shadow:rgba(59,91,219,0.10);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.65;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(245,247,250,0.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0.7rem 2rem;}
+.nav-brand{display:flex;align-items:center;gap:0.6rem;font-weight:800;font-size:1rem;color:var(--accent);}
+.nav-links{display:flex;gap:1.4rem;flex-wrap:wrap;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.83rem;transition:color 0.2s;}
+.nav-links a:hover{color:var(--accent);}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:1.4rem;padding:5rem 1.5rem 3rem;background:linear-gradient(160deg,#eef2ff 0%,#f5f7fa 60%,#e0f2fe 100%);}
+.hero-eyebrow{font-size:0.77rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent2);border:1px solid rgba(12,142,224,0.3);padding:0.3rem 1rem;border-radius:2rem;background:#fff;box-shadow:0 1px 6px rgba(12,142,224,0.08);}
+h1.hero-title{font-size:clamp(2.2rem,5.5vw,4.5rem);font-weight:800;line-height:1.1;}
+.gradient-text{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{max-width:620px;color:var(--muted);font-size:1.05rem;}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#5c7cfa);color:#fff;border:none;padding:0.75rem 1.8rem;border-radius:0.6rem;font-size:0.95rem;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 4px 18px var(--shadow);transition:transform 0.2s,box-shadow 0.2s;display:inline-block;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px var(--shadow);}
+.btn-outline{background:#fff;color:var(--accent);border:1.5px solid var(--accent);padding:0.75rem 1.8rem;border-radius:0.6rem;font-size:0.95rem;font-weight:700;cursor:pointer;text-decoration:none;transition:background 0.2s;display:inline-block;}
+.btn-outline:hover{background:#eef2ff;}
+.scroll-hint{color:var(--muted);font-size:0.8rem;display:flex;flex-direction:column;align-items:center;gap:0.4rem;animation:bounce 2s infinite;}
+
+/* STATS */
+#stats{padding:1.8rem 1.5rem;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.stats-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1.2rem;text-align:center;}
+.stat-num{font-size:2.1rem;font-weight:800;color:var(--accent);display:block;}
+.stat-label{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;}
+
+/* SECTION SHELL */
+.sec{padding:4rem 1.5rem;max-width:1100px;margin:0 auto;}
+.section-label{font-size:0.73rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:0.4rem;display:block;}
+.section-title{font-size:clamp(1.5rem,3vw,2.3rem);font-weight:800;margin-bottom:0.8rem;}
+.section-desc{color:var(--muted);max-width:600px;margin-bottom:2rem;font-size:0.95rem;}
+.section-gap{height:1px;background:var(--border);margin:0 1.5rem;}
+.sec-surface{background:var(--surface);border-radius:1.5rem;padding:3rem 2rem;max-width:1100px;margin:0 auto;}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1.6rem;box-shadow:0 2px 10px rgba(0,0,0,0.04);}
+.pill-list{list-style:none;display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.8rem;}
+.pill{background:#eef2ff;border:1px solid #c5d0f8;border-radius:2rem;padding:0.25rem 0.85rem;font-size:0.8rem;color:var(--accent);}
+.quote-card{background:linear-gradient(135deg,#eef2ff,#e0f2fe);border:1px solid #c5d0f8;border-radius:1rem;padding:2rem;font-size:1.05rem;font-style:italic;position:relative;color:var(--text);}
+.quote-card::before{content:'"';font-size:5rem;line-height:1;color:var(--accent);opacity:0.2;position:absolute;top:0.3rem;left:1rem;font-style:normal;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;}
+@media(max-width:700px){.two-col{grid-template-columns:1fr;}}
+
+/* FRAMEWORK */
+.fw-row{display:flex;align-items:center;justify-content:center;gap:0.6rem;flex-wrap:wrap;margin-top:1.8rem;}
+.fw-node{background:var(--surface2);border:1.5px solid var(--border);border-radius:1rem;padding:1.4rem 1.1rem;text-align:center;min-width:155px;transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s;cursor:default;}
+.fw-node:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 6px 22px var(--shadow);}
+.fw-node .icon{font-size:2.2rem;margin-bottom:0.5rem;}
+.fw-node h3{font-size:0.97rem;font-weight:700;margin-bottom:0.3rem;}
+.fw-node p{font-size:0.78rem;color:var(--muted);}
+.fw-arrow{font-size:1.5rem;color:var(--accent);opacity:0.5;padding:0 0.2rem;}
+.inquiry-circle{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:0.9rem;color:#fff;box-shadow:0 0 30px var(--shadow);animation:pulse-glow 3s ease-in-out infinite;margin:1.5rem auto 0.6rem;}
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 20px var(--shadow);}50%{box-shadow:0 0 40px rgba(59,91,219,0.3);}}
+
+/* CONCEPTS GRID */
+.concepts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem;}
+.concept-card{background:var(--surface);border:1.5px solid var(--border);border-radius:1rem;padding:1.4rem;transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s;position:relative;overflow:hidden;}
+.concept-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:opacity 0.3s;}
+.concept-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 6px 22px var(--shadow);}
+.concept-card:hover::before{opacity:1;}
+.concept-icon{font-size:1.9rem;margin-bottom:0.6rem;}
+.concept-card h3{font-size:1rem;font-weight:700;margin-bottom:0.3rem;}
+.concept-card p{font-size:0.81rem;color:var(--muted);margin-bottom:0.8rem;}
+
+/* TABS */
+.topics-tabs{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.8rem;}
+.tab-btn{background:var(--surface2);border:1.5px solid var(--border);color:var(--muted);padding:0.45rem 1rem;border-radius:0.5rem;font-size:0.82rem;cursor:pointer;transition:all 0.2s;}
+.tab-btn.active,.tab-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+.tab-pane{display:none;animation:fadeIn 0.3s ease;}
+.tab-pane.active{display:block;}
+.topic-detail{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+@media(max-width:640px){.topic-detail{grid-template-columns:1fr;}}
+.topic-info h3{font-size:1.2rem;font-weight:700;margin-bottom:0.7rem;}
+.topic-info p{color:var(--muted);margin-bottom:0.9rem;font-size:0.9rem;}
+.topic-bullets{list-style:none;display:flex;flex-direction:column;gap:0.4rem;}
+.topic-bullets li{display:flex;align-items:flex-start;gap:0.5rem;font-size:0.84rem;color:var(--muted);}
+.topic-bullets li::before{content:'▸';color:var(--accent);flex-shrink:0;margin-top:0.12rem;}
+.topic-visual{background:var(--surface2);border:1px solid var(--border);border-radius:1rem;padding:1.4rem;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:190px;}
+
+/* REVEAL BUTTON */
+.reveal-btn{display:inline-flex;align-items:center;gap:0.4rem;margin-top:0.6rem;background:#fff;border:1.5px solid var(--accent);color:var(--accent);padding:0.38rem 1rem;border-radius:0.5rem;font-size:0.8rem;font-weight:700;cursor:pointer;transition:background 0.2s,color 0.2s;}
+.reveal-btn:hover{background:var(--accent);color:#fff;}
+.reveal-panel{display:none;margin-top:0.9rem;background:#eef2ff;border:1px solid #c5d0f8;border-radius:0.8rem;padding:1rem 1.2rem;animation:fadeIn 0.25s ease;}
+.reveal-panel.open{display:block;}
+.reveal-panel h4{font-size:0.82rem;font-weight:700;color:var(--accent);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.07em;}
+.reveal-panel ul{list-style:none;display:flex;flex-direction:column;gap:0.35rem;}
+.reveal-panel ul li{font-size:0.83rem;color:var(--text);display:flex;gap:0.5rem;}
+.reveal-panel ul li::before{content:'•';color:var(--accent);flex-shrink:0;}
+.rle-panel{background:#e0f7f0;border:1px solid #a7dfc9;}
+.rle-panel h4{color:var(--accent4);}
+.rle-panel ul li::before{color:var(--accent4);}
+
+/* CONTEXTS */
+.contexts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;}
+.context-card{background:var(--surface);border:1.5px solid var(--border);border-radius:1rem;padding:1.3rem;text-align:center;transition:transform 0.3s,box-shadow 0.3s;}
+.context-card:hover{transform:translateY(-3px);box-shadow:0 5px 18px rgba(0,0,0,0.08);}
+.c-icon{font-size:2rem;margin-bottom:0.5rem;display:block;}
+.context-card h3{font-size:0.93rem;font-weight:700;margin-bottom:0.3rem;}
+.context-card p{font-size:0.77rem;color:var(--muted);margin-bottom:0.6rem;}
+
+/* TIMELINE */
+.timeline{position:relative;padding:1rem 0;}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2),var(--accent3),var(--accent4));transform:translateX(-50%);}
+@media(max-width:700px){.timeline::before{left:1.4rem;}}
+.tl-item{display:flex;justify-content:flex-end;padding-right:calc(50% + 2rem);margin-bottom:2.2rem;position:relative;}
+.tl-item:nth-child(even){justify-content:flex-start;padding-right:0;padding-left:calc(50% + 2rem);}
+@media(max-width:700px){.tl-item,.tl-item:nth-child(even){padding-left:4rem;padding-right:0;justify-content:flex-start;}}
+.tl-dot{position:absolute;left:50%;top:1.1rem;width:13px;height:13px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);transform:translateX(-50%);box-shadow:0 0 8px var(--shadow);}
+@media(max-width:700px){.tl-dot{left:1.4rem;}}
+.tl-card{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1.3rem;max-width:370px;box-shadow:0 2px 10px rgba(0,0,0,0.04);}
+.step-num{font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.3rem;}
+.tl-card h3{font-size:0.97rem;font-weight:700;margin-bottom:0.3rem;}
+.tl-card p{font-size:0.81rem;color:var(--muted);}
+
+/* ASSESSMENT */
+.assessment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:1.1rem;}
+.assess-card{background:var(--surface);border:1.5px solid var(--border);border-radius:1rem;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,0.04);}
+.assess-badge{display:inline-block;font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.18rem 0.65rem;border-radius:2rem;margin-bottom:0.7rem;}
+.badge-sl{background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;}
+.badge-hl{background:#fce7f3;color:#9d174d;border:1px solid #fbcfe8;}
+.badge-both{background:#dcfce7;color:#166534;border:1px solid #bbf7d0;}
+.assess-card h3{font-size:0.97rem;font-weight:700;margin-bottom:0.45rem;}
+.assess-card p{font-size:0.81rem;color:var(--muted);}
+.assess-card .hours{margin-top:0.7rem;font-size:0.74rem;color:var(--accent);font-weight:600;}
+
+/* HL */
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;}
+.hl-card{background:var(--surface);border:1.5px solid #fbcfe8;border-radius:1rem;padding:1.5rem;position:relative;box-shadow:0 2px 10px rgba(0,0,0,0.04);}
+.hl-card::after{content:'HL';position:absolute;top:1rem;right:1rem;font-size:0.67rem;font-weight:800;letter-spacing:0.12em;color:var(--accent3);background:#fce7f3;border:1px solid #fbcfe8;border-radius:2rem;padding:0.14rem 0.5rem;}
+.hl-card h3{font-size:0.97rem;font-weight:700;margin-bottom:0.4rem;}
+.hl-card p{font-size:0.81rem;color:var(--muted);margin-bottom:0.6rem;}
+
+/* ATTRIBUTES */
+.attr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;}
+.attr-card{background:var(--surface2);border:1px solid var(--border);border-radius:0.8rem;padding:1.1rem;text-align:center;transition:transform 0.3s,border-color 0.3s;}
+.attr-card:hover{transform:scale(1.04);border-color:var(--accent);}
+.attr-card .icon{font-size:1.7rem;margin-bottom:0.4rem;display:block;}
+.attr-card strong{display:block;font-size:0.86rem;color:var(--text);margin-bottom:0.2rem;}
+.attr-card p{font-size:0.78rem;color:var(--muted);}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;font-size:0.84rem;}
+th{text-align:left;padding:0.75rem;color:var(--accent);border-bottom:2px solid var(--border);}
+td{padding:0.7rem 0.75rem;border-bottom:1px solid var(--border);}
+tr:last-child td{border-bottom:none;}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+.reveal-delay-4{transition-delay:0.4s;}
+
+/* KEYFRAMES */
+@keyframes fadeSlideDown{from{opacity:0;transform:translateY(-14px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+
+/* FOOTER */
+footer{text-align:center;padding:2.2rem 1.5rem;border-top:1px solid var(--border);color:var(--muted);font-size:0.81rem;}
+footer a{color:var(--accent2);text-decoration:none;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+    IB Digital Society
+  </div>
+  <div class="nav-links">
+    <a href="#what">Intro</a>
+    <a href="#framework">Framework</a>
+    <a href="#concepts">Concepts</a>
+    <a href="#content-topics">Content</a>
+    <a href="#contexts">Contexts</a>
+    <a href="#assessment">Assessment</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow" style="animation:fadeSlideDown 0.8s ease both">IB Diploma Programme · First Assessment 2024</div>
+  <h1 class="hero-title" style="animation:fadeSlideDown 0.9s 0.1s ease both">Welcome to<br><span class="gradient-text">Digital Society</span></h1>
+  <p class="hero-sub" style="animation:fadeSlideDown 1s 0.2s ease both">We are <em>(in)</em> a digital society. Digital systems are transforming how we think, communicate, collaborate and create. This course invites you to explore that changing world — and imagine where we might go next.</p>
+  <div class="hero-ctas" style="animation:fadeSlideDown 1s 0.3s ease both">
+    <a href="#framework" class="btn-primary">Explore the Course →</a>
+    <a href="#content-topics" class="btn-outline">View Topics</a>
+  </div>
+  <div class="scroll-hint" style="margin-top:1.5rem;">
+    <span>Scroll to explore</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stats-grid">
+    <div class="reveal"><span class="stat-num"><span class="count-up" data-target="7">0</span></span><span class="stat-label">Core Concepts</span></div>
+    <div class="reveal reveal-delay-1"><span class="stat-num"><span class="count-up" data-target="7">0</span></span><span class="stat-label">Content Topics</span></div>
+    <div class="reveal reveal-delay-2"><span class="stat-num"><span class="count-up" data-target="7">0</span></span><span class="stat-label">Real-World Contexts</span></div>
+    <div class="reveal reveal-delay-3"><span class="stat-num"><span class="count-up" data-target="150">0</span>+</span><span class="stat-label">SL Teaching Hours</span></div>
+    <div class="reveal reveal-delay-4"><span class="stat-num"><span class="count-up" data-target="240">0</span>+</span><span class="stat-label">HL Teaching Hours</span></div>
+  </div>
+</div>
+
+<!-- WHAT IS DS -->
+<section class="sec" id="what">
+  <div class="two-col">
+    <div>
+      <span class="section-label reveal">Introduction — 1.1</span>
+      <h2 class="section-title reveal reveal-delay-1">What is Digital Society?</h2>
+      <p class="reveal reveal-delay-2" style="color:var(--muted);margin-bottom:0.9rem;"><strong style="color:var(--text);">"Digital society"</strong> is a contested term describing contemporary life shaped by digital systems. There may be <em>multiple</em> digital societies, not just one.</p>
+      <p class="reveal reveal-delay-2" style="color:var(--muted);margin-bottom:0.9rem;">The course bridges <strong style="color:var(--text);">social sciences and humanities</strong> to explore impacts and implications of digital systems for people and communities worldwide.</p>
+      <ul class="pill-list reveal reveal-delay-3">
+        <li class="pill">Information Age</li><li class="pill">Fourth Industrial Revolution</li>
+        <li class="pill">Network Society</li><li class="pill">Digitalization</li>
+        <li class="pill">Digital Divide</li><li class="pill">Analogue vs Digital</li>
+      </ul>
+    </div>
+    <div class="quote-card reveal reveal-delay-2">
+      <p style="margin-top:1.4rem;">"Digital systems are changing our world and transforming how we think, communicate, collaborate and create."</p>
+      <p style="margin-top:0.8rem;font-size:0.8rem;color:var(--muted);font-style:normal;">— IB Digital Society Guide, 2022</p>
+    </div>
+  </div>
+
+  <!-- Analogue vs Digital diagram -->
+  <div class="card reveal" style="margin-top:2rem;">
+    <h3 style="font-size:0.93rem;margin-bottom:1rem;color:var(--accent2);">🔄 Analogue vs Digital — The Foundation</h3>
+    <div style="display:flex;gap:2rem;flex-wrap:wrap;align-items:center;justify-content:center;">
+      <div style="text-align:center;">
+        <svg viewBox="0 0 220 80" width="210" height="80"><path d="M0 40 Q27 8 55 40 Q83 72 110 40 Q137 8 165 40 Q193 72 220 40" fill="none" stroke="#e03572" stroke-width="2.5"/><text x="110" y="74" text-anchor="middle" font-size="11" fill="#5c6880">Analogue — continuous wave</text></svg>
+      </div>
+      <div style="font-size:1.6rem;color:var(--muted);">→</div>
+      <div style="text-align:center;">
+        <svg viewBox="0 0 220 80" width="210" height="80"><polyline points="0,62 0,18 44,18 44,62 88,62 88,18 132,18 132,62 176,62 176,18 220,18 220,62" fill="none" stroke="#3b5bdb" stroke-width="2.5"/><text x="110" y="74" text-anchor="middle" font-size="11" fill="#5c6880">Digital — discrete 0s &amp; 1s</text></svg>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:0.82rem;color:var(--muted);margin-top:0.6rem;"><strong style="color:var(--text);">Digitization</strong> converts continuous analogue signals into discrete digital data — the foundation of all digital systems.</p>
+  </div>
+
+  <!-- Milestones -->
+  <div class="card reveal" style="margin-top:1.2rem;">
+    <h3 style="font-size:0.93rem;margin-bottom:1.2rem;color:var(--accent2);">📅 Milestones in Digital Society</h3>
+    <div style="position:relative;padding-bottom:1rem;">
+      <div style="height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3),var(--accent4));border-radius:3px;margin-top:2.2rem;"></div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.4rem;position:absolute;top:0;left:0;right:0;">
+        <div style="text-align:center;flex:1;min-width:70px;"><div style="font-size:0.7rem;color:var(--accent);font-weight:700;">1960s</div><div style="font-size:0.7rem;color:var(--muted);">Integrated Circuit</div></div>
+        <div style="text-align:center;flex:1;min-width:70px;"><div style="font-size:0.7rem;color:var(--accent2);font-weight:700;">1970s</div><div style="font-size:0.7rem;color:var(--muted);">Microprocessor</div></div>
+        <div style="text-align:center;flex:1;min-width:70px;"><div style="font-size:0.7rem;color:var(--accent3);font-weight:700;">1990s</div><div style="font-size:0.7rem;color:var(--muted);">The Internet</div></div>
+        <div style="text-align:center;flex:1;min-width:70px;"><div style="font-size:0.7rem;color:var(--accent4);font-weight:700;">2000s</div><div style="font-size:0.7rem;color:var(--muted);">Social Media</div></div>
+        <div style="text-align:center;flex:1;min-width:70px;"><div style="font-size:0.7rem;color:#d97706;font-weight:700;">2010s</div><div style="font-size:0.7rem;color:var(--muted);">Mobile & Cloud</div></div>
+        <div style="text-align:center;flex:1;min-width:70px;"><div style="font-size:0.7rem;color:var(--accent3);font-weight:700;">2020s</div><div style="font-size:0.7rem;color:var(--muted);">Generative AI</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="section-gap"></div>
+
+<!-- FRAMEWORK -->
+<div style="padding:3rem 1.5rem;background:var(--surface2);">
+  <div class="sec-surface" id="framework" style="padding-top:2rem;padding-bottom:2rem;">
+    <span class="section-label reveal">Course Structure</span>
+    <h2 class="section-title reveal reveal-delay-1">The Course Framework</h2>
+    <p class="section-desc reveal reveal-delay-2">Three interlocking elements drive inquiry throughout the course.</p>
+    <div class="fw-row reveal reveal-delay-2">
+      <div class="fw-node"><div class="icon">💡</div><h3 style="color:var(--accent);">Concepts</h3><p>7 powerful lenses for inquiry</p></div>
+      <div class="fw-arrow">×</div>
+      <div class="fw-node"><div class="icon">🖥️</div><h3 style="color:var(--accent2);">Content</h3><p>7 digital systems topics</p></div>
+      <div class="fw-arrow">×</div>
+      <div class="fw-node"><div class="icon">🌐</div><h3 style="color:var(--accent3);">Contexts</h3><p>7 real-world areas of life</p></div>
+    </div>
+    <div style="display:flex;justify-content:center;margin-top:1.8rem;">
+      <div style="text-align:center;">
+        <div class="inquiry-circle reveal reveal-delay-3"><span style="font-size:1.4rem;">🔍</span><span>Inquiry</span></div>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:0.5rem;max-width:260px;margin-left:auto;margin-right:auto;">The three elements come together through real-world inquiry.</p>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem;background:#eef2ff;border:1px solid #c5d0f8;border-radius:0.8rem;padding:0.9rem 1.3rem;" class="reveal">
+      <p style="font-size:0.84rem;color:var(--muted);">📌 <strong style="color:var(--text);">Key idea:</strong> Inquiry is <em>iterative</em> — you revisit and deepen ideas throughout the course, not cover topics once and move on.</p>
+    </div>
+  </div>
+</div>
+<div class="section-gap"></div>
+
+<!-- CONCEPTS -->
+<section class="sec" id="concepts">
+  <span class="section-label reveal">Topic 2</span>
+  <h2 class="section-title reveal reveal-delay-1">The 7 Core Concepts</h2>
+  <p class="section-desc reveal reveal-delay-2">Concepts are lenses — not facts to memorize. Use the buttons on each card to see sample questions and real-life examples.</p>
+  <div class="concepts-grid">
+
+    <!-- CHANGE -->
+    <div class="concept-card reveal">
+      <div class="concept-icon">🔄</div>
+      <h3>Change</h3>
+      <p>How digital systems evolve and transform society — past, present and future.</p>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="reveal-btn" onclick="togglePanel(this,'cq-change')">❓ Sample Questions</button>
+        <button class="reveal-btn" onclick="togglePanel(this,'rle-change')">🌍 Real-Life Examples</button>
+      </div>
+      <div class="reveal-panel" id="cq-change">
+        <h4>Sample Questions</h4>
+        <ul>
+          <li>Is technological change inevitable, or is it driven by specific social forces?</li>
+          <li>How has the introduction of smartphones changed communication in your community?</li>
+          <li>To what extent does digital technology represent a break from the past?</li>
+        </ul>
+      </div>
+      <div class="reveal-panel rle-panel" id="rle-change">
+        <h4>Real-Life Examples</h4>
+        <ul>
+          <li>The shift from physical music (CDs) to streaming (Spotify, Apple Music)</li>
+          <li>COVID-19 accelerating remote work and online learning worldwide</li>
+          <li>The rise of cashless payments replacing banknotes in Sweden and Thailand</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- EXPRESSION -->
+    <div class="concept-card reveal reveal-delay-1">
+      <div class="concept-icon">🎨</div>
+      <h3>Expression</h3>
+      <p>How digital media shapes storytelling, art, activism and self-representation.</p>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="reveal-btn" onclick="togglePanel(this,'cq-expr')">❓ Sample Questions</button>
+        <button class="reveal-btn" onclick="togglePanel(this,'rle-expr')">🌍 Real-Life Examples</button>
+      </div>
+      <div class="reveal-panel" id="cq-expr">
+        <h4>Sample Questions</h4>
+        <ul>
+          <li>In what ways do digital platforms both enable and limit self-expression?</li>
+          <li>Should AI-generated art be considered genuine creative expression?</li>
+          <li>How do memes function as a form of political expression?</li>
+        </ul>
+      </div>
+      <div class="reveal-panel rle-panel" id="rle-expr">
+        <h4>Real-Life Examples</h4>
+        <ul>
+          <li>TikTok enabling young creators to reach millions without traditional media</li>
+          <li>The Black Lives Matter movement amplified via Twitter/X hashtags</li>
+          <li>AI-generated images winning art competitions (Jason Allen, 2022)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- IDENTITY -->
+    <div class="concept-card reveal reveal-delay-2">
+      <div class="concept-icon">🪪</div>
+      <h3>Identity</h3>
+      <p>How online and offline identities are formed, shift over time, and intersect.</p>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="reveal-btn" onclick="togglePanel(this,'cq-id')">❓ Sample Questions</button>
+        <button class="reveal-btn" onclick="togglePanel(this,'rle-id')">🌍 Real-Life Examples</button>
+      </div>
+      <div class="reveal-panel" id="cq-id">
+        <h4>Sample Questions</h4>
+        <ul>
+          <li>How do social media profiles shape how we present ourselves to others?</li>
+          <li>To what extent is an online identity "real"?</li>
+          <li>Does the use of avatars and usernames liberate or disguise identity?</li>
+        </ul>
+      </div>
+      <div class="reveal-panel rle-panel" id="rle-id">
+        <h4>Real-Life Examples</h4>
+        <ul>
+          <li>Instagram filters and photo editing reshaping beauty standards globally</li>
+          <li>Catfishing and fake profiles on dating apps (e.g., Tinder)</li>
+          <li>LGBTQ+ youth using anonymous platforms to explore identity safely</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- POWER -->
+    <div class="concept-card reveal reveal-delay-3">
+      <div class="concept-icon">⚡</div>
+      <h3>Power</h3>
+      <p>How digital systems distribute — or concentrate — power across individuals and institutions.</p>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="reveal-btn" onclick="togglePanel(this,'cq-power')">❓ Sample Questions</button>
+        <button class="reveal-btn" onclick="togglePanel(this,'rle-power')">🌍 Real-Life Examples</button>
+      </div>
+      <div class="reveal-panel" id="cq-power">
+        <h4>Sample Questions</h4>
+        <ul>
+          <li>Is it inevitable that power in digital society is unequally distributed?</li>
+          <li>How do Big Tech companies exercise power over users and governments?</li>
+          <li>Can digital tools give citizens power over authoritarian governments?</li>
+        </ul>
+      </div>
+      <div class="reveal-panel rle-panel" id="rle-power">
+        <h4>Real-Life Examples</h4>
+        <ul>
+          <li>Meta's ability to moderate (or ban) world leaders on Facebook/Instagram</li>
+          <li>WikiLeaks releasing classified government documents online</li>
+          <li>China's Great Firewall restricting internet access for 1.4 billion people</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SPACE -->
+    <div class="concept-card reveal">
+      <div class="concept-icon">🗺️</div>
+      <h3>Space</h3>
+      <p>How digital systems reshape physical, virtual and social spaces.</p>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="reveal-btn" onclick="togglePanel(this,'cq-space')">❓ Sample Questions</button>
+        <button class="reveal-btn" onclick="togglePanel(this,'rle-space')">🌍 Real-Life Examples</button>
+      </div>
+      <div class="reveal-panel" id="cq-space">
+        <h4>Sample Questions</h4>
+        <ul>
+          <li>Do physical or political borders still have meaning in a digital society?</li>
+          <li>How does remote work change the concept of "workplace"?</li>
+          <li>In what ways do smart cities use digital systems to manage urban space?</li>
+        </ul>
+      </div>
+      <div class="reveal-panel rle-panel" id="rle-space">
+        <h4>Real-Life Examples</h4>
+        <ul>
+          <li>Zoom meetings making geography irrelevant for office work (2020–present)</li>
+          <li>Singapore's Smart Nation initiative using sensors to manage urban flow</li>
+          <li>Metaverse platforms (Meta Horizon, Roblox) creating virtual social spaces</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SYSTEMS -->
+    <div class="concept-card reveal reveal-delay-1">
+      <div class="concept-icon">⚙️</div>
+      <h3>Systems</h3>
+      <p>How interconnected elements create structure, order — and unintended consequences.</p>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="reveal-btn" onclick="togglePanel(this,'cq-sys')">❓ Sample Questions</button>
+        <button class="reveal-btn" onclick="togglePanel(this,'rle-sys')">🌍 Real-Life Examples</button>
+      </div>
+      <div class="reveal-panel" id="cq-sys">
+        <h4>Sample Questions</h4>
+        <ul>
+          <li>How might introducing one new technology cause unintended changes across a system?</li>
+          <li>Are digital systems distinct from social systems?</li>
+          <li>What are the human elements embedded in a "machine" system?</li>
+        </ul>
+      </div>
+      <div class="reveal-panel rle-panel" id="rle-sys">
+        <h4>Real-Life Examples</h4>
+        <ul>
+          <li>Recommendation algorithms on YouTube creating "rabbit holes" of extreme content</li>
+          <li>The 2010 Flash Crash — automated trading algorithms causing a US stock market drop</li>
+          <li>Smartphone adoption leading to unexpected decline in teen in-person socializing</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- VALUES & ETHICS -->
+    <div class="concept-card reveal reveal-delay-2">
+      <div class="concept-icon">⚖️</div>
+      <h3>Values &amp; Ethics</h3>
+      <p>How right/wrong, fair/unfair, legal/illegal questions apply to digital life.</p>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="reveal-btn" onclick="togglePanel(this,'cq-eth')">❓ Sample Questions</button>
+        <button class="reveal-btn" onclick="togglePanel(this,'rle-eth')">🌍 Real-Life Examples</button>
+      </div>
+      <div class="reveal-panel" id="cq-eth">
+        <h4>Sample Questions</h4>
+        <ul>
+          <li>Can universal digital ethics exist across different cultures and legal systems?</li>
+          <li>Who is responsible when an AI system causes harm?</li>
+          <li>Is it ethical to use AI to generate content without disclosing it?</li>
+        </ul>
+      </div>
+      <div class="reveal-panel rle-panel" id="rle-eth">
+        <h4>Real-Life Examples</h4>
+        <ul>
+          <li>The Cambridge Analytica scandal — Facebook data used to influence elections</li>
+          <li>EU AI Act (2024) setting legal boundaries for high-risk AI systems</li>
+          <li>Schools banning ChatGPT, then reconsidering — academic integrity debate</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+<div class="section-gap"></div>
+
+<!-- CONTENT TOPICS (TABBED) -->
+<div style="padding:3rem 1.5rem;background:var(--surface2);">
+  <div class="sec-surface" id="content-topics" style="padding-top:2rem;padding-bottom:2rem;">
+    <span class="section-label reveal">Topic 3</span>
+    <h2 class="section-title reveal reveal-delay-1">Content Topics</h2>
+    <p class="section-desc reveal reveal-delay-2">Seven areas provide technical knowledge for inquiry. Use the buttons inside each tab to reveal sample questions and real-life examples.</p>
+
+    <div class="topics-tabs reveal reveal-delay-2">
+      <button class="tab-btn active" onclick="switchTab(0)">📊 Data</button>
+      <button class="tab-btn" onclick="switchTab(1)">🧮 Algorithms</button>
+      <button class="tab-btn" onclick="switchTab(2)">💻 Computers</button>
+      <button class="tab-btn" onclick="switchTab(3)">🌐 Networks</button>
+      <button class="tab-btn" onclick="switchTab(4)">📱 Media</button>
+      <button class="tab-btn" onclick="switchTab(5)">🤖 AI</button>
+      <button class="tab-btn" onclick="switchTab(6)">🦾 Robots</button>
+    </div>
+
+    <!-- DATA -->
+    <div class="tab-pane active" id="tab-0">
+      <div class="topic-detail">
+        <div class="topic-info">
+          <h3>3.1 Data</h3>
+          <p>Data is the raw material of digital society — how it's collected, stored, and used shapes everything.</p>
+          <ul class="topic-bullets">
+            <li>Data vs. information vs. knowledge vs. wisdom (DIKW)</li>
+            <li>Types: quantitative, qualitative, metadata, big data</li>
+            <li>Lifecycle: create → store → process → analyse → preserve → reuse</li>
+            <li>Big data: Volume, Variety, Velocity, Veracity</li>
+            <li>Dilemmas: privacy, surveillance, bias, ownership</li>
+          </ul>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem;">
+            <button class="reveal-btn" onclick="togglePanel(this,'cq-data')">❓ Sample Questions</button>
+            <button class="reveal-btn" onclick="togglePanel(this,'rle-data')">🌍 Real-Life Examples</button>
+          </div>
+          <div class="reveal-panel" id="cq-data">
+            <h4>Sample Questions</h4>
+            <ul>
+              <li>Who should own the personal data that platforms collect about users?</li>
+              <li>To what extent does big data improve healthcare outcomes?</li>
+              <li>How can data bias lead to unfair outcomes for specific communities?</li>
+            </ul>
+          </div>
+          <div class="reveal-panel rle-panel" id="rle-data">
+            <h4>Real-Life Examples</h4>
+            <ul>
+              <li>Google storing search histories to personalize ads and results</li>
+              <li>Thailand's digital ID project collecting biometric data on citizens</li>
+              <li>Spotify Wrapped using 12 months of listening data to generate user summaries</li>
+            </ul>
+          </div>
+        </div>
+        <div class="topic-visual">
+          <svg viewBox="0 0 240 205" width="220" height="205">
+            <polygon points="120,12 20,195 220,195" fill="none" stroke="#3b5bdb" stroke-width="1.5" opacity="0.2"/>
+            <polygon points="120,12 58,115 182,115" fill="rgba(59,91,219,0.18)" stroke="#3b5bdb" stroke-width="1.2"/>
+            <polygon points="58,115 38,155 202,155" fill="rgba(12,142,224,0.14)" stroke="#0c8ee0" stroke-width="1.2"/>
+            <polygon points="38,155 20,195 220,195" fill="rgba(12,166,120,0.12)" stroke="#0ca678" stroke-width="1.2"/>
+            <text x="120" y="78" text-anchor="middle" font-size="10.5" fill="#1a1a2e" font-weight="700">Wisdom</text>
+            <text x="120" y="126" text-anchor="middle" font-size="10.5" fill="#1a1a2e">Knowledge</text>
+            <text x="120" y="164" text-anchor="middle" font-size="10.5" fill="#1a1a2e">Information</text>
+            <text x="120" y="192" text-anchor="middle" font-size="10.5" fill="#1a1a2e">Data</text>
+            <text x="120" y="203" text-anchor="middle" font-size="9" fill="#5c6880">DIKW Hierarchy</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALGORITHMS -->
+    <div class="tab-pane" id="tab-1">
+      <div class="topic-detail">
+        <div class="topic-info">
+          <h3>3.2 Algorithms</h3>
+          <p>Step-by-step instructions that power search engines, social feeds and AI — and raise ethical questions.</p>
+          <ul class="topic-bullets">
+            <li>Characteristics: unambiguous, finite, well-defined</li>
+            <li>Components: instructions, variables, conditionals, loops</li>
+            <li>Representations: flowchart, pseudocode, code</li>
+            <li>Uses: sorting, filtering, machine learning</li>
+            <li>Dilemmas: bias, black boxes, loss of human judgment</li>
+          </ul>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem;">
+            <button class="reveal-btn" onclick="togglePanel(this,'cq-algo')">❓ Sample Questions</button>
+            <button class="reveal-btn" onclick="togglePanel(this,'rle-algo')">🌍 Real-Life Examples</button>
+          </div>
+          <div class="reveal-panel" id="cq-algo">
+            <h4>Sample Questions</h4>
+            <ul>
+              <li>Should companies be required to explain how their algorithms make decisions?</li>
+              <li>To what extent do recommendation algorithms harm or benefit society?</li>
+              <li>Can an algorithm be held accountable for discriminatory outcomes?</li>
+            </ul>
+          </div>
+          <div class="reveal-panel rle-panel" id="rle-algo">
+            <h4>Real-Life Examples</h4>
+            <ul>
+              <li>Netflix's algorithm recommending shows based on 80% of viewing choices</li>
+              <li>COMPAS algorithm in the US predicting criminal re-offending — found to be racially biased</li>
+              <li>TikTok's For You Page algorithm making unknown creators go viral overnight</li>
+            </ul>
+          </div>
+        </div>
+        <div class="topic-visual">
+          <svg viewBox="0 0 200 230" width="170" height="230">
+            <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#3b5bdb"/></marker></defs>
+            <rect x="60" y="10" width="80" height="33" rx="6" fill="rgba(59,91,219,0.12)" stroke="#3b5bdb" stroke-width="1.5"/><text x="100" y="31" text-anchor="middle" font-size="10" fill="#1a1a2e">Start</text>
+            <line x1="100" y1="43" x2="100" y2="62" stroke="#3b5bdb" stroke-width="1.5" marker-end="url(#arr)"/>
+            <polygon points="100,62 70,92 130,92" fill="rgba(12,142,224,0.12)" stroke="#0c8ee0" stroke-width="1.5"/>
+            <text x="100" y="83" text-anchor="middle" font-size="9" fill="#1a1a2e">Condition?</text>
+            <line x1="100" y1="92" x2="100" y2="116" stroke="#0ca678" stroke-width="1.5"/><text x="108" y="108" font-size="9" fill="#0ca678">Yes</text>
+            <rect x="60" y="116" width="80" height="33" rx="6" fill="rgba(12,166,120,0.12)" stroke="#0ca678" stroke-width="1.5"/><text x="100" y="137" text-anchor="middle" font-size="10" fill="#1a1a2e">Process</text>
+            <line x1="100" y1="149" x2="100" y2="172" stroke="#3b5bdb" stroke-width="1.5"/>
+            <rect x="60" y="172" width="80" height="33" rx="6" fill="rgba(224,53,114,0.10)" stroke="#e03572" stroke-width="1.5"/><text x="100" y="193" text-anchor="middle" font-size="10" fill="#1a1a2e">End</text>
+            <line x1="130" y1="77" x2="168" y2="77" stroke="#e03572" stroke-width="1.5"/><text x="147" y="72" font-size="9" fill="#e03572">No</text>
+            <line x1="168" y1="77" x2="168" y2="188" stroke="#e03572" stroke-width="1.5"/>
+            <line x1="140" y1="188" x2="168" y2="188" stroke="#e03572" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPUTERS -->
+    <div class="tab-pane" id="tab-2">
+      <div class="topic-detail">
+        <div class="topic-info">
+          <h3>3.3 Computers</h3>
+          <p>A computer automatically executes instructions. From mainframes to wearables — five generations have reshaped society.</p>
+          <ul class="topic-bullets">
+            <li>Types: mainframe, server, PC, tablet, mobile, wearable</li>
+            <li>Hardware: CPU, memory, storage, input/output, sensors</li>
+            <li>Software: OS, applications, malicious software</li>
+            <li>Coding communicates instructions to computers</li>
+            <li>Evolution: 5 generations, Moore's Law, quantum computing</li>
+          </ul>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem;">
+            <button class="reveal-btn" onclick="togglePanel(this,'cq-comp')">❓ Sample Questions</button>
+            <button class="reveal-btn" onclick="togglePanel(this,'rle-comp')">🌍 Real-Life Examples</button>
+          </div>
+          <div class="reveal-panel" id="cq-comp">
+            <h4>Sample Questions</h4>
+            <ul>
+              <li>How has the miniaturization of computers changed everyday life?</li>
+              <li>Will quantum computing make current encryption obsolete?</li>
+              <li>To what extent has Moore's Law shaped the pace of social change?</li>
+            </ul>
+          </div>
+          <div class="reveal-panel rle-panel" id="rle-comp">
+            <h4>Real-Life Examples</h4>
+            <ul>
+              <li>Apple Watch detecting irregular heartbeats and alerting wearers to seek medical help</li>
+              <li>IBM's quantum computer (127 qubits) solving problems classical computers cannot</li>
+              <li>Smartphones replacing cameras, maps, wallets and alarm clocks in one device</li>
+            </ul>
+          </div>
+        </div>
+        <div class="topic-visual">
+          <svg viewBox="0 0 200 165" width="190" height="165">
+            <rect x="65" y="50" width="70" height="65" rx="5" fill="rgba(59,91,219,0.12)" stroke="#3b5bdb" stroke-width="2"/>
+            <text x="100" y="87" text-anchor="middle" font-size="11" fill="#1a1a2e" font-weight="700">CPU</text>
+            <line x1="65" y1="65" x2="45" y2="65" stroke="#0c8ee0" stroke-width="1.5"/><line x1="65" y1="82" x2="45" y2="82" stroke="#0c8ee0" stroke-width="1.5"/><line x1="65" y1="99" x2="45" y2="99" stroke="#0c8ee0" stroke-width="1.5"/>
+            <line x1="135" y1="65" x2="155" y2="65" stroke="#e03572" stroke-width="1.5"/><line x1="135" y1="82" x2="155" y2="82" stroke="#e03572" stroke-width="1.5"/><line x1="135" y1="99" x2="155" y2="99" stroke="#e03572" stroke-width="1.5"/>
+            <line x1="80" y1="50" x2="80" y2="30" stroke="#0ca678" stroke-width="1.5"/><line x1="100" y1="50" x2="100" y2="30" stroke="#0ca678" stroke-width="1.5"/><line x1="120" y1="50" x2="120" y2="30" stroke="#0ca678" stroke-width="1.5"/>
+            <line x1="80" y1="115" x2="80" y2="140" stroke="#d97706" stroke-width="1.5"/><line x1="100" y1="115" x2="100" y2="140" stroke="#d97706" stroke-width="1.5"/><line x1="120" y1="115" x2="120" y2="140" stroke="#d97706" stroke-width="1.5"/>
+            <text x="35" y="86" text-anchor="middle" font-size="8" fill="#0c8ee0">Input</text>
+            <text x="165" y="86" text-anchor="middle" font-size="8" fill="#e03572">Output</text>
+            <text x="100" y="22" text-anchor="middle" font-size="8" fill="#0ca678">Memory</text>
+            <text x="100" y="155" text-anchor="middle" font-size="8" fill="#d97706">Storage</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- NETWORKS -->
+    <div class="tab-pane" id="tab-3">
+      <div class="topic-detail">
+        <div class="topic-info">
+          <h3>3.4 Networks &amp; the Internet</h3>
+          <p>Networks connect computers, people and communities. The internet is digital society's defining infrastructure.</p>
+          <ul class="topic-bullets">
+            <li>Types: PAN, LAN, MAN, WAN; wired, wireless, cloud</li>
+            <li>Components: client, server, router, modem, switch</li>
+            <li>Security: authentication, encryption, VPN, firewalls</li>
+            <li>WWW vs the internet; HTTP, URLs, browsers</li>
+            <li>Dilemmas: privacy, hacking, cybercrime, surveillance</li>
+          </ul>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem;">
+            <button class="reveal-btn" onclick="togglePanel(this,'cq-net')">❓ Sample Questions</button>
+            <button class="reveal-btn" onclick="togglePanel(this,'rle-net')">🌍 Real-Life Examples</button>
+          </div>
+          <div class="reveal-panel" id="cq-net">
+            <h4>Sample Questions</h4>
+            <ul>
+              <li>Should access to the internet be considered a human right?</li>
+              <li>How does net neutrality affect who benefits from the internet?</li>
+              <li>To what extent is cybercrime a greater threat than physical crime?</li>
+            </ul>
+          </div>
+          <div class="reveal-panel rle-panel" id="rle-net">
+            <h4>Real-Life Examples</h4>
+            <ul>
+              <li>Myanmar government shutting down mobile internet during the 2021 coup</li>
+              <li>WannaCry ransomware attack crippling the UK's NHS hospital network (2017)</li>
+              <li>Starlink providing satellite internet to war zones and remote communities</li>
+            </ul>
+          </div>
+        </div>
+        <div class="topic-visual">
+          <svg viewBox="0 0 210 180" width="200" height="180">
+            <circle cx="105" cy="90" r="19" fill="rgba(59,91,219,0.15)" stroke="#3b5bdb" stroke-width="2"/>
+            <text x="105" y="94" text-anchor="middle" font-size="8.5" fill="#1a1a2e">Router</text>
+            <circle cx="38" cy="38" r="14" fill="rgba(12,142,224,0.12)" stroke="#0c8ee0" stroke-width="1.5"/><text x="38" y="42" text-anchor="middle" font-size="7.5" fill="#1a1a2e">PC</text>
+            <circle cx="172" cy="38" r="14" fill="rgba(12,142,224,0.12)" stroke="#0c8ee0" stroke-width="1.5"/><text x="172" y="42" text-anchor="middle" font-size="7.5" fill="#1a1a2e">Laptop</text>
+            <circle cx="178" cy="145" r="14" fill="rgba(12,166,120,0.12)" stroke="#0ca678" stroke-width="1.5"/><text x="178" y="149" text-anchor="middle" font-size="7.5" fill="#1a1a2e">Phone</text>
+            <circle cx="30" cy="145" r="14" fill="rgba(224,53,114,0.12)" stroke="#e03572" stroke-width="1.5"/><text x="30" y="149" text-anchor="middle" font-size="7.5" fill="#1a1a2e">IoT</text>
+            <circle cx="105" cy="166" r="14" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="1.5"/><text x="105" y="170" text-anchor="middle" font-size="7.5" fill="#1a1a2e">Server</text>
+            <line x1="105" y1="71" x2="52" y2="49" stroke="#3b5bdb" stroke-width="1.2" opacity="0.5"/>
+            <line x1="105" y1="71" x2="158" y2="49" stroke="#3b5bdb" stroke-width="1.2" opacity="0.5"/>
+            <line x1="105" y1="109" x2="165" y2="133" stroke="#3b5bdb" stroke-width="1.2" opacity="0.5"/>
+            <line x1="105" y1="109" x2="43" y2="133" stroke="#3b5bdb" stroke-width="1.2" opacity="0.5"/>
+            <line x1="105" y1="109" x2="105" y2="152" stroke="#3b5bdb" stroke-width="1.2" opacity="0.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEDIA -->
+    <div class="tab-pane" id="tab-4">
+      <div class="topic-detail">
+        <div class="topic-info">
+          <h3>3.5 Digital Media</h3>
+          <p>The convergence of computing, communication and content. From memes to deepfakes, media shapes culture and politics.</p>
+          <ul class="topic-bullets">
+            <li>Types: text, images, audio, video, gaming, blogs, podcasts</li>
+            <li>User-generated content; AI-generated content and deepfakes</li>
+            <li>Immersive media: AR, VR, Mixed Reality (XR)</li>
+            <li>Rapid sharing, interactivity, convergence of media forms</li>
+            <li>Dilemmas: addiction, misinformation, censorship, copyright</li>
+          </ul>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem;">
+            <button class="reveal-btn" onclick="togglePanel(this,'cq-media')">❓ Sample Questions</button>
+            <button class="reveal-btn" onclick="togglePanel(this,'rle-media')">🌍 Real-Life Examples</button>
+          </div>
+          <div class="reveal-panel" id="cq-media">
+            <h4>Sample Questions</h4>
+            <ul>
+              <li>Should platforms be legally responsible for misinformation spread on their networks?</li>
+              <li>How do deepfakes threaten trust in digital media?</li>
+              <li>To what extent has social media replaced traditional journalism?</li>
+            </ul>
+          </div>
+          <div class="reveal-panel rle-panel" id="rle-media">
+            <h4>Real-Life Examples</h4>
+            <ul>
+              <li>Deepfake video of Ukrainian President Zelensky calling troops to surrender (2022)</li>
+              <li>YouTube's Content ID system automatically detecting and removing copyrighted music</li>
+              <li>Thailand's PDPA law restricting how businesses collect and use personal media data</li>
+            </ul>
+          </div>
+        </div>
+        <div class="topic-visual" style="display:flex;flex-direction:column;align-items:center;gap:0.7rem;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.55rem;width:100%;max-width:210px;">
+            <div style="background:#eef2ff;border:1px solid #c5d0f8;border-radius:0.5rem;padding:0.6rem;text-align:center;font-size:0.78rem;color:var(--accent);">📝 Text</div>
+            <div style="background:#e0f2fe;border:1px solid #bae6fd;border-radius:0.5rem;padding:0.6rem;text-align:center;font-size:0.78rem;color:var(--accent2);">🖼️ Images</div>
+            <div style="background:#fce7f3;border:1px solid #fbcfe8;border-radius:0.5rem;padding:0.6rem;text-align:center;font-size:0.78rem;color:var(--accent3);">🎵 Audio</div>
+            <div style="background:#dcfce7;border:1px solid #bbf7d0;border-radius:0.5rem;padding:0.6rem;text-align:center;font-size:0.78rem;color:var(--accent4);">🎥 Video</div>
+            <div style="background:#fef9c3;border:1px solid #fde68a;border-radius:0.5rem;padding:0.6rem;text-align:center;font-size:0.78rem;color:#854d0e;">🕹️ Gaming</div>
+            <div style="background:#f3e8ff;border:1px solid #e9d5ff;border-radius:0.5rem;padding:0.6rem;text-align:center;font-size:0.78rem;color:#6b21a8;">🥽 AR/VR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI -->
+    <div class="tab-pane" id="tab-5">
+      <div class="topic-detail">
+        <div class="topic-info">
+          <h3>3.6 Artificial Intelligence</h3>
+          <p>Systems that perform tasks requiring human-like cognition — one of the fastest-evolving and most debated fields.</p>
+          <ul class="topic-bullets">
+            <li>Types: narrow/weak AI vs strong/general AI; the Turing test</li>
+            <li>Machine learning: supervised, unsupervised, reinforcement, deep learning</li>
+            <li>Uses: facial recognition, NLP, image analysis</li>
+            <li>Evolution: AI winters, cybernetics, the singularity</li>
+            <li>Dilemmas: bias, transparency, automation and displacement</li>
+          </ul>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem;">
+            <button class="reveal-btn" onclick="togglePanel(this,'cq-ai')">❓ Sample Questions</button>
+            <button class="reveal-btn" onclick="togglePanel(this,'rle-ai')">🌍 Real-Life Examples</button>
+          </div>
+          <div class="reveal-panel" id="cq-ai">
+            <h4>Sample Questions</h4>
+            <ul>
+              <li>To what extent should AI systems be used in medical diagnosis?</li>
+              <li>Who is accountable when an AI system makes a harmful decision?</li>
+              <li>Will AI eliminate more jobs than it creates, and who will be most affected?</li>
+            </ul>
+          </div>
+          <div class="reveal-panel rle-panel" id="rle-ai">
+            <h4>Real-Life Examples</h4>
+            <ul>
+              <li>ChatGPT reaching 100 million users in 2 months — the fastest-growing app ever</li>
+              <li>Amazon scrapping its AI hiring tool after it was found to discriminate against women</li>
+              <li>AI detecting early-stage cancer in breast scans more accurately than human radiologists</li>
+            </ul>
+          </div>
+        </div>
+        <div class="topic-visual">
+          <svg viewBox="0 0 210 180" width="200" height="180">
+            <circle cx="30" cy="50" r="12" fill="rgba(12,142,224,0.15)" stroke="#0c8ee0" stroke-width="1.5"/>
+            <circle cx="30" cy="90" r="12" fill="rgba(12,142,224,0.15)" stroke="#0c8ee0" stroke-width="1.5"/>
+            <circle cx="30" cy="130" r="12" fill="rgba(12,142,224,0.15)" stroke="#0c8ee0" stroke-width="1.5"/>
+            <circle cx="105" cy="35" r="12" fill="rgba(59,91,219,0.15)" stroke="#3b5bdb" stroke-width="1.5"/>
+            <circle cx="105" cy="70" r="12" fill="rgba(59,91,219,0.15)" stroke="#3b5bdb" stroke-width="1.5"/>
+            <circle cx="105" cy="110" r="12" fill="rgba(59,91,219,0.15)" stroke="#3b5bdb" stroke-width="1.5"/>
+            <circle cx="105" cy="145" r="12" fill="rgba(59,91,219,0.15)" stroke="#3b5bdb" stroke-width="1.5"/>
+            <circle cx="180" cy="65" r="12" fill="rgba(12,166,120,0.15)" stroke="#0ca678" stroke-width="1.5"/>
+            <circle cx="180" cy="115" r="12" fill="rgba(12,166,120,0.15)" stroke="#0ca678" stroke-width="1.5"/>
+            <line x1="42" y1="50" x2="93" y2="35" stroke="#3b5bdb" stroke-width="0.8" opacity="0.4"/>
+            <line x1="42" y1="50" x2="93" y2="70" stroke="#3b5bdb" stroke-width="0.8" opacity="0.4"/>
+            <line x1="42" y1="90" x2="93" y2="70" stroke="#3b5bdb" stroke-width="0.8" opacity="0.4"/>
+            <line x1="42" y1="90" x2="93" y2="110" stroke="#3b5bdb" stroke-width="0.8" opacity="0.4"/>
+            <line x1="42" y1="130" x2="93" y2="110" stroke="#3b5bdb" stroke-width="0.8" opacity="0.4"/>
+            <line x1="42" y1="130" x2="93" y2="145" stroke="#3b5bdb" stroke-width="0.8" opacity="0.4"/>
+            <line x1="117" y1="35" x2="168" y2="65" stroke="#0ca678" stroke-width="0.8" opacity="0.4"/>
+            <line x1="117" y1="70" x2="168" y2="65" stroke="#0ca678" stroke-width="0.8" opacity="0.4"/>
+            <line x1="117" y1="110" x2="168" y2="115" stroke="#0ca678" stroke-width="0.8" opacity="0.4"/>
+            <line x1="117" y1="145" x2="168" y2="115" stroke="#0ca678" stroke-width="0.8" opacity="0.4"/>
+            <text x="30" y="165" text-anchor="middle" font-size="8" fill="#0c8ee0">Input</text>
+            <text x="105" y="165" text-anchor="middle" font-size="8" fill="#3b5bdb">Hidden</text>
+            <text x="180" y="143" text-anchor="middle" font-size="8" fill="#0ca678">Output</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROBOTS -->
+    <div class="tab-pane" id="tab-6">
+      <div class="topic-detail">
+        <div class="topic-info">
+          <h3>3.7 Robots &amp; Autonomous Technologies</h3>
+          <p>Systems that sense, think and act with some independence — from factory floors to your home.</p>
+          <ul class="topic-bullets">
+            <li>Types: industrial, service, social robots; drones; autonomous vehicles</li>
+            <li>IoT: everyday objects connected to the internet</li>
+            <li>Features: sensory input, logical reasoning, physical interaction</li>
+            <li>Evolution: from mechanical automata to cognitive robotics</li>
+            <li>Dilemmas: uncanny valley, worker displacement, robot rights, governance</li>
+          </ul>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem;">
+            <button class="reveal-btn" onclick="togglePanel(this,'cq-robot')">❓ Sample Questions</button>
+            <button class="reveal-btn" onclick="togglePanel(this,'rle-robot')">🌍 Real-Life Examples</button>
+          </div>
+          <div class="reveal-panel" id="cq-robot">
+            <h4>Sample Questions</h4>
+            <ul>
+              <li>Should self-driving cars be programmed to prioritize the driver or pedestrians in a crash?</li>
+              <li>To what extent do social robots reduce loneliness in elderly care settings?</li>
+              <li>Who should be legally responsible if an autonomous vehicle causes an accident?</li>
+            </ul>
+          </div>
+          <div class="reveal-panel rle-panel" id="rle-robot">
+            <h4>Real-Life Examples</h4>
+            <ul>
+              <li>Waymo's self-driving taxis operating commercially in San Francisco and Phoenix</li>
+              <li>Boston Dynamics' Spot robot being used by police for surveillance in New York</li>
+              <li>Amazon deploying 750,000+ robots in warehouses while also hiring human workers</li>
+            </ul>
+          </div>
+        </div>
+        <div class="topic-visual" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.7rem;">
+          <svg viewBox="0 0 120 165" width="105" height="165">
+            <rect x="30" y="10" width="60" height="45" rx="8" fill="rgba(59,91,219,0.12)" stroke="#3b5bdb" stroke-width="2"/>
+            <circle cx="48" cy="27" r="7" fill="rgba(12,142,224,0.5)" stroke="#0c8ee0" stroke-width="1.5"><animate attributeName="opacity" values="1;0.3;1" dur="3s" repeatCount="indefinite"/></circle>
+            <circle cx="72" cy="27" r="7" fill="rgba(12,142,224,0.5)" stroke="#0c8ee0" stroke-width="1.5"><animate attributeName="opacity" values="1;0.3;1" dur="3s" begin="0.2s" repeatCount="indefinite"/></circle>
+            <rect x="42" y="42" width="36" height="6" rx="3" fill="rgba(12,166,120,0.4)" stroke="#0ca678" stroke-width="1"/>
+            <line x1="60" y1="10" x2="60" y2="2" stroke="#3b5bdb" stroke-width="2"/>
+            <circle cx="60" cy="1" r="4" fill="#e03572"><animate attributeName="r" values="4;6;4" dur="1.5s" repeatCount="indefinite"/></circle>
+            <rect x="20" y="58" width="80" height="52" rx="6" fill="rgba(59,91,219,0.08)" stroke="#3b5bdb" stroke-width="2"/>
+            <rect x="33" y="68" width="20" height="12" rx="3" fill="rgba(12,142,224,0.2)" stroke="#0c8ee0" stroke-width="1"/>
+            <rect x="67" y="68" width="20" height="12" rx="3" fill="rgba(224,53,114,0.2)" stroke="#e03572" stroke-width="1"/>
+            <circle cx="60" cy="93" r="8" fill="rgba(12,166,120,0.2)" stroke="#0ca678" stroke-width="1.5"/>
+            <rect x="0" y="60" width="18" height="38" rx="7" fill="rgba(59,91,219,0.1)" stroke="#3b5bdb" stroke-width="1.5"/>
+            <rect x="102" y="60" width="18" height="38" rx="7" fill="rgba(59,91,219,0.1)" stroke="#3b5bdb" stroke-width="1.5"/>
+            <rect x="29" y="112" width="22" height="38" rx="7" fill="rgba(59,91,219,0.1)" stroke="#3b5bdb" stroke-width="1.5"/>
+            <rect x="69" y="112" width="22" height="38" rx="7" fill="rgba(59,91,219,0.1)" stroke="#3b5bdb" stroke-width="1.5"/>
+          </svg>
+          <p style="font-size:0.74rem;color:var(--muted);text-align:center;">Robots combine sensing, reasoning and autonomous action</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="section-gap"></div>
+
+<!-- CONTEXTS -->
+<section class="sec" id="contexts">
+  <span class="section-label reveal">Topic 4</span>
+  <h2 class="section-title reveal reveal-delay-1">Real-World Contexts</h2>
+  <p class="section-desc reveal reveal-delay-2">Every inquiry must be situated in at least one context. Click a card to see sample questions and examples.</p>
+  <div class="contexts-grid">
+
+    <div class="context-card reveal">
+      <span class="c-icon">🎭</span><h3>Cultural</h3>
+      <p>Arts, entertainment, heritage, subcultures and daily life</p>
+      <button class="reveal-btn" onclick="togglePanel(this,'ctx-cult')">❓ Questions &amp; Examples</button>
+      <div class="reveal-panel" id="ctx-cult">
+        <h4>Sample Questions</h4>
+        <ul><li>How does streaming culture change how we experience art?</li><li>Does the internet preserve or erode cultural heritage?</li></ul>
+        <h4 style="margin-top:0.7rem;color:var(--accent4);">Real-Life Examples</h4>
+        <ul><li>K-pop fandoms using Twitter to organize global campaigns</li><li>UNESCO digitizing endangered languages using AI tools</li></ul>
+      </div>
+    </div>
+
+    <div class="context-card reveal reveal-delay-1">
+      <span class="c-icon">💰</span><h3>Economic</h3>
+      <p>Work, trade, gig economy, e-commerce, cryptocurrency</p>
+      <button class="reveal-btn" onclick="togglePanel(this,'ctx-econ')">❓ Questions &amp; Examples</button>
+      <div class="reveal-panel" id="ctx-econ">
+        <h4>Sample Questions</h4>
+        <ul><li>Is the gig economy exploitative or liberating for workers?</li><li>Should cryptocurrency replace national currencies?</li></ul>
+        <h4 style="margin-top:0.7rem;color:var(--accent4);">Real-Life Examples</h4>
+        <ul><li>Grab and Gojek transforming transport and delivery work in Southeast Asia</li><li>El Salvador adopting Bitcoin as legal tender (2021)</li></ul>
+      </div>
+    </div>
+
+    <div class="context-card reveal reveal-delay-2">
+      <span class="c-icon">🌿</span><h3>Environmental</h3>
+      <p>Natural resources, e-waste, green computing, cities</p>
+      <button class="reveal-btn" onclick="togglePanel(this,'ctx-env')">❓ Questions &amp; Examples</button>
+      <div class="reveal-panel" id="ctx-env">
+        <h4>Sample Questions</h4>
+        <ul><li>How much does the internet contribute to carbon emissions?</li><li>Can digital tools solve environmental problems, or do they create new ones?</li></ul>
+        <h4 style="margin-top:0.7rem;color:var(--accent4);">Real-Life Examples</h4>
+        <ul><li>Bitcoin mining consuming more electricity than some countries (Cambridge Index)</li><li>iFixit's Right to Repair campaign fighting planned obsolescence in electronics</li></ul>
+      </div>
+    </div>
+
+    <div class="context-card reveal reveal-delay-3">
+      <span class="c-icon">🏥</span><h3>Health</h3>
+      <p>Medicine, mental health, body enhancement, wellness</p>
+      <button class="reveal-btn" onclick="togglePanel(this,'ctx-health')">❓ Questions &amp; Examples</button>
+      <div class="reveal-panel" id="ctx-health">
+        <h4>Sample Questions</h4>
+        <ul><li>Has social media had a net positive or negative effect on teen mental health?</li><li>Should health data collected by wearables be shared with insurance companies?</li></ul>
+        <h4 style="margin-top:0.7rem;color:var(--accent4);">Real-Life Examples</h4>
+        <ul><li>WHO declaring gaming disorder a recognized mental health condition (2019)</li><li>NHS England using AI to detect diabetic eye disease from retinal scans</li></ul>
+      </div>
+    </div>
+
+    <div class="context-card reveal">
+      <span class="c-icon">📚</span><h3>Human Knowledge</h3>
+      <p>Education, research, digital pedagogy, innovation</p>
+      <button class="reveal-btn" onclick="togglePanel(this,'ctx-know')">❓ Questions &amp; Examples</button>
+      <div class="reveal-panel" id="ctx-know">
+        <h4>Sample Questions</h4>
+        <ul><li>Does access to AI tools like ChatGPT improve or undermine student learning?</li><li>Should schools teach coding as a core subject like mathematics?</li></ul>
+        <h4 style="margin-top:0.7rem;color:var(--accent4);">Real-Life Examples</h4>
+        <ul><li>Khan Academy's Khanmigo — an AI tutor used by millions of students globally</li><li>Thailand's Coding for All initiative introducing Python to primary school students</li></ul>
+      </div>
+    </div>
+
+    <div class="context-card reveal reveal-delay-1">
+      <span class="c-icon">🗳️</span><h3>Political</h3>
+      <p>Governance, activism, laws, conflict, surveillance</p>
+      <button class="reveal-btn" onclick="togglePanel(this,'ctx-pol')">❓ Questions &amp; Examples</button>
+      <div class="reveal-panel" id="ctx-pol">
+        <h4>Sample Questions</h4>
+        <ul><li>Can social media platforms be neutral, or do they inevitably have political power?</li><li>To what extent does digital surveillance justify claims of national security?</li></ul>
+        <h4 style="margin-top:0.7rem;color:var(--accent4);">Real-Life Examples</h4>
+        <ul><li>Taiwan's g0v (gov zero) movement using open-source tools for citizen participation</li><li>Edward Snowden revealing NSA mass surveillance programs (2013)</li></ul>
+      </div>
+    </div>
+
+    <div class="context-card reveal reveal-delay-2">
+      <span class="c-icon">🤝</span><h3>Social</h3>
+      <p>Identity, relationships, families, class, communities</p>
+      <button class="reveal-btn" onclick="togglePanel(this,'ctx-soc')">❓ Questions &amp; Examples</button>
+      <div class="reveal-panel" id="ctx-soc">
+        <h4>Sample Questions</h4>
+        <ul><li>Has social media made us more or less socially connected?</li><li>How do digital divides reinforce existing social inequalities?</li></ul>
+        <h4 style="margin-top:0.7rem;color:var(--accent4);">Real-Life Examples</h4>
+        <ul><li>Online gaming communities providing social belonging for isolated teenagers during COVID</li><li>Digital divide leaving rural Thai students behind during emergency remote learning (2020–2021)</li></ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+<div class="section-gap"></div>
+
+<!-- INQUIRY STAGES -->
+<div style="padding:3rem 1.5rem;background:var(--surface2);" id="inquiry-stages">
+  <div class="sec-surface" style="padding-top:2rem;padding-bottom:2rem;">
+    <span class="section-label reveal">How You Learn</span>
+    <h2 class="section-title reveal reveal-delay-1">The Inquiry Cycle</h2>
+    <p class="section-desc reveal reveal-delay-2">Five iterative, overlapping stages — you may revisit any stage at any point.</p>
+    <div class="timeline reveal reveal-delay-2">
+      <div class="tl-item"><div class="tl-dot" style="background:#3b5bdb;"></div><div class="tl-card"><div class="step-num">Stage 1</div><h3>🎯 Focus</h3><p>Develop a compelling inquiry question. Connect it to course concepts, content, contexts and a specific real-world digital system.</p></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:#0c8ee0;"></div><div class="tl-card"><div class="step-num">Stage 2</div><h3>🔍 Explore</h3><p>Gather diverse sources — news, books, social media, databases, interviews. Consider origin, purpose and perspective of each.</p></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:#e03572;"></div><div class="tl-card"><div class="step-num">Stage 3</div><h3>🧪 Investigate</h3><p>Analyse impacts and implications of digital systems for people and communities — positive/negative, intended/unintended.</p></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:#0ca678;"></div><div class="tl-card"><div class="step-num">Stage 4</div><h3>💭 Reflect</h3><p>Consider broader significance for digital society. What emerging trends are relevant? What questions remain?</p></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:#d97706;"></div><div class="tl-card"><div class="step-num">Stage 5</div><h3>📣 Share</h3><p>Present discoveries in engaging, creative ways — multimedia presentations, written reports, or collaborative projects.</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="section-gap"></div>
+
+<!-- ASSESSMENT -->
+<section class="sec" id="assessment">
+  <span class="section-label reveal">Assessment</span>
+  <h2 class="section-title reveal reveal-delay-1">How You're Assessed</h2>
+  <p class="section-desc reveal reveal-delay-2">A mix of written exams and an internal inquiry project — real-world examples are integrated throughout.</p>
+  <div class="assessment-grid">
+    <div class="assess-card reveal"><span class="assess-badge badge-sl">SL Only</span><h3>Paper 1 (SL)</h3><p>Questions addressing the SL syllabus and real-world examples in an integrated way.</p><div class="hours">⏱ External written exam</div></div>
+    <div class="assess-card reveal reveal-delay-1"><span class="assess-badge badge-hl">HL Only</span><h3>Paper 1 (HL)</h3><p>SL syllabus plus real-world examples and the HL extension challenge topics.</p><div class="hours">⏱ External written exam</div></div>
+    <div class="assess-card reveal reveal-delay-2"><span class="assess-badge badge-both">SL &amp; HL</span><h3>Paper 2</h3><p>Source-based questions using text, visuals, data, diagrams and infographics from real-world digital society.</p><div class="hours">⏱ External written exam</div></div>
+    <div class="assess-card reveal reveal-delay-3"><span class="assess-badge badge-hl">HL Only</span><h3>Paper 3</h3><p>Evaluate a real-world intervention for a challenge topic and recommend steps for future action.</p><div class="hours">⏱ External written exam</div></div>
+    <div class="assess-card reveal"><span class="assess-badge badge-both">SL &amp; HL</span><h3>Inquiry Project (IA)</h3><p>Independent inquiry into impacts and implications of digital systems for people and communities. Includes a process document, multimedia presentation, and references.</p><div class="hours">📁 Internally assessed &amp; externally moderated</div></div>
+  </div>
+  <div class="card reveal" style="margin-top:1.8rem;">
+    <h3 style="font-size:0.92rem;margin-bottom:0.9rem;color:var(--accent2);">📋 Hours at a Glance</h3>
+    <div style="overflow-x:auto;">
+      <table><thead><tr><th>Component</th><th>SL</th><th>HL</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--muted);">Total teaching hours</td><td>150 hrs</td><td>240 hrs</td></tr>
+        <tr><td style="color:var(--muted);">Introduction (1.1)</td><td>10–15 hrs</td><td>10–15 hrs</td></tr>
+        <tr><td style="color:var(--muted);">Concepts + Content + Contexts</td><td>105–110 hrs</td><td>105–110 hrs</td></tr>
+        <tr><td style="color:var(--muted);">Inquiry Project (IA)</td><td>30 hrs</td><td>30 hrs</td></tr>
+        <tr><td style="color:var(--muted);">HL Extension</td><td>—</td><td>90 hrs</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+<div class="section-gap"></div>
+
+<!-- HL EXTENSION -->
+<section class="sec" id="hl-extension">
+  <span class="section-label reveal" style="color:var(--accent3);">HL Extension — Topic 5</span>
+  <h2 class="section-title reveal reveal-delay-1">Challenge Topics (HL)</h2>
+  <p class="section-desc reveal reveal-delay-2">HL students conduct extended inquiries into global challenges and propose digital interventions for future action.</p>
+  <div class="hl-grid">
+    <div class="hl-card reveal">
+      <span class="c-icon">🌍</span><h3>5.1 Global Well-Being</h3>
+      <p>Digital society's relationship with inequalities, changing populations and the future of work.</p>
+      <button class="reveal-btn" onclick="togglePanel(this,'hl-1')">❓ Questions &amp; Examples</button>
+      <div class="reveal-panel" id="hl-1">
+        <h4>Sample Questions</h4>
+        <ul><li>How can digital technologies reduce the global inequality gap?</li><li>What role should governments play in regulating automation to protect workers?</li></ul>
+        <h4 style="margin-top:0.7rem;color:var(--accent4);">Real-Life Example</h4>
+        <ul><li>UBI experiments in Finland and Kenya testing whether automation-displaced workers should receive guaranteed income</li></ul>
+      </div>
+    </div>
+    <div class="hl-card reveal reveal-delay-1">
+      <span class="c-icon">🏛️</span><h3>5.2 Governance &amp; Human Rights</h3>
+      <p>Conflict, peace, participation, representation, diversity and discrimination in digital society.</p>
+      <button class="reveal-btn" onclick="togglePanel(this,'hl-2')">❓ Questions &amp; Examples</button>
+      <div class="reveal-panel" id="hl-2">
+        <h4>Sample Questions</h4>
+        <ul><li>Should the internet be governed by a single global body, or remain fragmented?</li><li>How can digital tools strengthen democratic participation in authoritarian states?</li></ul>
+        <h4 style="margin-top:0.7rem;color:var(--accent4);">Real-Life Example</h4>
+        <ul><li>The European Union's GDPR — regulating how companies collect and use personal data across 27 countries</li></ul>
+      </div>
+    </div>
+    <div class="hl-card reveal reveal-delay-2">
+      <span class="c-icon">♻️</span><h3>5.3 Sustainable Development</h3>
+      <p>Climate action, resource use, pollution management and digital sustainability.</p>
+      <button class="reveal-btn" onclick="togglePanel(this,'hl-3')">❓ Questions &amp; Examples</button>
+      <div class="reveal-panel" id="hl-3">
+        <h4>Sample Questions</h4>
+        <ul><li>Can AI help solve the climate crisis, or will its energy use make it worse?</li><li>How should e-waste be managed in developing countries?</li></ul>
+        <h4 style="margin-top:0.7rem;color:var(--accent4);">Real-Life Example</h4>
+        <ul><li>Google using DeepMind AI to reduce cooling energy in data centres by 40%</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="section-gap"></div>
+
+<!-- ATTRIBUTES -->
+<div style="padding:3rem 1.5rem;background:var(--surface2);" id="attributes">
+  <div class="sec-surface" style="padding-top:2rem;padding-bottom:2rem;">
+    <span class="section-label reveal">What You'll Become</span>
+    <h2 class="section-title reveal reveal-delay-1">Digital Society Attributes</h2>
+    <p class="section-desc reveal reveal-delay-2">By the end of the course, you'll develop these qualities — as a student and as a global citizen.</p>
+    <div class="attr-grid">
+      <div class="attr-card reveal"><span class="icon">💡</span><strong>Innovative Thinker</strong><p>Understand digital society in new and original ways</p></div>
+      <div class="attr-card reveal reveal-delay-1"><span class="icon">🔬</span><strong>Resourceful Researcher</strong><p>Approach diverse sources with insight and imagination</p></div>
+      <div class="attr-card reveal reveal-delay-2"><span class="icon">🛠️</span><strong>Curious Creator</strong><p>Link practical experience to conceptual understanding</p></div>
+      <div class="attr-card reveal reveal-delay-3"><span class="icon">🧭</span><strong>Ethical Agent</strong><p>Navigate digital dilemmas with principled judgment</p></div>
+      <div class="attr-card reveal reveal-delay-4"><span class="icon">🗣️</span><strong>Collaborative Communicator</strong><p>Share discoveries in multiple modes and media</p></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>IB Digital Society — Introduction Page &nbsp;·&nbsp; Based on the <a href="https://ibo.org" target="_blank">IB Digital Society Guide (2022)</a></p>
+  <p style="margin-top:0.3rem;font-size:0.74rem;">For classroom and student use. Content reflects the official IB curriculum framework.</p>
+</footer>
+
+<script>
+/* ——— Scroll reveal ——— */
+const obs = new IntersectionObserver(entries =>
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+  { threshold: 0.1 }
+);
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* ——— Count-up ——— */
+function countUp(el, target, dur = 1100) {
+  let s = 0, step = target / (dur / 16);
+  const t = setInterval(() => { s = Math.min(s + step, target); el.textContent = Math.floor(s); if (s >= target) clearInterval(t); }, 16);
+}
+let counted = false;
+const so = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting && !counted) {
+    counted = true;
+    document.querySelectorAll('.count-up').forEach(el => countUp(el, parseInt(el.dataset.target)));
+  }
+}, { threshold: 0.4 });
+so.observe(document.getElementById('stats'));
+
+/* ——— Tabs ——— */
+function switchTab(idx) {
+  document.querySelectorAll('.tab-pane').forEach((p, i) => p.classList.toggle('active', i === idx));
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+}
+
+/* ——— Reveal panels ——— */
+function togglePanel(btn, id) {
+  const panel = document.getElementById(id);
+  const isOpen = panel.classList.contains('open');
+  panel.classList.toggle('open', !isOpen);
+  btn.textContent = isOpen ? btn.textContent.replace('▲ ', '') :
+    (btn.textContent.startsWith('❓') ? '▲ ' + btn.textContent : '▲ ' + btn.textContent);
+}
+</script>
+</body>
+</html>

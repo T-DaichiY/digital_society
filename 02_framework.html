@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>IB Digital Society — 02 Course Framework</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#f5f7fa;--surface:#fff;--surface2:#eef1f6;--accent:#3b5bdb;--accent2:#0c8ee0;--accent3:#e03572;--accent4:#0ca678;--text:#1a1a2e;--muted:#5c6880;--border:#dce1ec;--shadow:rgba(59,91,219,0.12);}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+nav{position:sticky;top:0;z-index:100;background:rgba(245,247,250,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:.7rem 2rem;}
+.nav-brand{font-weight:800;font-size:.95rem;color:var(--accent);}
+.nav-links{display:flex;gap:1.2rem;flex-wrap:wrap;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);}
+.page-hero{padding:3.5rem 1.5rem 2rem;background:linear-gradient(155deg,#eef2ff,#f5f7fa 60%,#e0f2fe);text-align:center;}
+.eyebrow{font-size:.73rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);display:inline-block;margin-bottom:.7rem;}
+h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:.8rem;}
+.grad{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-lead{color:var(--muted);max-width:640px;margin:0 auto;font-size:1rem;}
+.sec{max-width:1000px;margin:0 auto;padding:3rem 1.5rem;}
+.sec-title{font-size:1.6rem;font-weight:800;margin-bottom:.5rem;}
+.sec-sub{color:var(--muted);margin-bottom:2rem;font-size:.93rem;}
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:1rem;padding:1.8rem;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+.divider{height:1px;background:var(--border);margin:0 1.5rem;}
+.info-box{background:#eef2ff;border:1px solid #c5d0f8;border-radius:.8rem;padding:1rem 1.3rem;font-size:.87rem;color:var(--text);}
+.info-box strong{color:var(--accent);}
+ul.check-list{list-style:none;display:flex;flex-direction:column;gap:.45rem;}
+ul.check-list li{display:flex;gap:.6rem;font-size:.87rem;color:var(--muted);}
+ul.check-list li::before{content:'▸';color:var(--accent);flex-shrink:0;}
+
+/* FRAMEWORK DIAGRAM */
+.fw-diagram{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.8rem;margin:2rem 0;}
+.fw-node{background:var(--surface);border:2px solid var(--border);border-radius:1rem;padding:1.5rem 1.2rem;text-align:center;min-width:170px;transition:transform .3s,border-color .3s,box-shadow .3s;}
+.fw-node:hover{transform:translateY(-5px);box-shadow:0 8px 28px var(--shadow);}
+.fw-node .ficon{font-size:2.2rem;margin-bottom:.5rem;}
+.fw-node h3{font-size:1rem;font-weight:800;margin-bottom:.3rem;}
+.fw-node p{font-size:.78rem;color:var(--muted);}
+.fw-node ul{list-style:none;margin-top:.6rem;text-align:left;}
+.fw-node ul li{font-size:.76rem;color:var(--muted);padding:.12rem 0;padding-left:.8rem;position:relative;}
+.fw-node ul li::before{content:'•';color:var(--accent);position:absolute;left:0;}
+.fw-x{font-size:2rem;color:var(--accent);opacity:.4;font-weight:700;line-height:1;}
+.fw-eq{font-size:1.5rem;color:var(--accent);opacity:.4;font-weight:700;}
+.inq-node{background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:1rem;padding:1.5rem 1.2rem;text-align:center;min-width:170px;color:#fff;}
+.inq-node .ficon{font-size:2.2rem;margin-bottom:.5rem;}
+.inq-node h3{font-size:1rem;font-weight:800;margin-bottom:.3rem;}
+.inq-node p{font-size:.78rem;opacity:.85;}
+.inq-node ul{list-style:none;margin-top:.6rem;text-align:left;}
+.inq-node ul li{font-size:.76rem;padding:.12rem 0;padding-left:.8rem;position:relative;opacity:.9;}
+.inq-node ul li::before{content:'•';color:rgba(255,255,255,.7);position:absolute;left:0;}
+
+/* WORKED EXAMPLE */
+.example-box{background:var(--surface);border:1.5px solid var(--border);border-radius:1rem;overflow:hidden;}
+.example-header{background:linear-gradient(90deg,var(--accent),#5c7cfa);color:#fff;padding:1rem 1.5rem;font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:.6rem;}
+.example-body{padding:1.5rem;}
+.example-row{display:grid;grid-template-columns:120px 1fr;gap:1rem;align-items:start;padding:.7rem 0;border-bottom:1px solid var(--border);}
+.example-row:last-child{border-bottom:none;}
+.ex-label{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);display:flex;align-items:center;gap:.3rem;}
+.ex-value{font-size:.85rem;color:var(--text);}
+.ex-value .sub{font-size:.78rem;color:var(--muted);margin-top:.2rem;}
+
+/* INQUIRY TIMELINE */
+.inq-timeline{position:relative;padding:1rem 0;}
+.inq-timeline::before{content:'';position:absolute;left:2rem;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2),var(--accent3),var(--accent4),#d97706);}
+@media(min-width:600px){.inq-timeline::before{left:50%;transform:translateX(-50%);}}
+.inq-step{display:flex;gap:1.2rem;margin-bottom:2rem;position:relative;align-items:flex-start;}
+@media(min-width:600px){
+  .inq-step:nth-child(even){flex-direction:row-reverse;}
+  .inq-step{width:50%;margin-left:0;}
+  .inq-step:nth-child(odd){align-self:flex-start;}
+  .inq-step:nth-child(even){align-self:flex-end;margin-left:50%;}
+}
+.inq-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:.8rem;border:3px solid var(--bg);}
+.inq-card{background:var(--surface);border:1px solid var(--border);border-radius:.9rem;padding:1.1rem 1.3rem;flex:1;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.inq-card .step{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem;}
+.inq-card h4{font-size:.95rem;font-weight:700;margin-bottom:.3rem;}
+.inq-card p{font-size:.82rem;color:var(--muted);}
+.inq-card .tip{font-size:.78rem;background:#eef2ff;border:1px solid #c5d0f8;border-radius:.5rem;padding:.4rem .7rem;margin-top:.6rem;color:var(--text);}
+
+/* WORKED EXAMPLES GRID */
+.examples-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+@media(max-width:650px){.examples-grid{grid-template-columns:1fr;}}
+
+/* TAG */
+.tag{display:inline-block;font-size:.71rem;font-weight:700;padding:.16rem .65rem;border-radius:2rem;}
+.tag-c{background:#eef2ff;color:var(--accent);border:1px solid #c5d0f8;}
+.tag-co{background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;}
+.tag-ctx{background:#fce7f3;color:#9d174d;border:1px solid #fbcfe8;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s,transform .55s;}
+.reveal.vis{opacity:1;transform:none;}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}
+/* FOOTER */
+footer{text-align:center;padding:2rem 1.5rem;border-top:1px solid var(--border);color:var(--muted);font-size:.79rem;margin-top:2rem;}
+.nav-bottom{display:flex;justify-content:space-between;max-width:1000px;margin:0 auto;padding:1.5rem;}
+.btn-nav{background:var(--surface);border:1.5px solid var(--border);border-radius:.6rem;padding:.5rem 1.2rem;font-size:.82rem;font-weight:700;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.4rem;transition:background .2s;}
+.btn-nav:hover{background:var(--surface2);}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">🌐 IB Digital Society</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="01_introduction.html">01 Intro</a>
+    <a href="02_framework.html" class="active">02 Framework</a>
+    <a href="03_concepts.html">03 Concepts</a>
+    <a href="04_content_topics.html">04 Content</a>
+    <a href="05_contexts.html">05 Contexts</a>
+    <a href="06_assessment.html">06 Assessment</a>
+    <a href="07_ai_impact.html">07 AI Impact</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="eyebrow">Course Structure</div>
+  <h1>The <span class="grad">Course Framework</span></h1>
+  <p class="hero-lead">Three interlocking elements combine through inquiry to explore the impacts and implications of digital systems on people and communities.</p>
+</div>
+
+<!-- OVERVIEW DIAGRAM -->
+<section class="sec">
+  <h2 class="sec-title reveal">The Three Elements</h2>
+  <p class="sec-sub reveal d1">Every piece of inquiry in this course draws from all three elements. None stands alone.</p>
+
+  <div class="fw-diagram reveal d1">
+    <div class="fw-node" style="border-color:rgba(59,91,219,.4);">
+      <div class="ficon">💡</div>
+      <h3 style="color:var(--accent)">Concepts</h3>
+      <p>Lenses for thinking — not topics to cover</p>
+      <ul>
+        <li>Change</li><li>Expression</li><li>Identity</li><li>Power</li>
+        <li>Space</li><li>Systems</li><li>Values &amp; Ethics</li>
+      </ul>
+    </div>
+    <div class="fw-x">×</div>
+    <div class="fw-node" style="border-color:rgba(12,142,224,.4);">
+      <div class="ficon">🖥️</div>
+      <h3 style="color:var(--accent2)">Content Topics</h3>
+      <p>Technical knowledge areas</p>
+      <ul>
+        <li>3.1 Data</li><li>3.2 Algorithms</li><li>3.3 Computers</li>
+        <li>3.4 Networks</li><li>3.5 Media</li><li>3.6 AI</li><li>3.7 Robots</li>
+      </ul>
+    </div>
+    <div class="fw-x">×</div>
+    <div class="fw-node" style="border-color:rgba(224,53,114,.4);">
+      <div class="ficon">🌐</div>
+      <h3 style="color:var(--accent3)">Contexts</h3>
+      <p>Real-world areas of life</p>
+      <ul>
+        <li>Cultural</li><li>Economic</li><li>Environmental</li><li>Health</li>
+        <li>Human Knowledge</li><li>Political</li><li>Social</li>
+      </ul>
+    </div>
+    <div class="fw-eq">=</div>
+    <div class="inq-node">
+      <div class="ficon">🔍</div>
+      <h3>Inquiry</h3>
+      <p>Guided by a compelling question about digital systems</p>
+      <ul>
+        <li>Focus → Explore</li><li>Investigate</li><li>Reflect → Share</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="info-box reveal">
+    📌 <strong>Key principle:</strong> The framework is not a formula — it's a thinking tool. You choose which concept, content area, and context to use based on what your inquiry question demands. The same digital system can be explored through many different combinations.
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- WORKED EXAMPLES -->
+<section class="sec">
+  <h2 class="sec-title reveal">Worked Examples — Same Topic, Different Lenses</h2>
+  <p class="sec-sub reveal d1">Here's how the same digital system looks completely different depending on which elements you combine.</p>
+  <p class="reveal d1" style="font-size:.9rem;color:var(--muted);margin-bottom:1.5rem;"><strong style="color:var(--text);">Digital system in focus: Social Media (e.g., Instagram)</strong></p>
+
+  <div class="examples-grid">
+
+    <div class="example-box reveal">
+      <div class="example-header">🔎 Inquiry Example A</div>
+      <div class="example-body">
+        <div class="example-row">
+          <div class="ex-label">💡 Concept</div>
+          <div class="ex-value"><span class="tag tag-c">Identity</span><div class="sub">How does Instagram shape how users present themselves?</div></div>
+        </div>
+        <div class="example-row">
+          <div class="ex-label">🖥️ Content</div>
+          <div class="ex-value"><span class="tag tag-co">3.5 Digital Media</span><div class="sub">Focus on filters, editing tools, Stories and Reels</div></div>
+        </div>
+        <div class="example-row">
+          <div class="ex-label">🌐 Context</div>
+          <div class="ex-value"><span class="tag tag-ctx">Social</span><div class="sub">Peer relationships, self-image, beauty standards</div></div>
+        </div>
+        <div class="example-row">
+          <div class="ex-label">❓ Question</div>
+          <div class="ex-value">"To what extent does Instagram distort users' sense of identity?"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-box reveal d1">
+      <div class="example-header" style="background:linear-gradient(90deg,var(--accent2),#38bdf8);">🔎 Inquiry Example B</div>
+      <div class="example-body">
+        <div class="example-row">
+          <div class="ex-label">💡 Concept</div>
+          <div class="ex-value"><span class="tag tag-c">Power</span><div class="sub">Who controls what users see, and with what effect?</div></div>
+        </div>
+        <div class="example-row">
+          <div class="ex-label">🖥️ Content</div>
+          <div class="ex-value"><span class="tag tag-co">3.2 Algorithms</span><div class="sub">Recommendation and content moderation algorithms</div></div>
+        </div>
+        <div class="example-row">
+          <div class="ex-label">🌐 Context</div>
+          <div class="ex-value"><span class="tag tag-ctx">Political</span><div class="sub">Election influence, misinformation, censorship</div></div>
+        </div>
+        <div class="example-row">
+          <div class="ex-label">❓ Question</div>
+          <div class="ex-value">"Does Instagram's algorithm reinforce or challenge political polarization?"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-box reveal">
+      <div class="example-header" style="background:linear-gradient(90deg,var(--accent3),#f472b6);">🔎 Inquiry Example C</div>
+      <div class="example-body">
+        <div class="example-row">
+          <div class="ex-label">💡 Concept</div>
+          <div class="ex-value"><span class="tag tag-c">Values &amp; Ethics</span><div class="sub">Is influencer marketing ethical?</div></div>
+        </div>
+        <div class="example-row">
+          <div class="ex-label">🖥️ Content</div>
+          <div class="ex-value"><span class="tag tag-co">3.1 Data</span><div class="sub">Data collection, targeted advertising, data monetization</div></div>
+        </div>
+        <div class="example-row">
+          <div class="ex-label">🌐 Context</div>
+          <div class="ex-value"><span class="tag tag-ctx">Economic</span><div class="sub">The creator economy, brand deals, gig work</div></div>
+        </div>
+        <div class="example-row">
+          <div class="ex-label">❓ Question</div>
+          <div class="ex-value">"Should Instagram influencers be legally required to disclose paid partnerships?"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-box reveal d1">
+      <div class="example-header" style="background:linear-gradient(90deg,var(--accent4),#34d399);">🔎 Inquiry Example D</div>
+      <div class="example-body">
+        <div class="example-row">
+          <div class="ex-label">💡 Concept</div>
+          <div class="ex-value"><span class="tag tag-c">Systems</span><div class="sub">Unintended consequences of social media design</div></div>
+        </div>
+        <div class="example-row">
+          <div class="ex-label">🖥️ Content</div>
+          <div class="ex-value"><span class="tag tag-co">3.6 AI</span><div class="sub">AI-powered content moderation and recommendation</div></div>
+        </div>
+        <div class="example-row">
+          <div class="ex-label">🌐 Context</div>
+          <div class="ex-value"><span class="tag tag-ctx">Health</span><div class="sub">Mental health, body image, anxiety and depression in teens</div></div>
+        </div>
+        <div class="example-row">
+          <div class="ex-label">❓ Question</div>
+          <div class="ex-value">"How do Instagram's AI systems contribute to eating disorders in young people?"</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="info-box reveal" style="margin-top:1.5rem;">
+    💡 <strong>Notice:</strong> In all four examples, the digital system (Instagram) is the same. What changes is the combination of <em>concept + content + context</em> — and that completely changes the direction of the inquiry, the sources needed, and the kind of argument you'd build.
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- INQUIRY CYCLE -->
+<section class="sec">
+  <h2 class="sec-title reveal">The Inquiry Cycle</h2>
+  <p class="sec-sub reveal d1">Inquiry is not linear — it's iterative. You will revisit and deepen each stage throughout your studies.</p>
+
+  <div style="position:relative;" class="reveal">
+    <div style="display:flex;flex-direction:column;gap:1.2rem;">
+
+      <div style="display:grid;grid-template-columns:50px 1fr;gap:1rem;align-items:start;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1rem;">1</div>
+          <div style="width:2px;background:var(--border);flex:1;min-height:40px;"></div>
+        </div>
+        <div class="card" style="margin-bottom:.5rem;">
+          <h4 style="font-size:.95rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;">🎯 Focus</h4>
+          <p style="font-size:.85rem;color:var(--muted);margin-bottom:.7rem;">Develop a compelling inquiry question. A good question should be: open-ended, arguable, connected to a specific real-world digital system, and clearly linked to at least one concept, content area and context.</p>
+          <div class="info-box" style="font-size:.82rem;"><strong>Good question:</strong> "To what extent does AI-powered facial recognition threaten civil liberties in democratic countries?"<br><br><strong>Weak question:</strong> "What is facial recognition?" (closed, factual — no room for inquiry)</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:50px 1fr;gap:1rem;align-items:start;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--accent2);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1rem;">2</div>
+          <div style="width:2px;background:var(--border);flex:1;min-height:40px;"></div>
+        </div>
+        <div class="card" style="margin-bottom:.5rem;">
+          <h4 style="font-size:.95rem;font-weight:700;color:var(--accent2);margin-bottom:.4rem;">🔍 Explore</h4>
+          <p style="font-size:.85rem;color:var(--muted);margin-bottom:.7rem;">Gather a diverse range of sources — academic articles, news reports, data, interviews, social media, documentaries. Consider the origin, purpose and perspective of each source. Not all sources are equal.</p>
+          <div class="info-box" style="font-size:.82rem;"><strong>Key skill:</strong> Source evaluation. Ask: Who created this? Why? What perspective is missing? Is the data current? Is there a conflict of interest?</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:50px 1fr;gap:1rem;align-items:start;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--accent3);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1rem;">3</div>
+          <div style="width:2px;background:var(--border);flex:1;min-height:40px;"></div>
+        </div>
+        <div class="card" style="margin-bottom:.5rem;">
+          <h4 style="font-size:.95rem;font-weight:700;color:var(--accent3);margin-bottom:.4rem;">🧪 Investigate</h4>
+          <p style="font-size:.85rem;color:var(--muted);margin-bottom:.7rem;">Analyse the impacts and implications of your chosen digital system. Think broadly: positive AND negative effects, intended AND unintended consequences, effects on different groups, short-term AND long-term.</p>
+          <div class="info-box" style="font-size:.82rem;"><strong>Depth check:</strong> Are you looking at first-order effects (obvious) AND second-order effects (less obvious)? e.g., for facial recognition — first: crime detection; second: chilling effect on free speech.</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:50px 1fr;gap:1rem;align-items:start;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--accent4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1rem;">4</div>
+          <div style="width:2px;background:var(--border);flex:1;min-height:40px;"></div>
+        </div>
+        <div class="card" style="margin-bottom:.5rem;">
+          <h4 style="font-size:.95rem;font-weight:700;color:var(--accent4);margin-bottom:.4rem;">💭 Reflect</h4>
+          <p style="font-size:.85rem;color:var(--muted);margin-bottom:.7rem;">Step back and consider the broader significance. What does this tell us about digital society more broadly? Have your views changed? What emerging trends are relevant? What questions remain unanswered?</p>
+          <div class="info-box" style="font-size:.82rem;"><strong>IB skill link:</strong> Reflection is also central to the Theory of Knowledge (TOK) course. What does this inquiry reveal about how we know what we know about digital systems?</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:50px 1fr;gap:1rem;align-items:start;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:44px;height:44px;border-radius:50%;background:#d97706;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1rem;">5</div>
+        </div>
+        <div class="card">
+          <h4 style="font-size:.95rem;font-weight:700;color:#d97706;margin-bottom:.4rem;">📣 Share</h4>
+          <p style="font-size:.85rem;color:var(--muted);margin-bottom:.7rem;">Present your findings in an engaging, creative way appropriate to your audience. This can include multimedia presentations, written reports, visual posters, or collaborative projects. The method should match the message.</p>
+          <div class="info-box" style="font-size:.82rem;"><strong>For the IA:</strong> Your Inquiry Project requires a written process document, a multimedia presentation, and a bibliography. Each stage of the cycle should be visible in your process document.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- GOOD VS BAD INQUIRY -->
+<section class="sec">
+  <h2 class="sec-title reveal">What Makes a Good Inquiry Question?</h2>
+  <p class="sec-sub reveal d1">Your inquiry question is the engine of your work. Get it right and everything follows.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;" class="reveal">
+    <div style="background:#dcfce7;border:1.5px solid #bbf7d0;border-radius:1rem;padding:1.5rem;">
+      <h4 style="color:#166534;margin-bottom:.8rem;font-size:.95rem;">✅ Strong Questions</h4>
+      <ul class="check-list">
+        <li style="color:#166534;">Open-ended — no single correct answer</li>
+        <li style="color:#166534;">Arguable — people could reasonably disagree</li>
+        <li style="color:#166534;">Scoped — specific digital system and context</li>
+        <li style="color:#166534;">Researchable — real sources exist</li>
+        <li style="color:#166534;">Relevant — connects to digital society</li>
+      </ul>
+      <div style="margin-top:.9rem;background:#fff;border-radius:.6rem;padding:.7rem 1rem;font-size:.82rem;">
+        <strong>"To what extent does algorithmic content curation on TikTok contribute to political radicalization among teenagers in Southeast Asia?"</strong>
+      </div>
+    </div>
+    <div style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:1rem;padding:1.5rem;">
+      <h4 style="color:#991b1b;margin-bottom:.8rem;font-size:.95rem;">❌ Weak Questions</h4>
+      <ul class="check-list">
+        <li style="color:#991b1b;">Factual — can be answered with a single search</li>
+        <li style="color:#991b1b;">Too broad — "Is technology good or bad?"</li>
+        <li style="color:#991b1b;">Too narrow — no room for argument</li>
+        <li style="color:#991b1b;">Vague — what digital system? which people?</li>
+        <li style="color:#991b1b;">Yes/No format — closes down discussion</li>
+      </ul>
+      <div style="margin-top:.9rem;background:#fff;border-radius:.6rem;padding:.7rem 1rem;font-size:.82rem;">
+        <strong>"What is TikTok?" / "Is social media bad?" / "Does AI exist?"</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="nav-bottom">
+  <a href="01_introduction.html" class="btn-nav">← 01 Intro</a>
+  <a href="03_concepts.html" class="btn-nav">03 Concepts →</a>
+</div>
+<footer><p>IB Digital Society · 02 Framework · <a href="index.html">Back to Home</a></p></footer>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

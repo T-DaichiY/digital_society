@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>IB Digital Society — Technology & Society: Real-World Impact</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0f172a;color:#f1f5f9;line-height:1.7;min-height:100vh;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;padding:.7rem 2rem;}
+.nav-brand{font-weight:800;font-size:.95rem;color:#818cf8;}
+.nav-links{display:flex;gap:1.2rem;flex-wrap:wrap;}
+.nav-links a{color:#94a3b8;text-decoration:none;font-size:.8rem;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:#818cf8;}
+
+/* HERO */
+.hero{padding:4rem 1.5rem 2.5rem;text-align:center;background:linear-gradient(160deg,#0f172a 0%,#1e1b4b 60%,#0f172a 100%);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(129,140,248,.12),transparent);pointer-events:none;}
+.hero-eyebrow{font-size:.73rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#38bdf8;display:inline-block;margin-bottom:.8rem;}
+.hero h1{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:800;line-height:1.1;margin-bottom:.8rem;}
+.hero h1 span{background:linear-gradient(120deg,#818cf8,#38bdf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-lead{color:#94a3b8;max-width:580px;margin:0 auto 2rem;font-size:.97rem;}
+
+/* STAT PILLS ROW */
+.stat-row{display:flex;justify-content:center;flex-wrap:wrap;gap:.8rem;margin-bottom:0;}
+.stat-pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:2rem;padding:.45rem 1.1rem;font-size:.8rem;color:#94a3b8;display:flex;align-items:center;gap:.5rem;}
+.stat-pill strong{color:#f1f5f9;}
+.sp-blue strong{color:#818cf8;}
+.sp-cyan strong{color:#38bdf8;}
+.sp-green strong{color:#34d399;}
+.sp-pink strong{color:#f472b6;}
+
+
+/* ======================================
+   WHY THIS MATTERS INTRO SECTION
+   ====================================== */
+.why-intro{background:linear-gradient(180deg,#0f172a 0%,#1e1b4b 50%,#0f172a 100%);padding:4rem 1.5rem 3rem;border-bottom:1px solid rgba(255,255,255,.08);}
+.why-intro-inner{max-width:1000px;margin:0 auto;}
+.wi-eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#38bdf8;margin-bottom:.6rem;}
+.wi-title{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;color:#f8fafc;line-height:1.15;margin-bottom:.8rem;}
+.wi-title span{background:linear-gradient(120deg,#818cf8,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.wi-lead{color:#94a3b8;max-width:680px;font-size:.95rem;margin-bottom:2.2rem;line-height:1.7;}
+
+/* Stat counters */
+.wi-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-bottom:2.5rem;}
+.wi-stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:1rem;padding:1.3rem;text-align:center;}
+.wi-num{font-size:2.1rem;font-weight:800;display:block;line-height:1;}
+.wi-lbl{font-size:.74rem;color:#94a3b8;margin-top:.3rem;display:block;line-height:1.4;}
+.ws-blue{color:#818cf8;}.ws-cyan{color:#38bdf8;}.ws-green{color:#34d399;}.ws-pink{color:#f472b6;}
+
+/* 3 fundamental idea cards */
+.wi-fundamentals{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:2.5rem;}
+.wi-fund-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:1rem;padding:1.5rem;transition:border-color .2s,transform .2s;}
+.wi-fund-card:hover{border-color:rgba(129,140,248,.4);transform:translateY(-3px);}
+.wi-fund-icon{font-size:2rem;margin-bottom:.6rem;}
+.wi-fund-card h4{font-size:.95rem;font-weight:800;color:#f1f5f9;margin-bottom:.5rem;}
+.wi-fund-card p{font-size:.83rem;color:#94a3b8;line-height:1.65;}
+
+/* Why DS vs other subjects */
+.wi-compare{margin-bottom:2rem;}
+.wi-compare-title{font-size:1.1rem;font-weight:800;color:#f1f5f9;margin-bottom:1rem;}
+.wi-compare-grid{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:1rem;}
+@media(max-width:700px){.wi-compare-grid{grid-template-columns:1fr;}}
+.wi-cmp-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:1rem;padding:1.3rem;}
+.wi-cmp-ds{background:rgba(129,140,248,.08);border-color:rgba(129,140,248,.3);}
+.wi-cmp-label{font-size:.82rem;font-weight:700;color:#94a3b8;margin-bottom:.5rem;}
+.wi-cmp-card p{font-size:.82rem;color:#94a3b8;line-height:1.6;}
+.wi-cmp-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.8rem;}
+.wi-cmp-tags span{background:rgba(129,140,248,.12);border:1px solid rgba(129,140,248,.2);border-radius:2rem;padding:.14rem .6rem;font-size:.68rem;color:#a5b4fc;font-weight:600;}
+
+/* Quote */
+.wi-quote{border-left:3px solid #818cf8;padding:1rem 1.4rem;background:rgba(129,140,248,.07);border-radius:0 .8rem .8rem 0;}
+.wi-quote p{font-size:.9rem;color:#e2e8f0;font-style:italic;line-height:1.7;}
+.wi-quote cite{font-size:.76rem;color:#64748b;margin-top:.4rem;display:block;font-style:normal;}
+
+/* MAIN LAYOUT */
+.dashboard{max-width:1100px;margin:0 auto;padding:2.5rem 1.5rem;}
+.dash-label{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#64748b;margin-bottom:.8rem;}
+
+/* INDUSTRY SELECTOR GRID */
+.industry-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.75rem;margin-bottom:2.5rem;}
+.ind-btn{
+  background:rgba(255,255,255,.04);
+  border:1.5px solid rgba(255,255,255,.08);
+  border-radius:.9rem;padding:.9rem .6rem .75rem;
+  cursor:pointer;text-align:center;
+  transition:all .22s ease;
+  display:flex;flex-direction:column;align-items:center;gap:.35rem;
+  color:#94a3b8;font-size:.78rem;font-weight:600;
+  user-select:none;width:100%;
+}
+.ind-btn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#f1f5f9;transform:translateY(-2px);}
+.ind-btn.active{border-color:var(--ind-color,#818cf8);background:rgba(129,140,248,.08);color:#f1f5f9;box-shadow:0 0 0 1px var(--ind-color,#818cf8) inset;}
+.ind-btn .ind-icon{font-size:1.8rem;line-height:1;}
+.ind-btn .ind-name{line-height:1.25;font-weight:700;}
+/* Transformation bar inside each button */
+.ind-btn .ind-transform{width:100%;margin-top:.3rem;}
+.ind-btn .ind-transform-label{font-size:.6rem;color:#64748b;display:flex;justify-content:space-between;margin-bottom:.18rem;letter-spacing:.02em;}
+.ind-btn .ind-transform-label span:last-child{color:var(--ind-color,#818cf8);font-weight:700;}
+.ind-btn .ind-bar-track{width:100%;height:4px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden;}
+.ind-btn .ind-bar-fill{height:100%;border-radius:2px;background:var(--ind-color,#818cf8);width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+.ind-btn:hover .ind-bar-fill,.ind-btn.active .ind-bar-fill{width:var(--bar-w,50%);}
+
+/* PANEL */
+.panel-wrap{min-height:520px;}
+.ind-panel{display:none;animation:fadeUp .35s ease;}
+.ind-panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+
+/* Panel header */
+.panel-header{display:flex;align-items:flex-start;gap:1.2rem;margin-bottom:1.8rem;flex-wrap:wrap;}
+.panel-icon-wrap{width:68px;height:68px;border-radius:1rem;display:flex;align-items:center;justify-content:center;font-size:2.2rem;flex-shrink:0;}
+.panel-header-text h2{font-size:1.6rem;font-weight:800;margin-bottom:.2rem;}
+.panel-header-text p{font-size:.88rem;color:#94a3b8;max-width:580px;}
+
+/* 4-column metric cards */
+.metric-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-bottom:1.8rem;}
+.metric-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:.9rem;padding:1.2rem;text-align:center;}
+.metric-num{font-size:1.9rem;font-weight:800;display:block;line-height:1.1;}
+.metric-lbl{font-size:.75rem;color:#64748b;margin-top:.3rem;display:block;}
+
+/* Two-col content */
+.panel-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.2rem;}
+@media(max-width:700px){.panel-cols{grid-template-columns:1fr;}}
+.panel-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:.9rem;padding:1.4rem;}
+.panel-box h4{font-size:.88rem;font-weight:700;margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem;}
+.panel-box ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+.panel-box ul li{font-size:.83rem;color:#94a3b8;display:flex;gap:.6rem;line-height:1.45;}
+.panel-box ul li::before{content:'→';flex-shrink:0;font-weight:700;}
+.panel-box ul li.warn::before{content:'⚠';color:#f472b6;}
+.panel-box ul li.good::before{content:'✓';color:#34d399;font-weight:800;}
+
+/* Timeline bar */
+.timeline-wrap{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:.9rem;padding:1.6rem 1.4rem 1.4rem;margin-bottom:1.2rem;overflow:hidden;}
+.timeline-wrap h4{font-size:.88rem;font-weight:700;margin-bottom:1.6rem;}
+/* The horizontal track */
+.tl-row{display:flex;align-items:flex-start;position:relative;padding:0 0 0 0;}
+/* Connecting line behind all dots */
+.tl-row::before{
+  content:'';position:absolute;
+  top:28px; /* centre of dot */
+  left:calc(100% / 10); right:calc(100% / 10);
+  height:2px;
+  background:linear-gradient(90deg,rgba(129,140,248,.15),rgba(129,140,248,.5),rgba(56,189,248,.5),rgba(52,211,153,.3));
+  z-index:0;
+}
+.tl-era{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;padding:0 .25rem;}
+/* Year label above dot */
+.tl-era .te-year{
+  font-size:.65rem;font-weight:700;color:#64748b;
+  margin-bottom:.45rem;display:block;
+  letter-spacing:.04em;white-space:nowrap;
+}
+/* The dot */
+.tl-era .te-dot{
+  width:14px;height:14px;border-radius:50%;
+  background:#1e293b;
+  border:2.5px solid rgba(129,140,248,.4);
+  display:block;margin-bottom:.5rem;flex-shrink:0;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+  position:relative;
+}
+/* Last dot = future = glowing */
+.tl-era:last-child .te-dot{
+  border-color:#818cf8;
+  box-shadow:0 0 0 4px rgba(129,140,248,.15),0 0 12px rgba(129,140,248,.3);
+  animation:dot-pulse 2.5s ease-in-out infinite;
+}
+@keyframes dot-pulse{
+  0%,100%{box-shadow:0 0 0 4px rgba(129,140,248,.15),0 0 12px rgba(129,140,248,.3);}
+  50%{box-shadow:0 0 0 7px rgba(129,140,248,.08),0 0 20px rgba(129,140,248,.5);}
+}
+.tl-era:hover .te-dot{border-color:#818cf8;transform:scale(1.3);}
+/* Label + sub below dot */
+.tl-era .te-label{font-weight:700;color:#f1f5f9;display:block;font-size:.75rem;line-height:1.3;text-align:center;}
+.tl-era .te-sub{font-size:.67rem;color:#64748b;display:block;margin-top:.25rem;text-align:center;line-height:1.35;}
+/* Progress fill — animate the dots left to right as filled */
+.tl-era:nth-child(1) .te-dot,.tl-era:nth-child(2) .te-dot,.tl-era:nth-child(3) .te-dot,.tl-era:nth-child(4) .te-dot{
+  background:rgba(129,140,248,.25);border-color:rgba(129,140,248,.6);
+}
+.tl-era:nth-child(4) .te-dot{background:rgba(56,189,248,.3);border-color:#38bdf8;}
+
+/* Automation bar */
+.auto-bar-wrap{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:.9rem;padding:1.4rem;margin-bottom:1.2rem;}
+.auto-bar-wrap h4{font-size:.88rem;font-weight:700;margin-bottom:1rem;}
+.ab-row{display:flex;align-items:center;gap:.9rem;margin-bottom:.65rem;}
+.ab-label{font-size:.78rem;color:#94a3b8;width:160px;flex-shrink:0;}
+.ab-track{flex:1;background:rgba(255,255,255,.07);border-radius:2rem;height:13px;overflow:hidden;}
+.ab-fill{height:100%;border-radius:2rem;display:flex;align-items:center;padding-left:.5rem;width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+.ab-fill span{font-size:.63rem;font-weight:700;color:#fff;white-space:nowrap;}
+
+/* Career cards */
+.career-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem;margin-bottom:1.2rem;}
+.career-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:.9rem;padding:1.1rem;}
+.career-card .cc-role{font-size:.83rem;font-weight:700;color:#f1f5f9;margin-bottom:.25rem;}
+.career-card .cc-change{font-size:.75rem;margin-bottom:.3rem;}
+.cc-up{color:#34d399;}.cc-down{color:#f472b6;}.cc-neutral{color:#fb923c;}
+.career-card .cc-desc{font-size:.76rem;color:#64748b;line-height:1.4;}
+
+/* IB link box */
+.ib-box{background:rgba(129,140,248,.08);border:1px solid rgba(129,140,248,.25);border-radius:.9rem;padding:1.2rem 1.4rem;margin-bottom:1.2rem;}
+.ib-box h4{font-size:.85rem;font-weight:700;color:#a5b4fc;margin-bottom:.5rem;}
+.ib-box p{font-size:.82rem;color:#94a3b8;}
+.ib-box .ib-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem;}
+.ib-tag{background:rgba(129,140,248,.12);border:1px solid rgba(129,140,248,.2);border-radius:2rem;padding:.18rem .7rem;font-size:.7rem;color:#a5b4fc;font-weight:600;}
+
+/* Quote */
+.ind-quote{border-left:3px solid;padding:.9rem 1.2rem;border-radius:0 .7rem .7rem 0;background:rgba(255,255,255,.03);margin-bottom:1.2rem;}
+.ind-quote p{font-size:.87rem;font-style:italic;color:#cbd5e1;}
+.ind-quote cite{font-size:.73rem;color:#64748b;margin-top:.3rem;display:block;font-style:normal;}
+
+/* Nav bottom */
+.nav-bottom{display:flex;justify-content:space-between;max-width:1100px;margin:0 auto;padding:1.5rem;}
+.btn-nav{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:.6rem;padding:.5rem 1.2rem;font-size:.82rem;font-weight:700;color:#818cf8;text-decoration:none;display:flex;align-items:center;gap:.4rem;transition:background .2s;}
+.btn-nav:hover{background:rgba(255,255,255,.1);}
+footer{text-align:center;padding:2rem 1.5rem;border-top:1px solid rgba(255,255,255,.06);color:#475569;font-size:.79rem;margin-top:1rem;}
+footer a{color:#818cf8;text-decoration:none;}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;}
+.reveal.vis{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">🌐 IB Digital Society</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="01_introduction.html">01 Intro</a>
+    <a href="02_framework.html">02 Framework</a>
+    <a href="03_concepts.html">03 Concepts</a>
+    <a href="04_content_topics.html">04 Content</a>
+    <a href="05_contexts.html">05 Contexts</a>
+    <a href="06_assessment.html">06 Assessment</a>
+    <a href="07_ai_impact.html" class="active">07 AI Impact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Beyond the Syllabus — Real World</div>
+  <h1>Technology &amp; Society:<br><span>How Digital Systems Change Everything</span></h1>
+  <p class="hero-lead">Digital society is more than AI. It's surveillance, the internet, social media, data, algorithms, automation, and digital power — reshaping every part of human life. Explore 12 industries below.</p>
+  <div class="stat-row">
+    <div class="stat-pill sp-blue"><strong>5.4B</strong> people connected to the internet</div>
+    <div class="stat-pill sp-cyan"><strong>2.5QB</strong> bytes of data created every day</div>
+    <div class="stat-pill sp-green"><strong>73%</strong> of stock trades done by algorithms</div>
+    <div class="stat-pill sp-pink"><strong>96M</strong> deepfake videos online in 2023</div>
+  </div>
+</div>
+
+<!-- WHY THIS MATTERS INTRO -->
+<div class="why-intro">
+  <div class="why-intro-inner">
+
+    <!-- Opening framing -->
+    <div class="wi-eyebrow">Why study this?</div>
+    <h2 class="wi-title">This isn't just about technology.<br><span>It's about who we are becoming.</span></h2>
+    <p class="wi-lead">Digital Society is the most important subject you can study right now — not because it's fashionable, but because the systems being built today will shape politics, identity, work, health, and democracy for the next 50 years. And most people don't understand them at all.</p>
+
+    <!-- 4 stat counters -->
+    <div class="wi-stats">
+      <div class="wi-stat">
+        <span class="wi-num ws-blue" data-target="85" data-suffix="%">0%</span>
+        <span class="wi-lbl">of jobs by 2030 will require digital skills (WEF)</span>
+      </div>
+      <div class="wi-stat">
+        <span class="wi-num ws-cyan" data-target="375" data-suffix="M">0M</span>
+        <span class="wi-lbl">workers need to switch occupations due to automation (McKinsey)</span>
+      </div>
+      <div class="wi-stat">
+        <span class="wi-num ws-green" data-target="97" data-suffix="M">0M</span>
+        <span class="wi-lbl">new digital-era jobs being created by 2025 (WEF)</span>
+      </div>
+      <div class="wi-stat">
+        <span class="wi-num ws-pink" data-target="4" data-suffix="T$">0T$</span>
+        <span class="wi-lbl">annual economic value created by AI globally by 2030 (Goldman Sachs)</span>
+      </div>
+    </div>
+
+    <!-- 3 core ideas — more fundamental than AI -->
+    <div class="wi-fundamentals">
+      <div class="wi-fund-card">
+        <div class="wi-fund-icon">🌐</div>
+        <h4>The Internet changed power</h4>
+        <p>Before the internet, governments and corporations controlled information. Now anyone can publish, organise, and resist — but the same tools enable surveillance, radicalisation, and disinformation at unprecedented scale. Power moved. But to whom?</p>
+      </div>
+      <div class="wi-fund-card">
+        <div class="wi-fund-icon">📊</div>
+        <h4>Data is the new resource</h4>
+        <p>Oil drove the 20th century. Data drives the 21st. Five companies — Google, Meta, Amazon, Microsoft, Apple — collectively know more about human behaviour than any government in history. Your clicks, purchases, and location are a product being sold.</p>
+      </div>
+      <div class="wi-fund-card">
+        <div class="wi-fund-icon">⚙️</div>
+        <h4>Algorithms make decisions about you</h4>
+        <p>Algorithms decide your credit score, what news you see, whether you get a job interview, and (in some countries) your prison sentence. They are not neutral. They reflect the values — and biases — of the people who built them.</p>
+      </div>
+    </div>
+
+    <!-- Why DS more than other subjects -->
+    <div class="wi-compare">
+      <h3 class="wi-compare-title">Why Digital Society, not just History or Science?</h3>
+      <div class="wi-compare-grid">
+        <div class="wi-cmp-card">
+          <div class="wi-cmp-label">📚 Traditional subjects</div>
+          <p>Teach you to understand the world <em>as it was</em> — history, fixed laws, existing cultures. Valuable, but looking backward.</p>
+        </div>
+        <div class="wi-cmp-card wi-cmp-ds">
+          <div class="wi-cmp-label" style="color:#818cf8;">🌐 Digital Society</div>
+          <p>Teaches you to <em>question the systems being built right now</em> — who builds them, what values they embed, who benefits, and who doesn't. It's the most future-relevant critical thinking you can develop.</p>
+          <div class="wi-cmp-tags">
+            <span>Ethics</span><span>Data</span><span>Power</span><span>Identity</span><span>Systems</span><span>Change</span>
+          </div>
+        </div>
+        <div class="wi-cmp-card">
+          <div class="wi-cmp-label">🔬 Sciences</div>
+          <p>Teach you <em>how</em> systems work. Digital Society adds the equally vital layer: <em>should</em> they exist? Who controls them? What are the consequences?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quote -->
+    <blockquote class="wi-quote">
+      <p>"The illiterate of the 21st century will not be those who cannot read and write, but those who cannot learn, unlearn, and relearn — and in 2025, that means understanding digital systems, AI, and the values embedded in technology."</p>
+      <cite>— Adapted from Alvin Toffler, <em>Future Shock</em> (1970)</cite>
+    </blockquote>
+
+  </div>
+</div>
+
+<div class="dashboard">
+
+  <!-- SELECTOR -->
+  <div class="dash-label reveal">Select an industry to explore how digital technology changes it ↓</div>
+  <div class="industry-grid reveal">
+    <button class="ind-btn active" style="--ind-color:#818cf8;--bar-w:72%" onclick="showPanel('healthcare')" id="btn-healthcare">
+      <span class="ind-icon">🏥</span>
+      <span class="ind-name">Healthcare</span>
+      <div class="ind-transform">
+        <div class="ind-transform-label"><span>Digital impact</span><span>High 72%</span></div>
+        <div class="ind-bar-track"><div class="ind-bar-fill"></div></div>
+      </div>
+    </button>
+    <button class="ind-btn" style="--ind-color:#38bdf8;--bar-w:68%" onclick="showPanel('education')" id="btn-education">
+      <span class="ind-icon">🎓</span>
+      <span class="ind-name">Education</span>
+      <div class="ind-transform">
+        <div class="ind-transform-label"><span>Digital impact</span><span>High 68%</span></div>
+        <div class="ind-bar-track"><div class="ind-bar-fill"></div></div>
+      </div>
+    </button>
+    <button class="ind-btn" style="--ind-color:#34d399;--bar-w:85%" onclick="showPanel('finance')" id="btn-finance">
+      <span class="ind-icon">💰</span>
+      <span class="ind-name">Finance</span>
+      <div class="ind-transform">
+        <div class="ind-transform-label"><span>Digital impact</span><span>Extreme 85%</span></div>
+        <div class="ind-bar-track"><div class="ind-bar-fill"></div></div>
+      </div>
+    </button>
+    <button class="ind-btn" style="--ind-color:#fb923c;--bar-w:80%" onclick="showPanel('retail')" id="btn-retail">
+      <span class="ind-icon">🛒</span>
+      <span class="ind-name">Retail</span>
+      <div class="ind-transform">
+        <div class="ind-transform-label"><span>Digital impact</span><span>Extreme 80%</span></div>
+        <div class="ind-bar-track"><div class="ind-bar-fill"></div></div>
+      </div>
+    </button>
+    <button class="ind-btn" style="--ind-color:#f472b6;--bar-w:90%" onclick="showPanel('media')" id="btn-media">
+      <span class="ind-icon">📺</span>
+      <span class="ind-name">Media</span>
+      <div class="ind-transform">
+        <div class="ind-transform-label"><span>Digital impact</span><span>Extreme 90%</span></div>
+        <div class="ind-bar-track"><div class="ind-bar-fill"></div></div>
+      </div>
+    </button>
+    <button class="ind-btn" style="--ind-color:#a78bfa;--bar-w:74%" onclick="showPanel('legal')" id="btn-legal">
+      <span class="ind-icon">⚖️</span>
+      <span class="ind-name">Legal</span>
+      <div class="ind-transform">
+        <div class="ind-transform-label"><span>Digital impact</span><span>High 74%</span></div>
+        <div class="ind-bar-track"><div class="ind-bar-fill"></div></div>
+      </div>
+    </button>
+    <button class="ind-btn" style="--ind-color:#fbbf24;--bar-w:55%" onclick="showPanel('agriculture')" id="btn-agriculture">
+      <span class="ind-icon">🌾</span>
+      <span class="ind-name">Agriculture</span>
+      <div class="ind-transform">
+        <div class="ind-transform-label"><span>Digital impact</span><span>Medium 55%</span></div>
+        <div class="ind-bar-track"><div class="ind-bar-fill"></div></div>
+      </div>
+    </button>
+    <button class="ind-btn" style="--ind-color:#f87171;--bar-w:70%" onclick="showPanel('transport')" id="btn-transport">
+      <span class="ind-icon">🚗</span>
+      <span class="ind-name">Transport</span>
+      <div class="ind-transform">
+        <div class="ind-transform-label"><span>Digital impact</span><span>High 70%</span></div>
+        <div class="ind-bar-track"><div class="ind-bar-fill"></div></div>
+      </div>
+    </button>
+    <button class="ind-btn" style="--ind-color:#2dd4bf;--bar-w:78%" onclick="showPanel('manufacturing')" id="btn-manufacturing">
+      <span class="ind-icon">🏭</span>
+      <span class="ind-name">Manufacturing</span>
+      <div class="ind-transform">
+        <div class="ind-transform-label"><span>Digital impact</span><span>High 78%</span></div>
+        <div class="ind-bar-track"><div class="ind-bar-fill"></div></div>
+      </div>
+    </button>
+    <button class="ind-btn" style="--ind-color:#818cf8;--bar-w:82%" onclick="showPanel('creative')" id="btn-creative">
+      <span class="ind-icon">🎨</span>
+      <span class="ind-name">Creative Arts</span>
+      <div class="ind-transform">
+        <div class="ind-transform-label"><span>Digital impact</span><span>Extreme 82%</span></div>
+        <div class="ind-bar-track"><div class="ind-bar-fill"></div></div>
+      </div>
+    </button>
+    <button class="ind-btn" style="--ind-color:#38bdf8;--bar-w:60%" onclick="showPanel('government')" id="btn-government">
+      <span class="ind-icon">🏛️</span>
+      <span class="ind-name">Government</span>
+      <div class="ind-transform">
+        <div class="ind-transform-label"><span>Digital impact</span><span>High 60%</span></div>
+        <div class="ind-bar-track"><div class="ind-bar-fill"></div></div>
+      </div>
+    </button>
+    <button class="ind-btn" style="--ind-color:#34d399;--bar-w:50%" onclick="showPanel('environment')" id="btn-environment">
+      <span class="ind-icon">🌍</span>
+      <span class="ind-name">Environment</span>
+      <div class="ind-transform">
+        <div class="ind-transform-label"><span>Digital impact</span><span>Medium 50%</span></div>
+        <div class="ind-bar-track"><div class="ind-bar-fill"></div></div>
+      </div>
+    </button>
+  </div>
+
+  <!-- PANELS -->
+  <div class="panel-wrap">
+
+    <!-- ═══════════ HEALTHCARE ═══════════ -->
+    <div class="ind-panel active" id="panel-healthcare">
+      <div class="panel-header">
+        <div class="panel-icon-wrap" style="background:rgba(129,140,248,.15);">🏥</div>
+        <div class="panel-header-text">
+          <h2 style="color:#818cf8;">Healthcare</h2>
+          <p>AI is diagnosing diseases faster than doctors, drug discovery is accelerating by years, and robotic surgery is becoming standard — but ethical questions around data and access are intensifying.</p>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-card"><span class="metric-num" style="color:#818cf8;">94%</span><span class="metric-lbl">Accuracy of AI skin cancer detection (vs. 86% dermatologist avg.)</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#38bdf8;">4×</span><span class="metric-lbl">Faster drug discovery with AI (DeepMind AlphaFold, 2022)</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#34d399;">$150B</span><span class="metric-lbl">Projected AI healthcare market by 2026</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#f472b6;">45%</span><span class="metric-lbl">Of admin tasks automatable (freeing doctor time)</span></div>
+      </div>
+      <div class="timeline-wrap">
+        <h4>🕐 Transformation Timeline</h4>
+        <div class="tl-row">
+          <div class="tl-era"><span class="te-year">2000s</span><span class="te-dot"></span><span class="te-label">Digital records</span><span class="te-sub">Paper → EHR</span></div>
+          <div class="tl-era"><span class="te-year">2010s</span><span class="te-dot"></span><span class="te-label">Wearables & apps</span><span class="te-sub">Fitbit, remote monitoring</span></div>
+          <div class="tl-era"><span class="te-year">2020</span><span class="te-dot"></span><span class="te-label">Telehealth surge</span><span class="te-sub">COVID accelerated</span></div>
+          <div class="tl-era"><span class="te-year">2023</span><span class="te-dot"></span><span class="te-label">AI diagnostics</span><span class="te-sub">GPT-4 passes USMLE</span></div>
+          <div class="tl-era"><span class="te-year">2030→</span><span class="te-dot"></span><span class="te-label">Personalised medicine</span><span class="te-sub">AI-designed treatments</span></div>
+        </div>
+      </div>
+      <div class="auto-bar-wrap">
+        <h4>🤖 Task Automation Risk by Role</h4>
+        <div class="ab-row"><div class="ab-label">Medical admin / billing</div><div class="ab-track"><div class="ab-fill" data-w="82%" style="background:linear-gradient(90deg,#818cf8,#5c7cfa)"><span>82%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Radiology / imaging</div><div class="ab-track"><div class="ab-fill" data-w="68%" style="background:linear-gradient(90deg,#38bdf8,#0284c7)"><span>68%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Lab analysis</div><div class="ab-track"><div class="ab-fill" data-w="55%" style="background:linear-gradient(90deg,#34d399,#059669)"><span>55%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">General practice</div><div class="ab-track"><div class="ab-fill" data-w="28%" style="background:linear-gradient(90deg,#fb923c,#d97706)"><span>28%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Surgery / care</div><div class="ab-track"><div class="ab-fill" data-w="14%" style="background:linear-gradient(90deg,#f472b6,#e03572)"><span>14%</span></div></div></div>
+      </div>
+      <div class="panel-cols">
+        <div class="panel-box">
+          <h4 style="color:#34d399;">✅ Opportunities</h4>
+          <ul>
+            <li class="good">AI detects cancer earlier — saving millions of lives</li>
+            <li class="good">Doctors spend more time with patients (less admin)</li>
+            <li class="good">Remote AI doctors reach rural / developing world</li>
+            <li class="good">Drug discovery reduced from 12 years to 2–3 years</li>
+            <li class="good">Personalised treatments based on your DNA</li>
+          </ul>
+        </div>
+        <div class="panel-box">
+          <h4 style="color:#f472b6;">⚠️ Risks & Concerns</h4>
+          <ul>
+            <li class="warn">Biased training data → worse outcomes for minorities</li>
+            <li class="warn">Health data privacy — who owns your medical records?</li>
+            <li class="warn">Over-reliance on AI reduces clinical judgment</li>
+            <li class="warn">Job losses in admin, lab, and radiology roles</li>
+            <li class="warn">AI access gap: rich countries benefit more</li>
+          </ul>
+        </div>
+      </div>
+      <div class="career-row">
+        <div class="career-card"><div class="cc-role">AI Health Data Scientist</div><div class="cc-change cc-up">▲ High growth</div><div class="cc-desc">Trains diagnostic models on patient data. $130K+ avg.</div></div>
+        <div class="career-card"><div class="cc-role">Radiologist</div><div class="cc-change cc-down">▼ Declining</div><div class="cc-desc">AI now reads scans faster and more accurately. Role shrinking.</div></div>
+        <div class="career-card"><div class="cc-role">Telehealth Clinician</div><div class="cc-change cc-up">▲ High growth</div><div class="cc-desc">Delivers care remotely via digital platforms globally.</div></div>
+        <div class="career-card"><div class="cc-role">Medical Billing Clerk</div><div class="cc-change cc-down">▼ High risk</div><div class="cc-desc">82% of tasks automatable by current AI systems.</div></div>
+      </div>
+      <div class="ib-box">
+        <h4>🔗 IB Digital Society Connections</h4>
+        <p>This topic connects to Content Topic 3.1 (Data) and 3.6 (AI). You could explore it through the Economic, Health & Wellbeing, and Ethical contexts. Key concepts: Systems, Power, Ethics.</p>
+        <div class="ib-tags"><span class="ib-tag">3.1 Data</span><span class="ib-tag">3.6 AI</span><span class="ib-tag">Health Context</span><span class="ib-tag">Ethics</span><span class="ib-tag">Power</span><span class="ib-tag">Systems</span></div>
+      </div>
+      <div class="ind-quote" style="border-color:#818cf8;">
+        <p>"AI will not replace doctors, but doctors who use AI will replace doctors who don't."</p>
+        <cite>— Hugh Harvey, radiologist and AI researcher</cite>
+      </div>
+    </div>
+
+    <!-- ═══════════ EDUCATION ═══════════ -->
+    <div class="ind-panel" id="panel-education">
+      <div class="panel-header">
+        <div class="panel-icon-wrap" style="background:rgba(56,189,248,.15);">🎓</div>
+        <div class="panel-header-text">
+          <h2 style="color:#38bdf8;">Education</h2>
+          <p>AI tutors, personalised learning paths, and instant feedback are reshaping classrooms globally — raising questions about academic integrity, teacher roles, and digital equity.</p>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-card"><span class="metric-num" style="color:#38bdf8;">300M</span><span class="metric-lbl">Students affected by EdTech tools (2024)</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#818cf8;">$404B</span><span class="metric-lbl">Global EdTech market value by 2025</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#34d399;">2×</span><span class="metric-lbl">Faster learning with AI tutors (MIT study, 2023)</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#f472b6;">89%</span><span class="metric-lbl">Students have used AI to help with schoolwork (Forbes, 2024)</span></div>
+      </div>
+      <div class="timeline-wrap">
+        <h4>🕐 Transformation Timeline</h4>
+        <div class="tl-row">
+          <div class="tl-era"><span class="te-year">2000s</span><span class="te-dot"></span><span class="te-label">E-learning LMS</span><span class="te-sub">Moodle, Blackboard</span></div>
+          <div class="tl-era"><span class="te-year">2012</span><span class="te-dot"></span><span class="te-label">MOOC boom</span><span class="te-sub">Coursera, edX</span></div>
+          <div class="tl-era"><span class="te-year">2020</span><span class="te-dot"></span><span class="te-label">Remote learning</span><span class="te-sub">COVID: Zoom classrooms</span></div>
+          <div class="tl-era"><span class="te-year">2023</span><span class="te-dot"></span><span class="te-label">GPT in schools</span><span class="te-sub">Essays, tutoring, cheating?</span></div>
+          <div class="tl-era"><span class="te-year">2030→</span><span class="te-dot"></span><span class="te-label">AI personal tutor</span><span class="te-sub">Adaptive 1:1 learning</span></div>
+        </div>
+      </div>
+      <div class="auto-bar-wrap">
+        <h4>🤖 Task Automation Risk by Role</h4>
+        <div class="ab-row"><div class="ab-label">Grading / assessment</div><div class="ab-track"><div class="ab-fill" data-w="75%" style="background:linear-gradient(90deg,#38bdf8,#0284c7)"><span>75%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Admin & scheduling</div><div class="ab-track"><div class="ab-fill" data-w="70%" style="background:linear-gradient(90deg,#818cf8,#5c7cfa)"><span>70%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Content creation</div><div class="ab-track"><div class="ab-fill" data-w="60%" style="background:linear-gradient(90deg,#34d399,#059669)"><span>60%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Online tutoring</div><div class="ab-track"><div class="ab-fill" data-w="45%" style="background:linear-gradient(90deg,#fb923c,#d97706)"><span>45%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">In-person teaching</div><div class="ab-track"><div class="ab-fill" data-w="12%" style="background:linear-gradient(90deg,#f472b6,#e03572)"><span>12%</span></div></div></div>
+      </div>
+      <div class="panel-cols">
+        <div class="panel-box">
+          <h4 style="color:#34d399;">✅ Opportunities</h4>
+          <ul>
+            <li class="good">AI tutors give every student 1:1 personalised support</li>
+            <li class="good">Instant feedback accelerates learning dramatically</li>
+            <li class="good">Access to world-class education regardless of location</li>
+            <li class="good">Teachers freed from admin to focus on mentoring</li>
+            <li class="good">Adaptive systems identify learning gaps early</li>
+          </ul>
+        </div>
+        <div class="panel-box">
+          <h4 style="color:#f472b6;">⚠️ Risks & Concerns</h4>
+          <ul>
+            <li class="warn">Academic dishonesty — AI-generated work undetectable</li>
+            <li class="warn">Digital divide: poor schools lack device/internet access</li>
+            <li class="warn">Surveillance: AI monitoring student behaviour 24/7</li>
+            <li class="warn">Over-reliance on AI stunts critical thinking skills</li>
+            <li class="warn">Data collection on children raises serious privacy issues</li>
+          </ul>
+        </div>
+      </div>
+      <div class="career-row">
+        <div class="career-card"><div class="cc-role">Learning Experience Designer</div><div class="cc-change cc-up">▲ High growth</div><div class="cc-desc">Designs AI-powered adaptive courses and digital curricula.</div></div>
+        <div class="career-card"><div class="cc-role">EdTech Product Manager</div><div class="cc-change cc-up">▲ Growing</div><div class="cc-desc">Builds and scales digital learning platforms globally.</div></div>
+        <div class="career-card"><div class="cc-role">Traditional Exam Marker</div><div class="cc-change cc-down">▼ Declining</div><div class="cc-desc">AI grading tools are replacing manual essay marking.</div></div>
+        <div class="career-card"><div class="cc-role">Classroom Teacher</div><div class="cc-change cc-neutral">↔ Transforming</div><div class="cc-desc">Role shifting to coach/mentor as AI handles content delivery.</div></div>
+      </div>
+      <div class="ib-box">
+        <h4>🔗 IB Digital Society Connections</h4>
+        <p>Connects to 3.1 (Data), 3.5 (Media), 3.6 (AI). Contexts: Cultural, Knowledge & Understanding, Economic. Key concepts: Identity, Change, Ethics, Systems.</p>
+        <div class="ib-tags"><span class="ib-tag">3.6 AI</span><span class="ib-tag">3.5 Media</span><span class="ib-tag">Cultural Context</span><span class="ib-tag">Knowledge Context</span><span class="ib-tag">Change</span><span class="ib-tag">Identity</span></div>
+      </div>
+      <div class="ind-quote" style="border-color:#38bdf8;">
+        <p>"The question is no longer whether AI will enter education — it already has. The question is whether schools will lead that change or follow it."</p>
+        <cite>— Sal Khan, founder of Khan Academy (2023)</cite>
+      </div>
+    </div>
+
+    <!-- ═══════════ FINANCE ═══════════ -->
+    <div class="ind-panel" id="panel-finance">
+      <div class="panel-header">
+        <div class="panel-icon-wrap" style="background:rgba(52,211,153,.15);">💰</div>
+        <div class="panel-header-text">
+          <h2 style="color:#34d399;">Finance & Banking</h2>
+          <p>Algorithmic trading, AI fraud detection, robo-advisors, and cryptocurrency are fundamentally restructuring global finance — concentrating power and raising questions about accountability.</p>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-card"><span class="metric-num" style="color:#34d399;">73%</span><span class="metric-lbl">Of all US stock trades executed by algorithms (2024)</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#38bdf8;">$1T+</span><span class="metric-lbl">Assets managed by robo-advisors globally</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#818cf8;">99.9%</span><span class="metric-lbl">Fraud detection accuracy with AI (vs 90% rule-based)</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#f472b6;">200K</span><span class="metric-lbl">Bank jobs eliminated by automation 2015–2023 (US alone)</span></div>
+      </div>
+      <div class="timeline-wrap">
+        <h4>🕐 Transformation Timeline</h4>
+        <div class="tl-row">
+          <div class="tl-era"><span class="te-year">1990s</span><span class="te-dot"></span><span class="te-label">Online banking</span><span class="te-sub">First internet accounts</span></div>
+          <div class="tl-era"><span class="te-year">2008</span><span class="te-dot"></span><span class="te-label">Fintech boom</span><span class="te-sub">Post-crisis disruption</span></div>
+          <div class="tl-era"><span class="te-year">2009</span><span class="te-dot"></span><span class="te-label">Bitcoin</span><span class="te-sub">Decentralised currency</span></div>
+          <div class="tl-era"><span class="te-year">2017</span><span class="te-dot"></span><span class="te-label">Robo-advisors</span><span class="te-sub">Betterment, Wealthfront</span></div>
+          <div class="tl-era"><span class="te-year">2025→</span><span class="te-dot"></span><span class="te-label">AI banking</span><span class="te-sub">Instant AI credit decisions</span></div>
+        </div>
+      </div>
+      <div class="auto-bar-wrap">
+        <h4>🤖 Task Automation Risk by Role</h4>
+        <div class="ab-row"><div class="ab-label">Data entry / processing</div><div class="ab-track"><div class="ab-fill" data-w="90%" style="background:linear-gradient(90deg,#34d399,#059669)"><span>90%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Loan / credit analysis</div><div class="ab-track"><div class="ab-fill" data-w="78%" style="background:linear-gradient(90deg,#818cf8,#5c7cfa)"><span>78%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Stock trading</div><div class="ab-track"><div class="ab-fill" data-w="73%" style="background:linear-gradient(90deg,#38bdf8,#0284c7)"><span>73%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Financial advising</div><div class="ab-track"><div class="ab-fill" data-w="42%" style="background:linear-gradient(90deg,#fb923c,#d97706)"><span>42%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Relationship banking</div><div class="ab-track"><div class="ab-fill" data-w="18%" style="background:linear-gradient(90deg,#f472b6,#e03572)"><span>18%</span></div></div></div>
+      </div>
+      <div class="panel-cols">
+        <div class="panel-box">
+          <h4 style="color:#34d399;">✅ Opportunities</h4>
+          <ul>
+            <li class="good">Instant loan decisions — no more week-long waits</li>
+            <li class="good">AI fraud detection saves billions annually</li>
+            <li class="good">Robo-advisors democratise investing for everyone</li>
+            <li class="good">Crypto enables unbanked populations to access finance</li>
+            <li class="good">Real-time global payments with near-zero fees</li>
+          </ul>
+        </div>
+        <div class="panel-box">
+          <h4 style="color:#f472b6;">⚠️ Risks & Concerns</h4>
+          <ul>
+            <li class="warn">Algorithmic bias in credit scoring — discriminates by race</li>
+            <li class="warn">Flash crashes: algorithms amplify market instability</li>
+            <li class="warn">Massive job losses in banking and insurance</li>
+            <li class="warn">Crypto enables money laundering, scams, ransomware</li>
+            <li class="warn">Concentration of power: few companies control AI finance</li>
+          </ul>
+        </div>
+      </div>
+      <div class="career-row">
+        <div class="career-card"><div class="cc-role">Quantitative Analyst</div><div class="cc-change cc-up">▲ High demand</div><div class="cc-desc">Builds algorithmic trading models. $150K+ salary.</div></div>
+        <div class="career-card"><div class="cc-role">Blockchain Developer</div><div class="cc-change cc-up">▲ Growing</div><div class="cc-desc">Builds decentralised financial infrastructure.</div></div>
+        <div class="career-card"><div class="cc-role">Bank Teller</div><div class="cc-change cc-down">▼ Near extinct</div><div class="cc-desc">ATMs and apps have eliminated most roles.</div></div>
+        <div class="career-card"><div class="cc-role">Cybersecurity Analyst</div><div class="cc-change cc-up">▲ Critical</div><div class="cc-desc">Protects financial systems from AI-powered attacks.</div></div>
+      </div>
+      <div class="ib-box">
+        <h4>🔗 IB Digital Society Connections</h4>
+        <p>Connects to 3.1 (Data), 3.2 (Algorithms), 3.6 (AI). Contexts: Economic, Political, Ethical. Key concepts: Power, Systems, Ethics, Change.</p>
+        <div class="ib-tags"><span class="ib-tag">3.2 Algorithms</span><span class="ib-tag">3.6 AI</span><span class="ib-tag">Economic Context</span><span class="ib-tag">Power</span><span class="ib-tag">Ethics</span></div>
+      </div>
+      <div class="ind-quote" style="border-color:#34d399;">
+        <p>"Algorithms now make millions of trading decisions per second. No human can keep up. The question is: who is accountable when they go wrong?"</p>
+        <cite>— Flash Crash Report, US SEC (2010, still relevant 2025)</cite>
+      </div>
+    </div>
+
+    <!-- ═══════════ RETAIL ═══════════ -->
+    <div class="ind-panel" id="panel-retail">
+      <div class="panel-header">
+        <div class="panel-icon-wrap" style="background:rgba(251,146,60,.15);">🛒</div>
+        <div class="panel-header-text">
+          <h2 style="color:#fb923c;">Retail & E-Commerce</h2>
+          <p>Amazon's recommendation engine, cashierless stores, AI inventory management and same-day delivery drones are redrawing the map of how we buy and sell.</p>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-card"><span class="metric-num" style="color:#fb923c;">35%</span><span class="metric-lbl">Of Amazon's revenue driven by AI recommendations</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#38bdf8;">$8.8T</span><span class="metric-lbl">Global e-commerce sales by 2027</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#34d399;">800K</span><span class="metric-lbl">Robots working in Amazon warehouses (2024)</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#f472b6;">40%</span><span class="metric-lbl">Reduction in retail jobs predicted by 2030 (OECD)</span></div>
+      </div>
+            <div class="timeline-wrap">
+        <h4>🕐 Transformation Timeline</h4>
+        <div class="tl-row">
+          <div class="tl-era"><span class="te-year">1995</span><span class="te-dot"></span><span class="te-label">E-commerce born</span><span class="te-sub">Amazon, eBay launch</span></div>
+          <div class="tl-era"><span class="te-year">2007</span><span class="te-dot"></span><span class="te-label">Mobile shopping</span><span class="te-sub">iPhone → app stores</span></div>
+          <div class="tl-era"><span class="te-year">2015</span><span class="te-dot"></span><span class="te-label">Same-day delivery</span><span class="te-sub">Amazon Prime Now</span></div>
+          <div class="tl-era"><span class="te-year">2022</span><span class="te-dot"></span><span class="te-label">Cashierless stores</span><span class="te-sub">Amazon Go AI checkout</span></div>
+          <div class="tl-era"><span class="te-year">2030→</span><span class="te-dot"></span><span class="te-label">Drone delivery</span><span class="te-sub">AR virtual fitting rooms</span></div>
+        </div>
+      </div>
+<div class="auto-bar-wrap">
+        <h4>🤖 Task Automation Risk by Role</h4>
+        <div class="ab-row"><div class="ab-label">Cashier / checkout</div><div class="ab-track"><div class="ab-fill" data-w="92%" style="background:linear-gradient(90deg,#fb923c,#d97706)"><span>92%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Warehouse packing</div><div class="ab-track"><div class="ab-fill" data-w="85%" style="background:linear-gradient(90deg,#34d399,#059669)"><span>85%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Inventory management</div><div class="ab-track"><div class="ab-fill" data-w="75%" style="background:linear-gradient(90deg,#818cf8,#5c7cfa)"><span>75%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Customer service</div><div class="ab-track"><div class="ab-fill" data-w="55%" style="background:linear-gradient(90deg,#38bdf8,#0284c7)"><span>55%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Visual merchandising</div><div class="ab-track"><div class="ab-fill" data-w="25%" style="background:linear-gradient(90deg,#f472b6,#e03572)"><span>25%</span></div></div></div>
+      </div>
+      <div class="panel-cols">
+        <div class="panel-box">
+          <h4 style="color:#34d399;">✅ Opportunities</h4>
+          <ul>
+            <li class="good">Hyper-personalised shopping — AI knows what you want</li>
+            <li class="good">Small businesses can sell globally via online platforms</li>
+            <li class="good">Faster, cheaper delivery through automation</li>
+            <li class="good">Supply chain AI reduces waste and overproduction</li>
+            <li class="good">AR fitting rooms — try clothes virtually before buying</li>
+          </ul>
+        </div>
+        <div class="panel-box">
+          <h4 style="color:#f472b6;">⚠️ Risks & Concerns</h4>
+          <ul>
+            <li class="warn">Mass unemployment: millions of retail jobs disappearing</li>
+            <li class="warn">Amazon monopoly — crushes local independent stores</li>
+            <li class="warn">Manipulative dark patterns drive compulsive spending</li>
+            <li class="warn">Algorithmic pricing — prices change thousands of times/day</li>
+            <li class="warn">Gig economy delivery workers: no rights, variable pay</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ib-box">
+        <h4>🔗 IB Digital Society Connections</h4>
+        <p>Connects to 3.2 (Algorithms), 3.4 (Networks), 3.5 (Media). Contexts: Economic, Cultural, Political. Key concepts: Power, Change, Space, Expression.</p>
+        <div class="ib-tags"><span class="ib-tag">3.2 Algorithms</span><span class="ib-tag">3.5 Media</span><span class="ib-tag">Economic Context</span><span class="ib-tag">Power</span><span class="ib-tag">Change</span></div>
+      </div>
+      <div class="ind-quote" style="border-color:#fb923c;">
+        <p>"The retailer of 2030 will have fewer employees than today — but will need entirely different skills: data, design, and experience management."</p>
+        <cite>— World Economic Forum Future of Jobs Report (2023)</cite>
+      </div>
+    </div>
+
+    <!-- ═══════════ MEDIA ═══════════ -->
+    <div class="ind-panel" id="panel-media">
+      <div class="panel-header">
+        <div class="panel-icon-wrap" style="background:rgba(244,114,182,.15);">📺</div>
+        <div class="panel-header-text">
+          <h2 style="color:#f472b6;">Media & Entertainment</h2>
+          <p>AI is generating music, writing scripts, creating deepfakes, and personalising newsfeeds — raising the most urgent questions of any industry about truth, identity, and creative ownership.</p>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-card"><span class="metric-num" style="color:#f472b6;">70%</span><span class="metric-lbl">Of content on Netflix, YouTube recommended by AI algorithms</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#818cf8;">400M</span><span class="metric-lbl">Songs generated by AI tools in 2023 alone</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#38bdf8;">96M</span><span class="metric-lbl">Deepfake videos online in 2023 (up 550% in 3 years)</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#34d399;">$1.3B</span><span class="metric-lbl">Lost to AI-generated misinformation annually (est.)</span></div>
+      </div>
+            <div class="timeline-wrap">
+        <h4>🕐 Transformation Timeline</h4>
+        <div class="tl-row">
+          <div class="tl-era"><span class="te-year">1990s</span><span class="te-dot"></span><span class="te-label">Internet news</span><span class="te-sub">Newspapers go digital</span></div>
+          <div class="tl-era"><span class="te-year">2005</span><span class="te-dot"></span><span class="te-label">YouTube & blogs</span><span class="te-sub">Anyone can publish</span></div>
+          <div class="tl-era"><span class="te-year">2012</span><span class="te-dot"></span><span class="te-label">Social media rules</span><span class="te-sub">Facebook overtakes TV</span></div>
+          <div class="tl-era"><span class="te-year">2022</span><span class="te-dot"></span><span class="te-label">AI-generated content</span><span class="te-sub">Deepfakes, DALL-E, GPT</span></div>
+          <div class="tl-era"><span class="te-year">2030→</span><span class="te-dot"></span><span class="te-label">Synthetic media era</span><span class="te-sub">AI actors & newsrooms</span></div>
+        </div>
+      </div>
+<div class="auto-bar-wrap">
+        <h4>🤖 Task Automation Risk by Role</h4>
+        <div class="ab-row"><div class="ab-label">Basic journalism / copy</div><div class="ab-track"><div class="ab-fill" data-w="80%" style="background:linear-gradient(90deg,#f472b6,#e03572)"><span>80%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Music production</div><div class="ab-track"><div class="ab-fill" data-w="65%" style="background:linear-gradient(90deg,#818cf8,#5c7cfa)"><span>65%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Stock image / video</div><div class="ab-track"><div class="ab-fill" data-w="90%" style="background:linear-gradient(90deg,#38bdf8,#0284c7)"><span>90%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Video editing</div><div class="ab-track"><div class="ab-fill" data-w="55%" style="background:linear-gradient(90deg,#34d399,#059669)"><span>55%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Investigative journalism</div><div class="ab-track"><div class="ab-fill" data-w="10%" style="background:linear-gradient(90deg,#fb923c,#d97706)"><span>10%</span></div></div></div>
+      </div>
+      <div class="panel-cols">
+        <div class="panel-box">
+          <h4 style="color:#34d399;">✅ Opportunities</h4>
+          <ul>
+            <li class="good">Independent creators can produce studio-quality content</li>
+            <li class="good">AI translation breaks language barriers globally</li>
+            <li class="good">Real-time subtitles and accessibility tools for all</li>
+            <li class="good">Personalised content — never watch something boring again</li>
+            <li class="good">AI restores and preserves historical archives</li>
+          </ul>
+        </div>
+        <div class="panel-box">
+          <h4 style="color:#f472b6;">⚠️ Risks & Concerns</h4>
+          <ul>
+            <li class="warn">Deepfakes destroy trust in video evidence</li>
+            <li class="warn">Filter bubbles — algorithms trap people in echo chambers</li>
+            <li class="warn">AI-generated misinformation at unprecedented scale</li>
+            <li class="warn">Copyright theft: AI trained on artists' work without consent</li>
+            <li class="warn">Homogenisation — AI content all looks/sounds similar</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ib-box">
+        <h4>🔗 IB Digital Society Connections</h4>
+        <p>Connects to 3.5 (Media), 3.6 (AI), 3.1 (Data). Contexts: Cultural, Political, Ethical. Key concepts: Expression, Identity, Power, Ethics.</p>
+        <div class="ib-tags"><span class="ib-tag">3.5 Media</span><span class="ib-tag">3.6 AI</span><span class="ib-tag">Cultural Context</span><span class="ib-tag">Expression</span><span class="ib-tag">Power</span><span class="ib-tag">Ethics</span></div>
+      </div>
+      <div class="ind-quote" style="border-color:#f472b6;">
+        <p>"When AI can generate a video of any world leader saying anything, the concept of 'seeing is believing' is permanently broken."</p>
+        <cite>— Hany Farid, deepfake detection researcher, UC Berkeley</cite>
+      </div>
+    </div>
+
+    <!-- ═══════════ LEGAL ═══════════ -->
+    <div class="ind-panel" id="panel-legal">
+      <div class="panel-header">
+        <div class="panel-icon-wrap" style="background:rgba(167,139,250,.15);">⚖️</div>
+        <div class="panel-header-text">
+          <h2 style="color:#a78bfa;">Legal & Law</h2>
+          <p>AI can now review thousands of contracts in minutes, predict court outcomes, and draft legal briefs — but algorithmic bias in criminal justice systems raises fundamental questions about fairness.</p>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-card"><span class="metric-num" style="color:#a78bfa;">74%</span><span class="metric-lbl">Of legal tasks estimated automatable by AI (IMF, 2024)</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#38bdf8;">1000×</span><span class="metric-lbl">Faster contract review with AI vs. human lawyers</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#34d399;">70%</span><span class="metric-lbl">Accuracy of AI predicting UK Supreme Court decisions</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#f472b6;">2×</span><span class="metric-lbl">More likely to be flagged by COMPAS (US bail AI) if Black</span></div>
+      </div>
+            <div class="timeline-wrap">
+        <h4>🕐 Transformation Timeline</h4>
+        <div class="tl-row">
+          <div class="tl-era"><span class="te-year">1990s</span><span class="te-dot"></span><span class="te-label">Digital case law</span><span class="te-sub">LexisNexis, Westlaw</span></div>
+          <div class="tl-era"><span class="te-year">2010</span><span class="te-dot"></span><span class="te-label">e-Discovery tools</span><span class="te-sub">AI document review</span></div>
+          <div class="tl-era"><span class="te-year">2016</span><span class="te-dot"></span><span class="te-label">COMPAS in courts</span><span class="te-sub">Algorithmic sentencing</span></div>
+          <div class="tl-era"><span class="te-year">2023</span><span class="te-dot"></span><span class="te-label">GPT drafts briefs</span><span class="te-sub">Lawyers fined for AI errors</span></div>
+          <div class="tl-era"><span class="te-year">2030→</span><span class="te-dot"></span><span class="te-label">AI legal assistants</span><span class="te-sub">Access to law for all</span></div>
+        </div>
+      </div>
+<div class="auto-bar-wrap">
+        <h4>🤖 Task Automation Risk by Role</h4>
+        <div class="ab-row"><div class="ab-label">Contract review</div><div class="ab-track"><div class="ab-fill" data-w="88%" style="background:linear-gradient(90deg,#a78bfa,#6d28d9)"><span>88%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Legal research</div><div class="ab-track"><div class="ab-fill" data-w="82%" style="background:linear-gradient(90deg,#818cf8,#5c7cfa)"><span>82%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Document drafting</div><div class="ab-track"><div class="ab-fill" data-w="70%" style="background:linear-gradient(90deg,#38bdf8,#0284c7)"><span>70%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Paralegal work</div><div class="ab-track"><div class="ab-fill" data-w="65%" style="background:linear-gradient(90deg,#34d399,#059669)"><span>65%</span></div></div></div>
+        <div class="ab-row"><div class="ab-label">Courtroom advocacy</div><div class="ab-track"><div class="ab-fill" data-w="8%" style="background:linear-gradient(90deg,#f472b6,#e03572)"><span>8%</span></div></div></div>
+      </div>
+      <div class="panel-cols">
+        <div class="panel-box">
+          <h4 style="color:#34d399;">✅ Opportunities</h4>
+          <ul>
+            <li class="good">Legal aid for everyone — AI democratises access to law</li>
+            <li class="good">Faster case resolution through automated research</li>
+            <li class="good">Contract review prevents costly human errors</li>
+            <li class="good">Predictive analytics help lawyers build better cases</li>
+            <li class="good">Fraud detection in financial and property law</li>
+          </ul>
+        </div>
+        <div class="panel-box">
+          <h4 style="color:#f472b6;">⚠️ Risks & Concerns</h4>
+          <ul>
+            <li class="warn">COMPAS algorithm: racial bias baked into bail decisions</li>
+            <li class="warn">AI "hallucinating" fake case citations (lawyers fined)</li>
+            <li class="warn">Who is liable when AI legal advice is wrong?</li>
+            <li class="warn">Massive job losses for paralegals and junior lawyers</li>
+            <li class="warn">Proprietary algorithms in criminal justice are not auditable</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ib-box">
+        <h4>🔗 IB Digital Society Connections</h4>
+        <p>Connects to 3.2 (Algorithms), 3.6 (AI), 3.1 (Data). Contexts: Political, Ethical, Economic. Key concepts: Power, Ethics, Systems.</p>
+        <div class="ib-tags"><span class="ib-tag">3.2 Algorithms</span><span class="ib-tag">3.6 AI</span><span class="ib-tag">Political Context</span><span class="ib-tag">Ethics</span><span class="ib-tag">Power</span></div>
+      </div>
+      <div class="ind-quote" style="border-color:#a78bfa;">
+        <p>"The COMPAS algorithm decided whether defendants got bail. It was wrong — and it was racist. No one could explain why. That's the danger of black-box justice."</p>
+        <cite>— ProPublica Investigation, 'Machine Bias' (2016)</cite>
+      </div>
+    </div>
+
+    <!-- ═══════════ AGRICULTURE ═══════════ -->
+    <div class="ind-panel" id="panel-agriculture">
+      <div class="panel-header">
+        <div class="panel-icon-wrap" style="background:rgba(251,191,36,.15);">🌾</div>
+        <div class="panel-header-text">
+          <h2 style="color:#fbbf24;">Agriculture & Food</h2>
+          <p>Precision farming, AI crop disease detection, drone spraying, and lab-grown meat are redefining food production — with huge implications for climate, rural communities, and food security.</p>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-card"><span class="metric-num" style="color:#fbbf24;">25%</span><span class="metric-lbl">Reduction in pesticide use with AI precision farming</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#34d399;">30%</span><span class="metric-lbl">Increase in crop yield with AI-guided irrigation</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#38bdf8;">$15B</span><span class="metric-lbl">AgriTech market value by 2030</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#f472b6;">60%</span><span class="metric-lbl">More food needed by 2050 — AI is essential to supply it</span></div>
+      </div>
+      <div class="timeline-wrap">
+        <h4>🕐 Transformation Timeline</h4>
+        <div class="tl-row">
+          <div class="tl-era"><span class="te-year">1980s</span><span class="te-dot"></span><span class="te-label">GPS tractors</span><span class="te-sub">Precision guidance begins</span></div>
+          <div class="tl-era"><span class="te-year">2000s</span><span class="te-dot"></span><span class="te-label">Remote sensing</span><span class="te-sub">Satellite crop monitoring</span></div>
+          <div class="tl-era"><span class="te-year">2015</span><span class="te-dot"></span><span class="te-label">Drone spraying</span><span class="te-sub">Precision pesticide</span></div>
+          <div class="tl-era"><span class="te-year">2022</span><span class="te-dot"></span><span class="te-label">AI disease detection</span><span class="te-sub">Smartphone + ML diagnosis</span></div>
+          <div class="tl-era"><span class="te-year">2030→</span><span class="te-dot"></span><span class="te-label">Autonomous farms</span><span class="te-sub">Robot harvest + lab meat</span></div>
+        </div>
+      </div>
+      <div class="panel-cols">
+        <div class="panel-box">
+          <h4 style="color:#34d399;">✅ Opportunities</h4>
+          <ul>
+            <li class="good">Satellite + AI detects crop stress weeks before visible to eye</li>
+            <li class="good">Drone fleets replace manual pesticide spraying</li>
+            <li class="good">AI predicts weather and optimises planting calendars</li>
+            <li class="good">Lab-grown meat cuts land use by 99% and emissions by 90%</li>
+            <li class="good">Small farmers access AI tools via smartphone apps</li>
+          </ul>
+        </div>
+        <div class="panel-box">
+          <h4 style="color:#f472b6;">⚠️ Risks & Concerns</h4>
+          <ul>
+            <li class="warn">Consolidation: AI-powered mega-farms eliminate small farms</li>
+            <li class="warn">Rural job losses — automated harvest replaces seasonal workers</li>
+            <li class="warn">Data ownership: who owns a farmer's crop data?</li>
+            <li class="warn">Digital divide — poor farmers in developing world excluded</li>
+            <li class="warn">Monoculture risk: AI optimises one crop, destroying biodiversity</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ib-box">
+        <h4>🔗 IB Digital Society Connections</h4>
+        <p>Connects to 3.7 (Robots), 3.6 (AI), 3.1 (Data). Contexts: Environmental, Economic, Cultural. Key concepts: Systems, Change, Space, Power.</p>
+        <div class="ib-tags"><span class="ib-tag">3.7 Robots</span><span class="ib-tag">3.6 AI</span><span class="ib-tag">Environmental Context</span><span class="ib-tag">Systems</span><span class="ib-tag">Change</span></div>
+      </div>
+      <div class="ind-quote" style="border-color:#fbbf24;">
+        <p>"We will need to produce as much food in the next 40 years as in the past 10,000. AI-driven agriculture is not optional — it's a matter of survival."</p>
+        <cite>— FAO World Food Report (2022)</cite>
+      </div>
+    </div>
+
+    <!-- ═══════════ TRANSPORT ═══════════ -->
+    <div class="ind-panel" id="panel-transport">
+      <div class="panel-header">
+        <div class="panel-icon-wrap" style="background:rgba(248,113,113,.15);">🚗</div>
+        <div class="panel-header-text">
+          <h2 style="color:#f87171;">Transport & Logistics</h2>
+          <p>Self-driving vehicles, AI traffic management, delivery drones, and hyperloop planning are transforming how people and goods move — with massive safety, employment, and environmental stakes.</p>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-card"><span class="metric-num" style="color:#f87171;">94%</span><span class="metric-lbl">Of serious crashes caused by human error — AI could prevent most</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#38bdf8;">3.5M</span><span class="metric-lbl">US truck drivers at risk from autonomous vehicles</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#34d399;">30%</span><span class="metric-lbl">Reduction in logistics costs from route-optimisation AI</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#fbbf24;">$800B</span><span class="metric-lbl">Global autonomous vehicle market projected by 2035</span></div>
+      </div>
+      <div class="timeline-wrap">
+        <h4>🕐 Transformation Timeline</h4>
+        <div class="tl-row">
+          <div class="tl-era"><span class="te-year">1990s</span><span class="te-dot"></span><span class="te-label">GPS navigation</span><span class="te-sub">End of paper maps</span></div>
+          <div class="tl-era"><span class="te-year">2009</span><span class="te-dot"></span><span class="te-label">Ride-sharing</span><span class="te-sub">Uber, Lyft disrupt taxis</span></div>
+          <div class="tl-era"><span class="te-year">2016</span><span class="te-dot"></span><span class="te-label">Tesla Autopilot</span><span class="te-sub">Semi-autonomous driving</span></div>
+          <div class="tl-era"><span class="te-year">2023</span><span class="te-dot"></span><span class="te-label">Robotaxi fleets</span><span class="te-sub">Waymo, Cruise in cities</span></div>
+          <div class="tl-era"><span class="te-year">2030→</span><span class="te-dot"></span><span class="te-label">Full autonomy</span><span class="te-sub">No driver required</span></div>
+        </div>
+      </div>
+      <div class="panel-cols">
+        <div class="panel-box">
+          <h4 style="color:#34d399;">✅ Opportunities</h4>
+          <ul>
+            <li class="good">Self-driving saves ~1.35 million lives lost to car crashes/year</li>
+            <li class="good">AI traffic signals reduce city congestion by up to 25%</li>
+            <li class="good">Mobility for elderly and disabled people (no driver needed)</li>
+            <li class="good">Electric + autonomous = massively reduced emissions</li>
+            <li class="good">Delivery drones reach remote areas faster and cheaper</li>
+          </ul>
+        </div>
+        <div class="panel-box">
+          <h4 style="color:#f472b6;">⚠️ Risks & Concerns</h4>
+          <ul>
+            <li class="warn">Millions of driving jobs eliminated with no transition plan</li>
+            <li class="warn">Trolley problem: who does autonomous car protect in a crash?</li>
+            <li class="warn">Cybersecurity: hacked self-driving cars become weapons</li>
+            <li class="warn">Infrastructure cost — most countries can't afford upgrade</li>
+            <li class="warn">Insurance and liability: who pays when the algorithm fails?</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ib-box">
+        <h4>🔗 IB Digital Society Connections</h4>
+        <p>Connects to 3.7 (Robots), 3.6 (AI), 3.3 (Computers). Contexts: Economic, Environmental, Political, Ethical. Key concepts: Systems, Ethics, Space, Change.</p>
+        <div class="ib-tags"><span class="ib-tag">3.7 Robots</span><span class="ib-tag">3.3 Computers</span><span class="ib-tag">Ethics</span><span class="ib-tag">Space</span><span class="ib-tag">Systems</span></div>
+      </div>
+      <div class="ind-quote" style="border-color:#f87171;">
+        <p>"The trolley problem is no longer a philosophy thought experiment. Engineers at Waymo and Tesla are deciding right now how their cars will behave in unavoidable crash scenarios."</p>
+        <cite>— MIT Moral Machine Project (2018)</cite>
+      </div>
+    </div>
+
+    <!-- ═══════════ MANUFACTURING ═══════════ -->
+    <div class="ind-panel" id="panel-manufacturing">
+      <div class="panel-header">
+        <div class="panel-icon-wrap" style="background:rgba(45,212,191,.15);">🏭</div>
+        <div class="panel-header-text">
+          <h2 style="color:#2dd4bf;">Manufacturing & Industry</h2>
+          <p>Robotic assembly lines, predictive maintenance AI, 3D printing, and digital twins are enabling a fourth industrial revolution — with massive productivity gains and equally massive job disruption.</p>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-card"><span class="metric-num" style="color:#2dd4bf;">3.5M</span><span class="metric-lbl">Industrial robots operating globally in 2023</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#818cf8;">45%</span><span class="metric-lbl">Of manufacturing tasks automatable now (McKinsey)</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#34d399;">25%</span><span class="metric-lbl">Productivity increase with AI-monitored assembly lines</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#f472b6;">$50B</span><span class="metric-lbl">Saved annually by predictive maintenance AI (downtime prevention)</span></div>
+      </div>
+      <div class="timeline-wrap">
+        <h4>🕐 Transformation Timeline</h4>
+        <div class="tl-row">
+          <div class="tl-era"><span class="te-year">1970s</span><span class="te-dot"></span><span class="te-label">Industrial robots</span><span class="te-sub">Assembly line automation</span></div>
+          <div class="tl-era"><span class="te-year">2000s</span><span class="te-dot"></span><span class="te-label">CNC & CAD/CAM</span><span class="te-sub">Digital design to machine</span></div>
+          <div class="tl-era"><span class="te-year">2012</span><span class="te-dot"></span><span class="te-label">3D printing boom</span><span class="te-sub">Additive manufacturing</span></div>
+          <div class="tl-era"><span class="te-year">2022</span><span class="te-dot"></span><span class="te-label">Digital twins</span><span class="te-sub">AI factory simulation</span></div>
+          <div class="tl-era"><span class="te-year">2030→</span><span class="te-dot"></span><span class="te-label">Lights-out factories</span><span class="te-sub">Fully automated 24/7</span></div>
+        </div>
+      </div>
+      <div class="panel-cols">
+        <div class="panel-box">
+          <h4 style="color:#34d399;">✅ Opportunities</h4>
+          <ul>
+            <li class="good">Robots handle dangerous tasks — fewer worker injuries</li>
+            <li class="good">Predictive AI prevents machine failure before it happens</li>
+            <li class="good">3D printing enables on-demand, local manufacturing</li>
+            <li class="good">Digital twins: test a factory in simulation before building</li>
+            <li class="good">Mass customisation — products built to individual specs</li>
+          </ul>
+        </div>
+        <div class="panel-box">
+          <h4 style="color:#f472b6;">⚠️ Risks & Concerns</h4>
+          <ul>
+            <li class="warn">Mass displacement of blue-collar workers globally</li>
+            <li class="warn">Developing nations lose manufacturing advantage</li>
+            <li class="warn">AI concentrates ownership in fewer mega-corporations</li>
+            <li class="warn">Supply chain hyper-optimisation = fragile to disruption</li>
+            <li class="warn">E-waste: faster production cycles create more waste</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ib-box">
+        <h4>🔗 IB Digital Society Connections</h4>
+        <p>Connects to 3.7 (Robots), 3.3 (Computers), 3.6 (AI). Contexts: Economic, Environmental, Political. Key concepts: Systems, Change, Power, Space.</p>
+        <div class="ib-tags"><span class="ib-tag">3.7 Robots</span><span class="ib-tag">3.3 Computers</span><span class="ib-tag">Economic Context</span><span class="ib-tag">Systems</span><span class="ib-tag">Change</span></div>
+      </div>
+      <div class="ind-quote" style="border-color:#2dd4bf;">
+        <p>"The factory of the future will have only two employees: a man and a dog. The man will be there to feed the dog. The dog will be there to keep the man from touching the equipment."</p>
+        <cite>— Warren Bennis (attributed)</cite>
+      </div>
+    </div>
+
+    <!-- ═══════════ CREATIVE ARTS ═══════════ -->
+    <div class="ind-panel" id="panel-creative">
+      <div class="panel-header">
+        <div class="panel-icon-wrap" style="background:rgba(129,140,248,.15);">🎨</div>
+        <div class="panel-header-text">
+          <h2 style="color:#818cf8;">Creative Arts & Design</h2>
+          <p>Generative AI can now produce images, music, films, and novels — sparking the most heated debate in any industry about authorship, copyright, and what creativity even means.</p>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-card"><span class="metric-num" style="color:#818cf8;">15B+</span><span class="metric-lbl">AI images generated in 2023 (Midjourney, DALL-E, Stable Diffusion)</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#f472b6;">$5B</span><span class="metric-lbl">Lost by stock photo industry to AI generators in 2023</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#34d399;">118</span><span class="metric-lbl">Days: Hollywood writers' strike against AI in 2023</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#38bdf8;">90%</span><span class="metric-lbl">Reduction in cost to produce a Hollywood-quality visual effect</span></div>
+      </div>
+      <div class="timeline-wrap">
+        <h4>🕐 Transformation Timeline</h4>
+        <div class="tl-row">
+          <div class="tl-era"><span class="te-year">1990s</span><span class="te-dot"></span><span class="te-label">Digital tools</span><span class="te-sub">Photoshop, Pro Tools</span></div>
+          <div class="tl-era"><span class="te-year">2008</span><span class="te-dot"></span><span class="te-label">Creator economy</span><span class="te-sub">YouTube monetisation</span></div>
+          <div class="tl-era"><span class="te-year">2021</span><span class="te-dot"></span><span class="te-label">NFT & digital art</span><span class="te-sub">Beeple sells for $69M</span></div>
+          <div class="tl-era"><span class="te-year">2023</span><span class="te-dot"></span><span class="te-label">Generative AI</span><span class="te-sub">Midjourney, Sora, Udio</span></div>
+          <div class="tl-era"><span class="te-year">2030→</span><span class="te-dot"></span><span class="te-label">AI co-creation</span><span class="te-sub">Human + AI partnership</span></div>
+        </div>
+      </div>
+      <div class="panel-cols">
+        <div class="panel-box">
+          <h4 style="color:#34d399;">✅ Opportunities</h4>
+          <ul>
+            <li class="good">Anyone can produce professional visual content instantly</li>
+            <li class="good">AI collaborates with artists to explore new creative directions</li>
+            <li class="good">Independent game studios can compete with major studios</li>
+            <li class="good">Accessibility: AI tools help disabled artists create</li>
+            <li class="good">Cultural preservation — AI reconstructs lost artworks</li>
+          </ul>
+        </div>
+        <div class="panel-box">
+          <h4 style="color:#f472b6;">⚠️ Risks & Concerns</h4>
+          <ul>
+            <li class="warn">AI trained on copyrighted art without artist consent or pay</li>
+            <li class="warn">Freelance illustrators, designers losing 40–60% of work</li>
+            <li class="warn">Legal vacuum: AI "art" has no clear copyright protection</li>
+            <li class="warn">Homogenisation: all AI images have a recognisable sameness</li>
+            <li class="warn">Devaluation of human creative skill and labour</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ib-box">
+        <h4>🔗 IB Digital Society Connections</h4>
+        <p>Connects to 3.5 (Media), 3.6 (AI). Contexts: Cultural, Ethical, Economic. Key concepts: Expression, Identity, Ethics, Change.</p>
+        <div class="ib-tags"><span class="ib-tag">3.5 Media</span><span class="ib-tag">3.6 AI</span><span class="ib-tag">Cultural Context</span><span class="ib-tag">Expression</span><span class="ib-tag">Ethics</span><span class="ib-tag">Identity</span></div>
+      </div>
+      <div class="ind-quote" style="border-color:#818cf8;">
+        <p>"I didn't lose my job to AI. I lost it to a client who used AI instead of me. That's the same thing — and it's happening to thousands of us."</p>
+        <cite>— Freelance illustrator, Reddit r/legaladvice (2023), echoed by thousands</cite>
+      </div>
+    </div>
+
+    <!-- ═══════════ GOVERNMENT ═══════════ -->
+    <div class="ind-panel" id="panel-government">
+      <div class="panel-header">
+        <div class="panel-icon-wrap" style="background:rgba(56,189,248,.15);">🏛️</div>
+        <div class="panel-header-text">
+          <h2 style="color:#38bdf8;">Government & Public Services</h2>
+          <p>AI is being used to allocate welfare, police cities, run elections, and detect fraud — making government more efficient but raising profound questions about surveillance, accountability and democracy.</p>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-card"><span class="metric-num" style="color:#38bdf8;">50+</span><span class="metric-lbl">Countries using AI-powered facial recognition for policing</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#818cf8;">$3.5B</span><span class="metric-lbl">Saved by AI fraud detection in US benefits (2023)</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#34d399;">72%</span><span class="metric-lbl">Of citizens distrust AI-made government decisions (OECD, 2023)</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#f472b6;">1B+</span><span class="metric-lbl">People under some form of digital government surveillance</span></div>
+      </div>
+      <div class="timeline-wrap">
+        <h4>🕐 Transformation Timeline</h4>
+        <div class="tl-row">
+          <div class="tl-era"><span class="te-year">1990s</span><span class="te-dot"></span><span class="te-label">e-Government</span><span class="te-sub">Online tax and services</span></div>
+          <div class="tl-era"><span class="te-year">2010</span><span class="te-dot"></span><span class="te-label">Open data</span><span class="te-sub">Governments publish datasets</span></div>
+          <div class="tl-era"><span class="te-year">2015</span><span class="te-dot"></span><span class="te-label">Predictive policing</span><span class="te-sub">PredPol deployed in US</span></div>
+          <div class="tl-era"><span class="te-year">2022</span><span class="te-dot"></span><span class="te-label">Facial recognition</span><span class="te-sub">50+ countries use it</span></div>
+          <div class="tl-era"><span class="te-year">2030→</span><span class="te-dot"></span><span class="te-label">AI governance</span><span class="te-sub">Algorithmic policy-making</span></div>
+        </div>
+      </div>
+      <div class="panel-cols">
+        <div class="panel-box">
+          <h4 style="color:#34d399;">✅ Opportunities</h4>
+          <ul>
+            <li class="good">AI detects welfare fraud — protecting taxpayer money</li>
+            <li class="good">Faster visa / permit processing — weeks become hours</li>
+            <li class="good">AI predicts where infrastructure maintenance is needed</li>
+            <li class="good">Open government data enables citizen oversight</li>
+            <li class="good">AI translation makes government accessible to all languages</li>
+          </ul>
+        </div>
+        <div class="panel-box">
+          <h4 style="color:#f472b6;">⚠️ Risks & Concerns</h4>
+          <ul>
+            <li class="warn">Mass surveillance — China's Social Credit System model</li>
+            <li class="warn">Predictive policing targets minority communities</li>
+            <li class="warn">AI welfare decisions with no human appeal process</li>
+            <li class="warn">Deepfakes weaponised in election disinformation campaigns</li>
+            <li class="warn">Algorithmic systems replacing democratic accountability</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ib-box">
+        <h4>🔗 IB Digital Society Connections</h4>
+        <p>Connects to 3.2 (Algorithms), 3.4 (Networks), 3.6 (AI). Contexts: Political, Ethical. Key concepts: Power, Ethics, Systems, Space.</p>
+        <div class="ib-tags"><span class="ib-tag">3.2 Algorithms</span><span class="ib-tag">3.6 AI</span><span class="ib-tag">Political Context</span><span class="ib-tag">Power</span><span class="ib-tag">Ethics</span><span class="ib-tag">Systems</span></div>
+      </div>
+      <div class="ind-quote" style="border-color:#38bdf8;">
+        <p>"A government that uses AI to predict who might commit a crime, then acts on that prediction, has crossed a line that all democracies must defend against."</p>
+        <cite>— Amnesty International, 'Policing the Predictive Future' (2023)</cite>
+      </div>
+    </div>
+
+    <!-- ═══════════ ENVIRONMENT ═══════════ -->
+    <div class="ind-panel" id="panel-environment">
+      <div class="panel-header">
+        <div class="panel-icon-wrap" style="background:rgba(52,211,153,.15);">🌍</div>
+        <div class="panel-header-text">
+          <h2 style="color:#34d399;">Environment & Climate</h2>
+          <p>AI is our most powerful tool for fighting climate change — modelling complex systems, optimising energy grids, and tracking deforestation in real time. But AI's own carbon footprint is growing rapidly.</p>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-card"><span class="metric-num" style="color:#34d399;">40%</span><span class="metric-lbl">Reduction in Google data centre cooling energy via DeepMind AI</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#38bdf8;">10M km²</span><span class="metric-lbl">Of forest monitored in real-time by AI satellites</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#fbbf24;">1–2%</span><span class="metric-lbl">Of global electricity consumed by data centres (growing fast)</span></div>
+        <div class="metric-card"><span class="metric-num" style="color:#f472b6;">500T</span><span class="metric-lbl">Litres of water used by AI data centres in 2023 for cooling</span></div>
+      </div>
+      <div class="timeline-wrap">
+        <h4>🕐 Transformation Timeline</h4>
+        <div class="tl-row">
+          <div class="tl-era"><span class="te-year">1990s</span><span class="te-dot"></span><span class="te-label">Climate modelling</span><span class="te-sub">First computer simulations</span></div>
+          <div class="tl-era"><span class="te-year">2008</span><span class="te-dot"></span><span class="te-label">Smart grids</span><span class="te-sub">Digital energy management</span></div>
+          <div class="tl-era"><span class="te-year">2018</span><span class="te-dot"></span><span class="te-label">Satellite monitoring</span><span class="te-sub">Real-time deforestation AI</span></div>
+          <div class="tl-era"><span class="te-year">2022</span><span class="te-dot"></span><span class="te-label">AlphaFold</span><span class="te-sub">AI designs carbon enzymes</span></div>
+          <div class="tl-era"><span class="te-year">2030→</span><span class="te-dot"></span><span class="te-label">AI climate systems</span><span class="te-sub">Autonomous grid management</span></div>
+        </div>
+      </div>
+      <div class="panel-cols">
+        <div class="panel-box">
+          <h4 style="color:#34d399;">✅ Opportunities</h4>
+          <ul>
+            <li class="good">AI climate models are 1000× more detailed than 10 years ago</li>
+            <li class="good">Smart grids optimise renewable energy distribution in real time</li>
+            <li class="good">Satellite AI tracks illegal deforestation and carbon offsetting</li>
+            <li class="good">AI-designed buildings reduce energy consumption by 30%</li>
+            <li class="good">AlphaFold accelerating development of carbon-capture enzymes</li>
+          </ul>
+        </div>
+        <div class="panel-box">
+          <h4 style="color:#f472b6;">⚠️ Risks & Concerns</h4>
+          <ul>
+            <li class="warn">Training GPT-4 emitted ~500 tonnes of CO₂</li>
+            <li class="warn">Data centres consuming increasing share of global electricity</li>
+            <li class="warn">Water scarcity from data centre cooling in dry regions</li>
+            <li class="warn">AI enables faster resource extraction — more mining, oil</li>
+            <li class="warn">E-waste from faster hardware cycles is largely unrecycled</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ib-box">
+        <h4>🔗 IB Digital Society Connections</h4>
+        <p>Connects to 3.1 (Data), 3.6 (AI), 3.3 (Computers). Contexts: Environmental, Economic, Political. Key concepts: Systems, Ethics, Change, Space.</p>
+        <div class="ib-tags"><span class="ib-tag">3.1 Data</span><span class="ib-tag">3.6 AI</span><span class="ib-tag">Environmental Context</span><span class="ib-tag">Systems</span><span class="ib-tag">Ethics</span><span class="ib-tag">Change</span></div>
+      </div>
+      <div class="ind-quote" style="border-color:#34d399;">
+        <p>"AI is both our greatest tool against climate change and, if unchecked, a contributor to it. The digital and physical worlds share the same atmosphere."</p>
+        <cite>— International Energy Agency, 'AI and Energy' (2024)</cite>
+      </div>
+    </div>
+
+  </div><!-- /panel-wrap -->
+</div><!-- /dashboard -->
+
+<div class="nav-bottom">
+  <a href="index.html" class="btn-nav">← Site Home</a>
+  <a href="01_introduction.html" class="btn-nav">01 Introduction →</a>
+</div>
+<footer><p>IB Digital Society · 07 Technology & Society — Real-World Impact · <a href="index.html">Back to Home</a></p></footer>
+
+<script>
+/* ---- Panel switching ---- */
+function showPanel(id) {
+  document.querySelectorAll('.ind-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ind-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  document.getElementById('btn-' + id).classList.add('active');
+  setTimeout(animateBars, 80);
+}
+
+/* Animate industry selector bars */
+function animateIndBars() {
+  document.querySelectorAll('.ind-btn').forEach(btn => {
+    const fill = btn.querySelector('.ind-bar-fill');
+    if (fill) {
+      const w = getComputedStyle(btn).getPropertyValue('--bar-w').trim();
+      fill.style.width = w;
+    }
+  });
+}
+
+/* ---- Bar animations ---- */
+function animateBars() {
+  const activePanel = document.querySelector('.ind-panel.active');
+  if (!activePanel) return;
+  activePanel.querySelectorAll('.ab-fill').forEach((bar, i) => {
+    bar.style.width = '0';
+    setTimeout(() => { bar.style.width = bar.dataset.w; }, i * 100);
+  });
+}
+
+/* ---- Scroll reveal ---- */
+const obs = new IntersectionObserver(entries =>
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('vis');
+      if (e.target.classList.contains('industry-grid')) {
+        setTimeout(animateIndBars, 200);
+      }
+    }
+  }),
+  { threshold: 0.08 }
+);
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* ---- Initial bar animation on load ---- */
+window.addEventListener('load', () => { setTimeout(animateBars, 400); setTimeout(animateIndBars, 300); });
+
+/* ---- Count-up for intro stats ---- */
+let wiDone = false;
+const wiObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting && !wiDone) {
+    wiDone = true;
+    document.querySelectorAll('[data-target]').forEach(el => {
+      const t = parseInt(el.dataset.target);
+      const suf = el.dataset.suffix || '';
+      let s = 0, step = t / 60;
+      const iv = setInterval(() => {
+        s = Math.min(s + step, t);
+        el.textContent = Math.floor(s) + suf;
+        if (s >= t) clearInterval(iv);
+      }, 16);
+    });
+  }
+}, { threshold: 0.3 });
+const wiStats = document.querySelector('.wi-stats');
+if (wiStats) wiObs.observe(wiStats);
+</script>
+</body>
+</html>

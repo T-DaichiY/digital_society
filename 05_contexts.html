@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>IB Digital Society — 05 Contexts</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#f5f7fa;--surface:#fff;--surface2:#eef1f6;--accent:#3b5bdb;--accent2:#0c8ee0;--accent3:#e03572;--accent4:#0ca678;--text:#1a1a2e;--muted:#5c6880;--border:#dce1ec;--shadow:rgba(59,91,219,0.12);}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+nav{position:sticky;top:0;z-index:100;background:rgba(245,247,250,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:.7rem 2rem;}
+.nav-brand{font-weight:800;font-size:.95rem;color:var(--accent);}
+.nav-links{display:flex;gap:1.2rem;flex-wrap:wrap;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);}
+.page-hero{padding:3.5rem 1.5rem 2rem;background:linear-gradient(155deg,#fce7f3 0%,#f5f7fa 55%,#e0f2fe 100%);text-align:center;}
+.eyebrow{font-size:.73rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent3);display:inline-block;margin-bottom:.7rem;}
+h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:.8rem;}
+.grad{background:linear-gradient(120deg,var(--accent3),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-lead{color:var(--muted);max-width:640px;margin:0 auto;font-size:1rem;}
+.sec{max-width:1100px;margin:0 auto;padding:3rem 1.5rem;}
+.sec-title{font-size:1.6rem;font-weight:800;margin-bottom:.5rem;}
+.sec-sub{color:var(--muted);margin-bottom:2rem;font-size:.93rem;}
+.info-box{background:#eef2ff;border:1px solid #c5d0f8;border-radius:.8rem;padding:1rem 1.3rem;font-size:.87rem;color:var(--text);}
+.info-box strong{color:var(--accent);}
+.divider{height:1px;background:var(--border);margin:0 1.5rem;}
+
+/* =====================
+   HORIZONTAL EXPAND LAYOUT (same pattern as Concepts)
+   Cards stacked vertically; click → panel expands to the right
+   ===================== */
+.contexts-list{display:flex;flex-direction:column;gap:1rem;}
+
+.ctx-row{
+  display:grid;
+  grid-template-columns:290px 1fr;
+  gap:1rem;
+  align-items:start;
+}
+@media(max-width:720px){.ctx-row{grid-template-columns:1fr;}}
+
+/* LEFT: context summary card */
+.ctx-card{
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:1rem;
+  padding:1.4rem;
+  cursor:pointer;
+  transition:border-color .25s,box-shadow .25s,background .2s;
+  position:relative;
+  user-select:none;
+}
+.ctx-card:hover{border-color:var(--accent3);box-shadow:0 4px 18px var(--shadow);}
+.ctx-card.open{border-color:var(--accent3);background:#fff9fb;box-shadow:0 4px 18px var(--shadow);}
+.ctx-card .ct-top{display:flex;align-items:center;gap:.8rem;margin-bottom:.4rem;}
+.ctx-card .ct-icon{font-size:2rem;flex-shrink:0;}
+.ctx-card h3{font-size:1rem;font-weight:800;}
+.ctx-card .ct-tagline{font-size:.82rem;color:var(--muted);margin-top:.25rem;}
+.ctx-card .ct-topics{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem;}
+.mini-pill{font-size:.71rem;padding:.15rem .6rem;border-radius:2rem;background:#fce7f3;color:#9d174d;border:1px solid #fbcfe8;font-weight:600;}
+.ctx-card .ct-hint{font-size:.75rem;color:var(--accent3);margin-top:.6rem;display:flex;align-items:center;gap:.3rem;}
+.ctx-card.open .ct-hint{opacity:0;}
+.ct-chevron{margin-left:auto;font-size:.9rem;color:var(--accent3);transition:transform .3s;}
+.ctx-card.open .ct-chevron{transform:rotate(90deg);}
+
+/* RIGHT: panel */
+.ctx-panel{
+  background:var(--surface);
+  border:1.5px solid var(--accent3);
+  border-radius:1rem;
+  overflow:hidden;
+  max-height:0;
+  opacity:0;
+  transition:max-height .45s ease, opacity .35s ease;
+}
+.ctx-panel.open{max-height:1400px;opacity:1;}
+.ctx-panel-inner{padding:1.5rem;}
+.ctx-panel h4{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;margin-bottom:.55rem;}
+.q-head{color:var(--accent);}
+.rle-head{color:var(--accent4);}
+.link-head{color:var(--accent3);}
+.ctx-panel ul{list-style:none;display:flex;flex-direction:column;gap:.38rem;margin-bottom:1rem;}
+.ctx-panel ul li{font-size:.84rem;color:var(--text);display:flex;gap:.5rem;}
+.ctx-panel ul li::before{content:'▸';flex-shrink:0;margin-top:.06rem;}
+.ctx-panel .q-ul li::before{color:var(--accent);}
+.ctx-panel .rle-ul li::before{color:var(--accent4);}
+.links-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem;}
+.lnk-tag{font-size:.71rem;padding:.16rem .65rem;border-radius:2rem;font-weight:700;background:#eef2ff;color:var(--accent);border:1px solid #c5d0f8;}
+
+/* EXPLAINER */
+.ctx-explainer{background:var(--surface);border:1.5px solid var(--border);border-radius:1rem;padding:1.8rem;margin-bottom:2rem;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s,transform .55s;}
+.reveal.vis{opacity:1;transform:none;}
+.d1{transition-delay:.08s;}.d2{transition-delay:.16s;}.d3{transition-delay:.24s;}
+/* FOOTER */
+footer{text-align:center;padding:2rem 1.5rem;border-top:1px solid var(--border);color:var(--muted);font-size:.79rem;margin-top:2rem;}
+.nav-bottom{display:flex;justify-content:space-between;max-width:1000px;margin:0 auto;padding:1.5rem;}
+.btn-nav{background:var(--surface);border:1.5px solid var(--border);border-radius:.6rem;padding:.5rem 1.2rem;font-size:.82rem;font-weight:700;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.4rem;transition:background .2s;}
+.btn-nav:hover{background:var(--surface2);}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">🌐 IB Digital Society</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="01_introduction.html">01 Intro</a>
+    <a href="02_framework.html">02 Framework</a>
+    <a href="03_concepts.html">03 Concepts</a>
+    <a href="04_content_topics.html">04 Content</a>
+    <a href="05_contexts.html" class="active">05 Contexts</a>
+    <a href="06_assessment.html">06 Assessment</a>
+    <a href="07_ai_impact.html">07 AI Impact</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="eyebrow">Topic 4 — Real-World Contexts</div>
+  <h1>Grounding Inquiry in the <span class="grad">Real World</span></h1>
+  <p class="hero-lead">Every inquiry must be situated in at least one real-world context. Contexts prevent abstract theorizing — they keep your inquiry connected to people's actual lives. Click any context to expand detailed notes, questions, and examples.</p>
+</div>
+
+<section class="sec">
+
+  <!-- EXPLAINER -->
+  <div class="ctx-explainer reveal">
+    <h3 style="font-size:1rem;font-weight:800;margin-bottom:.6rem;">🌍 What is a context — and how do I use it?</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;font-size:.84rem;">
+      <div style="background:var(--surface2);border-radius:.8rem;padding:.9rem;">
+        <strong style="color:var(--accent3);display:block;margin-bottom:.3rem;">Grounds your inquiry</strong>
+        <p style="color:var(--muted);">A context tells you <em>where</em> your inquiry is happening — in whose life, in which part of society. "AI" as a technology has very different implications in a health context vs a political context.</p>
+      </div>
+      <div style="background:var(--surface2);border-radius:.8rem;padding:.9rem;">
+        <strong style="color:var(--accent3);display:block;margin-bottom:.3rem;">Not all contexts are equal</strong>
+        <p style="color:var(--muted);">A digital system may have large impacts in one context and almost none in another. Part of your inquiry is justifying <em>why this context</em> is the most relevant for your chosen digital system.</p>
+      </div>
+      <div style="background:var(--surface2);border-radius:.8rem;padding:.9rem;">
+        <strong style="color:var(--accent3);display:block;margin-bottom:.3rem;">Multiple contexts overlap</strong>
+        <p style="color:var(--muted);">Most real-world situations involve multiple contexts. Social media affects social <em>and</em> political <em>and</em> economic life simultaneously. You can legitimately address more than one.</p>
+      </div>
+      <div style="background:var(--surface2);border-radius:.8rem;padding:.9rem;">
+        <strong style="color:var(--accent3);display:block;margin-bottom:.3rem;">Leads to specific communities</strong>
+        <p style="color:var(--muted);">Contexts help you identify <em>whose</em> life you are examining — rural farmers, healthcare workers, teenage girls, migrant workers. Concrete people make better inquiry than abstract populations.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box reveal" style="margin-bottom:1.8rem;">
+    💡 <strong>How to use this page:</strong> Click a context card to expand in-depth notes, sample inquiry questions, and real-world examples. The panel opens to the right of each card.
+  </div>
+
+  <div class="contexts-list">
+
+    <!-- CULTURAL -->
+    <div class="ctx-row reveal">
+      <div class="ctx-card" onclick="toggleCtx('cult')">
+        <div class="ct-top">
+          <span class="ct-icon">🎭</span>
+          <div>
+            <h3>Cultural</h3>
+            <span class="ct-chevron">›</span>
+          </div>
+        </div>
+        <div class="ct-tagline">Arts, entertainment, heritage, subcultures, language, customs, daily life</div>
+        <div class="ct-topics">
+          <span class="mini-pill">Expression</span><span class="mini-pill">Identity</span><span class="mini-pill">Change</span>
+        </div>
+        <div class="ct-hint">👆 Click to expand</div>
+      </div>
+      <div class="ctx-panel" id="ctx-cult">
+        <div class="ctx-panel-inner">
+          <p style="font-size:.86rem;color:var(--muted);margin-bottom:1rem;">The cultural context explores how digital systems shape — and are shaped by — the arts, entertainment, traditions, languages and everyday practices of communities. It asks: what do digital systems mean for how cultures survive, evolve or clash?</p>
+          <h4 class="q-head">❓ Sample Inquiry Questions</h4>
+          <ul class="q-ul">
+            <li>How does streaming culture change the way we experience and value art?</li>
+            <li>Does the internet preserve or accelerate the erosion of minority languages and cultural heritage?</li>
+            <li>To what extent is K-pop a product of digital culture rather than Korean culture?</li>
+            <li>How do digital platforms create new subcultures that transcend national borders?</li>
+          </ul>
+          <h4 class="rle-head">🌍 Real-World Examples</h4>
+          <ul class="rle-ul">
+            <li>K-pop fandoms using Twitter/X to organize global voting campaigns, streaming parties and award show domination</li>
+            <li>UNESCO using AI tools to digitize and restore endangered languages and oral traditions</li>
+            <li>Thailand's traditional music and dance communities using YouTube and TikTok to reach new audiences</li>
+            <li>Netflix's localization algorithm deciding which non-English content is shown globally — cultural gatekeeping by algorithm</li>
+          </ul>
+          <h4 class="link-head">🔗 Connects Well With</h4>
+          <div class="links-row">
+            <span class="lnk-tag">3.5 Media</span><span class="lnk-tag">3.1 Data</span><span class="lnk-tag">Expression</span><span class="lnk-tag">Identity</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ECONOMIC -->
+    <div class="ctx-row reveal d1">
+      <div class="ctx-card" onclick="toggleCtx('econ')">
+        <div class="ct-top">
+          <span class="ct-icon">💰</span>
+          <div>
+            <h3>Economic</h3>
+            <span class="ct-chevron">›</span>
+          </div>
+        </div>
+        <div class="ct-tagline">Work, trade, gig economy, e-commerce, cryptocurrency, automation, inequality</div>
+        <div class="ct-topics">
+          <span class="mini-pill">Power</span><span class="mini-pill">Change</span><span class="mini-pill">Values &amp; Ethics</span>
+        </div>
+        <div class="ct-hint">👆 Click to expand</div>
+      </div>
+      <div class="ctx-panel" id="ctx-econ">
+        <div class="ctx-panel-inner">
+          <p style="font-size:.86rem;color:var(--muted);margin-bottom:1rem;">The economic context examines how digital systems reshape production, labor, commerce and the distribution of wealth. It includes the emergence of platform economies, the automation of jobs, and the rise of entirely new economic forms (creator economy, crypto).</p>
+          <h4 class="q-head">❓ Sample Inquiry Questions</h4>
+          <ul class="q-ul">
+            <li>Is the gig economy a form of liberation for workers — or a new form of exploitation with fewer protections?</li>
+            <li>Should cryptocurrency be regulated as a currency, a commodity, or something new?</li>
+            <li>To what extent does e-commerce benefit local economies or destroy them?</li>
+            <li>Who benefits most from the automation of manufacturing — workers, consumers, or shareholders?</li>
+          </ul>
+          <h4 class="rle-head">🌍 Real-World Examples</h4>
+          <ul class="rle-ul">
+            <li>Grab and Gojek transforming transport, delivery and financial services for millions of Southeast Asian workers</li>
+            <li>El Salvador adopting Bitcoin as legal tender (2021) — a controversial experiment with digital currency in a developing economy</li>
+            <li>Amazon's monopoly — using its platform data to undercut its own third-party sellers</li>
+            <li>Thailand's gig workers (food delivery, ride sharing) lacking formal employment protections during COVID lockdowns</li>
+          </ul>
+          <h4 class="link-head">🔗 Connects Well With</h4>
+          <div class="links-row">
+            <span class="lnk-tag">3.1 Data</span><span class="lnk-tag">3.7 Robots</span><span class="lnk-tag">3.2 Algorithms</span><span class="lnk-tag">Power</span><span class="lnk-tag">Values &amp; Ethics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENVIRONMENTAL -->
+    <div class="ctx-row reveal d2">
+      <div class="ctx-card" onclick="toggleCtx('env')">
+        <div class="ct-top">
+          <span class="ct-icon">🌿</span>
+          <div>
+            <h3>Environmental</h3>
+            <span class="ct-chevron">›</span>
+          </div>
+        </div>
+        <div class="ct-tagline">Natural resources, e-waste, energy use, climate, pollution, smart cities</div>
+        <div class="ct-topics">
+          <span class="mini-pill">Systems</span><span class="mini-pill">Values &amp; Ethics</span><span class="mini-pill">Change</span>
+        </div>
+        <div class="ct-hint">👆 Click to expand</div>
+      </div>
+      <div class="ctx-panel" id="ctx-env">
+        <div class="ctx-panel-inner">
+          <p style="font-size:.86rem;color:var(--muted);margin-bottom:1rem;">Digital systems have a physical footprint — data centers consume vast amounts of electricity, e-waste is the world's fastest-growing waste stream, and mining for rare earth minerals causes environmental harm. But digital tools also offer powerful solutions to environmental challenges.</p>
+          <h4 class="q-head">❓ Sample Inquiry Questions</h4>
+          <ul class="q-ul">
+            <li>How much does the internet contribute to global carbon emissions — and who is responsible for reducing it?</li>
+            <li>Can digital tools solve the climate crisis, or does the energy cost of computing make the problem worse?</li>
+            <li>Who should bear the cost of e-waste — manufacturers, consumers, or governments?</li>
+            <li>To what extent do smart cities reduce environmental impact or just shift it elsewhere?</li>
+          </ul>
+          <h4 class="rle-head">🌍 Real-World Examples</h4>
+          <ul class="rle-ul">
+            <li>Bitcoin mining consuming more electricity per year than Argentina — a single currency with a larger carbon footprint than some nations</li>
+            <li>iFixit's Right to Repair campaign against Apple, Samsung and John Deere — forcing companies to release repair manuals</li>
+            <li>Google using DeepMind AI to reduce its data center cooling energy by 40% — AI optimizing AI's own environmental cost</li>
+            <li>E-waste dumped in Agbogbloshie, Ghana — the human cost of rich-world electronics disposal</li>
+          </ul>
+          <h4 class="link-head">🔗 Connects Well With</h4>
+          <div class="links-row">
+            <span class="lnk-tag">3.3 Computers</span><span class="lnk-tag">3.6 AI</span><span class="lnk-tag">Systems</span><span class="lnk-tag">Values &amp; Ethics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEALTH -->
+    <div class="ctx-row reveal">
+      <div class="ctx-card" onclick="toggleCtx('health')">
+        <div class="ct-top">
+          <span class="ct-icon">🏥</span>
+          <div>
+            <h3>Health</h3>
+            <span class="ct-chevron">›</span>
+          </div>
+        </div>
+        <div class="ct-tagline">Medicine, mental health, body enhancement, wellness, disability, aging</div>
+        <div class="ct-topics">
+          <span class="mini-pill">Systems</span><span class="mini-pill">Values &amp; Ethics</span><span class="mini-pill">Identity</span>
+        </div>
+        <div class="ct-hint">👆 Click to expand</div>
+      </div>
+      <div class="ctx-panel" id="ctx-health">
+        <div class="ctx-panel-inner">
+          <p style="font-size:.86rem;color:var(--muted);margin-bottom:1rem;">Digital systems are transforming medicine, from AI diagnostics to telemedicine to wearables — while also raising complex questions about mental health, data privacy, bodily autonomy, and the medicalization of digital life.</p>
+          <h4 class="q-head">❓ Sample Inquiry Questions</h4>
+          <ul class="q-ul">
+            <li>Has social media had a net positive or negative effect on teenage mental health — and how do we measure this?</li>
+            <li>Should health data collected by wearable devices be accessible to insurance companies?</li>
+            <li>To what extent should AI replace (or assist) doctors in diagnosing disease?</li>
+            <li>Is gaming disorder a genuine mental health condition — or a moral panic about digital technology?</li>
+          </ul>
+          <h4 class="rle-head">🌍 Real-World Examples</h4>
+          <ul class="rle-ul">
+            <li>WHO classifying Gaming Disorder as an official condition (ICD-11, 2019) — but many researchers dispute the evidence</li>
+            <li>NHS England using AI to detect diabetic retinopathy from retinal scans — as accurate as a specialist, at a fraction of the cost</li>
+            <li>Apple Watch's passive health monitoring detecting AFib, falls, and low blood oxygen — potentially saving lives, but raising surveillance concerns</li>
+            <li>US research linking Instagram algorithm to body image issues in teenage girls — internal Facebook research leaked by Frances Haugen (2021)</li>
+          </ul>
+          <h4 class="link-head">🔗 Connects Well With</h4>
+          <div class="links-row">
+            <span class="lnk-tag">3.6 AI</span><span class="lnk-tag">3.5 Media</span><span class="lnk-tag">3.1 Data</span><span class="lnk-tag">Systems</span><span class="lnk-tag">Values &amp; Ethics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HUMAN KNOWLEDGE -->
+    <div class="ctx-row reveal d1">
+      <div class="ctx-card" onclick="toggleCtx('know')">
+        <div class="ct-top">
+          <span class="ct-icon">📚</span>
+          <div>
+            <h3>Human Knowledge</h3>
+            <span class="ct-chevron">›</span>
+          </div>
+        </div>
+        <div class="ct-tagline">Education, research, digital literacy, innovation, intellectual property, truth</div>
+        <div class="ct-topics">
+          <span class="mini-pill">Values &amp; Ethics</span><span class="mini-pill">Change</span><span class="mini-pill">Systems</span>
+        </div>
+        <div class="ct-hint">👆 Click to expand</div>
+      </div>
+      <div class="ctx-panel" id="ctx-know">
+        <div class="ctx-panel-inner">
+          <p style="font-size:.86rem;color:var(--muted);margin-bottom:1rem;">This context asks how digital systems change what we know, how we learn, and how knowledge is produced, validated and shared. It connects to core IB Theory of Knowledge questions: What counts as evidence? Who gets to decide what is true?</p>
+          <h4 class="q-head">❓ Sample Inquiry Questions</h4>
+          <ul class="q-ul">
+            <li>Does access to AI tools like ChatGPT improve or undermine student learning and intellectual development?</li>
+            <li>Should coding be taught as a core subject alongside mathematics and language?</li>
+            <li>To what extent is Wikipedia a reliable source — and what does "reliable" mean in a digital age?</li>
+            <li>How does algorithm-driven information filtering affect our collective understanding of truth?</li>
+          </ul>
+          <h4 class="rle-head">🌍 Real-World Examples</h4>
+          <ul class="rle-ul">
+            <li>Khan Academy's Khanmigo AI tutor — used by millions of students globally, raising questions about personalization vs standardization</li>
+            <li>Thai Ministry of Education's Coding for All initiative introducing Python to primary school students from 2019</li>
+            <li>ChatGPT being banned in schools globally (2023), then gradually being integrated into curricula — a policy reversal in one year</li>
+            <li>arXiv.org — scientists sharing research before peer review, accelerating COVID-19 vaccine development but also spreading premature findings</li>
+          </ul>
+          <h4 class="link-head">🔗 Connects Well With</h4>
+          <div class="links-row">
+            <span class="lnk-tag">3.6 AI</span><span class="lnk-tag">3.2 Algorithms</span><span class="lnk-tag">3.5 Media</span><span class="lnk-tag">Values &amp; Ethics</span><span class="lnk-tag">Change</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POLITICAL -->
+    <div class="ctx-row reveal d2">
+      <div class="ctx-card" onclick="toggleCtx('pol')">
+        <div class="ct-top">
+          <span class="ct-icon">🗳️</span>
+          <div>
+            <h3>Political</h3>
+            <span class="ct-chevron">›</span>
+          </div>
+        </div>
+        <div class="ct-tagline">Governance, democracy, activism, law, conflict, surveillance, geopolitics</div>
+        <div class="ct-topics">
+          <span class="mini-pill">Power</span><span class="mini-pill">Values &amp; Ethics</span><span class="mini-pill">Space</span>
+        </div>
+        <div class="ct-hint">👆 Click to expand</div>
+      </div>
+      <div class="ctx-panel" id="ctx-pol">
+        <div class="ctx-panel-inner">
+          <p style="font-size:.86rem;color:var(--muted);margin-bottom:1rem;">The political context examines how digital systems interact with state power, democratic processes, civil rights and conflict. It raises fundamental questions about who governs digital systems — and whether they can be governed at all.</p>
+          <h4 class="q-head">❓ Sample Inquiry Questions</h4>
+          <ul class="q-ul">
+            <li>Can social media platforms be politically neutral — or does their design inevitably have political consequences?</li>
+            <li>To what extent does digital surveillance by governments justify claims of national security?</li>
+            <li>How can digital tools be used to strengthen or undermine democratic participation?</li>
+            <li>Should the internet be governed by a single global body, or remain nationally fragmented?</li>
+          </ul>
+          <h4 class="rle-head">🌍 Real-World Examples</h4>
+          <ul class="rle-ul">
+            <li>Taiwan's g0v (gov-zero) civic tech movement using open-source tools to build transparent government services and digital participation</li>
+            <li>Edward Snowden's NSA leaks (2013) revealing mass surveillance of ordinary citizens by democratic governments</li>
+            <li>Cambridge Analytica (2018) using psychographic data from Facebook to micro-target voters in the US election and Brexit referendum</li>
+            <li>Thailand's Computer Crimes Act being used to prosecute citizens who share political content deemed offensive to the state</li>
+          </ul>
+          <h4 class="link-head">🔗 Connects Well With</h4>
+          <div class="links-row">
+            <span class="lnk-tag">3.4 Networks</span><span class="lnk-tag">3.2 Algorithms</span><span class="lnk-tag">3.1 Data</span><span class="lnk-tag">Power</span><span class="lnk-tag">Values &amp; Ethics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOCIAL -->
+    <div class="ctx-row reveal">
+      <div class="ctx-card" onclick="toggleCtx('soc')">
+        <div class="ct-top">
+          <span class="ct-icon">🤝</span>
+          <div>
+            <h3>Social</h3>
+            <span class="ct-chevron">›</span>
+          </div>
+        </div>
+        <div class="ct-tagline">Relationships, communities, family, class, inequality, belonging, social norms</div>
+        <div class="ct-topics">
+          <span class="mini-pill">Identity</span><span class="mini-pill">Space</span><span class="mini-pill">Power</span>
+        </div>
+        <div class="ct-hint">👆 Click to expand</div>
+      </div>
+      <div class="ctx-panel" id="ctx-soc">
+        <div class="ctx-panel-inner">
+          <p style="font-size:.86rem;color:var(--muted);margin-bottom:1rem;">The social context examines how digital systems affect human relationships, community formation, social norms and inequality. It is one of the broadest contexts — relevant to almost every digital system — and requires careful scoping in your inquiry.</p>
+          <h4 class="q-head">❓ Sample Inquiry Questions</h4>
+          <ul class="q-ul">
+            <li>Has social media made us more socially connected, or more isolated and lonely?</li>
+            <li>How do digital divides reinforce and amplify existing social inequalities?</li>
+            <li>To what extent do online communities provide genuine social belonging?</li>
+            <li>How has dating app culture changed social norms around relationships and commitment?</li>
+          </ul>
+          <h4 class="rle-head">🌍 Real-World Examples</h4>
+          <ul class="rle-ul">
+            <li>Online gaming communities providing social connection for isolated teenagers during COVID-19 lockdowns worldwide</li>
+            <li>Thailand's digital divide — rural students lacking devices and connectivity falling behind during emergency remote learning (2020–2021)</li>
+            <li>The "loneliness epidemic" linked (controversially) to smartphone adoption — Jonathan Haidt's research on teenage social outcomes</li>
+            <li>LINE messaging app replacing phone calls as the primary social communication tool in Thailand and Japan</li>
+          </ul>
+          <h4 class="link-head">🔗 Connects Well With</h4>
+          <div class="links-row">
+            <span class="lnk-tag">3.5 Media</span><span class="lnk-tag">3.4 Networks</span><span class="lnk-tag">Identity</span><span class="lnk-tag">Space</span><span class="lnk-tag">Systems</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end contexts-list -->
+</section>
+
+<div class="nav-bottom">
+  <a href="04_content_topics.html" class="btn-nav">← 04 Content</a>
+  <a href="06_assessment.html" class="btn-nav">06 Assessment →</a>
+</div>
+<footer><p>IB Digital Society · 05 Contexts · <a href="index.html">Back to Home</a></p></footer>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+function toggleCtx(id){
+  const panel=document.getElementById('ctx-'+id);
+  const card=panel.previousElementSibling;
+  const isOpen=panel.classList.contains('open');
+  document.querySelectorAll('.ctx-panel').forEach(p=>p.classList.remove('open'));
+  document.querySelectorAll('.ctx-card').forEach(c=>c.classList.remove('open'));
+  if(!isOpen){panel.classList.add('open');card.classList.add('open');}
+}
+</script>
+</body>
+</html>

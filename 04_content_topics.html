@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>IB Digital Society — 04 Content Topics</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#f5f7fa;--surface:#fff;--surface2:#eef1f6;--accent:#3b5bdb;--accent2:#0c8ee0;--accent3:#e03572;--accent4:#0ca678;--text:#1a1a2e;--muted:#5c6880;--border:#dce1ec;--shadow:rgba(59,91,219,0.12);}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+nav{position:sticky;top:0;z-index:100;background:rgba(245,247,250,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:.7rem 2rem;}
+.nav-brand{font-weight:800;font-size:.95rem;color:var(--accent);}
+.nav-links{display:flex;gap:1.2rem;flex-wrap:wrap;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);}
+.page-hero{padding:3.5rem 1.5rem 2rem;background:linear-gradient(155deg,#eef2ff,#f5f7fa 60%,#e0f2fe);text-align:center;}
+.eyebrow{font-size:.73rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);display:inline-block;margin-bottom:.7rem;}
+h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:.8rem;}
+.grad{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-lead{color:var(--muted);max-width:640px;margin:0 auto;font-size:1rem;}
+.sec{max-width:1100px;margin:0 auto;padding:3rem 1.5rem;}
+.sec-title{font-size:1.6rem;font-weight:800;margin-bottom:.5rem;}
+.sec-sub{color:var(--muted);margin-bottom:2rem;font-size:.93rem;}
+.divider{height:1px;background:var(--border);margin:0 1.5rem;}
+.info-box{background:#eef2ff;border:1px solid #c5d0f8;border-radius:.8rem;padding:1rem 1.3rem;font-size:.87rem;color:var(--text);}
+ul.bl{list-style:none;display:flex;flex-direction:column;gap:.4rem;}
+ul.bl li{display:flex;gap:.5rem;font-size:.85rem;color:var(--muted);}
+ul.bl li::before{content:'▸';color:var(--accent);flex-shrink:0;}
+
+/* TABS */
+.tab-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem;}
+.tab-btn{background:var(--surface2);border:1.5px solid var(--border);color:var(--muted);padding:.42rem 1rem;border-radius:.5rem;font-size:.82rem;cursor:pointer;transition:all .2s;font-family:inherit;}
+.tab-btn.active,.tab-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+.tab-pane{display:none;animation:fadeIn .3s;}
+.tab-pane.active{display:block;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* TOPIC LAYOUT */
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+@media(max-width:680px){.topic-grid{grid-template-columns:1fr;}}
+.topic-left h2{font-size:1.2rem;font-weight:800;margin-bottom:.3rem;}
+.topic-left .t-intro{font-size:.87rem;color:var(--muted);margin-bottom:1rem;}
+
+/* Q/RLE panels */
+.reveal-btn{display:inline-flex;align-items:center;gap:.4rem;margin-top:.6rem;background:#fff;border:1.5px solid var(--accent);color:var(--accent);padding:.35rem .9rem;border-radius:.5rem;font-size:.79rem;font-weight:700;cursor:pointer;transition:background .2s,color .2s;font-family:inherit;}
+.reveal-btn:hover{background:var(--accent);color:#fff;}
+.rpanel{display:none;margin-top:.7rem;border-radius:.8rem;padding:.9rem 1.1rem;animation:fadeIn .25s;}
+.rpanel.open{display:block;}
+.rpanel.q{background:#eef2ff;border:1px solid #c5d0f8;}
+.rpanel.rle{background:#e0f7f0;border:1px solid #a7dfc9;}
+.rpanel h4{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem;}
+.rpanel.q h4{color:var(--accent);}
+.rpanel.rle h4{color:var(--accent4);}
+.rpanel ul{list-style:none;display:flex;flex-direction:column;gap:.35rem;}
+.rpanel ul li{font-size:.83rem;color:var(--text);display:flex;gap:.45rem;}
+.rpanel ul li::before{content:'•';flex-shrink:0;}
+.rpanel.q ul li::before{color:var(--accent);}
+.rpanel.rle ul li::before{color:var(--accent4);}
+
+/* DIAGRAM PANEL */
+.diagram-panel{background:var(--surface2);border:1px solid var(--border);border-radius:1rem;padding:1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:280px;}
+.diagram-panel p{font-size:.78rem;color:var(--muted);text-align:center;margin-top:.6rem;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s,transform .55s;}
+.reveal.vis{opacity:1;transform:none;}
+/* FOOTER */
+footer{text-align:center;padding:2rem 1.5rem;border-top:1px solid var(--border);color:var(--muted);font-size:.79rem;margin-top:2rem;}
+.nav-bottom{display:flex;justify-content:space-between;max-width:1000px;margin:0 auto;padding:1.5rem;}
+.btn-nav{background:var(--surface);border:1.5px solid var(--border);border-radius:.6rem;padding:.5rem 1.2rem;font-size:.82rem;font-weight:700;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.4rem;transition:background .2s;}
+.btn-nav:hover{background:var(--surface2);}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">🌐 IB Digital Society</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="01_introduction.html">01 Intro</a>
+    <a href="02_framework.html">02 Framework</a>
+    <a href="03_concepts.html">03 Concepts</a>
+    <a href="04_content_topics.html" class="active">04 Content</a>
+    <a href="05_contexts.html">05 Contexts</a>
+    <a href="06_assessment.html">06 Assessment</a>
+    <a href="07_ai_impact.html">07 AI Impact</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="eyebrow">Topic 3 — Content Topics 3.1–3.7</div>
+  <h1>Digital <span class="grad">Content Topics</span></h1>
+  <p class="hero-lead">Seven technical areas provide the knowledge base for inquiry. Select a topic below to explore key concepts, diagrams, sample questions, and real-world examples.</p>
+</div>
+
+<section class="sec">
+  <div class="tab-bar reveal">
+    <button class="tab-btn active" onclick="switchTab(0)">📊 3.1 Data</button>
+    <button class="tab-btn" onclick="switchTab(1)">🧮 3.2 Algorithms</button>
+    <button class="tab-btn" onclick="switchTab(2)">💻 3.3 Computers</button>
+    <button class="tab-btn" onclick="switchTab(3)">🌐 3.4 Networks</button>
+    <button class="tab-btn" onclick="switchTab(4)">📱 3.5 Media</button>
+    <button class="tab-btn" onclick="switchTab(5)">🤖 3.6 AI</button>
+    <button class="tab-btn" onclick="switchTab(6)">🦾 3.7 Robots</button>
+  </div>
+
+  <!-- ====== 3.1 DATA ====== -->
+  <div class="tab-pane active" id="tab-0">
+    <div class="topic-grid">
+      <div class="topic-left">
+        <h2>3.1 Data</h2>
+        <p class="t-intro">Data is the raw material of digital society. Everything from a heartbeat monitor to a social media post generates data — and how it is collected, stored, processed and used shapes economic, political and social life.</p>
+        <ul class="bl">
+          <li><strong>DIKW hierarchy:</strong> Data → Information → Knowledge → Wisdom</li>
+          <li><strong>Types:</strong> Quantitative (numbers), Qualitative (descriptions), Metadata (data about data)</li>
+          <li><strong>Big Data — 4 Vs:</strong> Volume, Variety, Velocity, Veracity</li>
+          <li><strong>Data lifecycle:</strong> Create → Store → Process → Analyse → Preserve → Reuse</li>
+          <li><strong>Storage:</strong> Primary (RAM), Secondary (SSD, HDD), Cloud</li>
+          <li><strong>Processing:</strong> Centralized (cloud servers) vs Edge (local device)</li>
+          <li><strong>Dilemmas:</strong> Privacy, surveillance, data bias, ownership, consent</li>
+        </ul>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem;">
+          <button class="reveal-btn" onclick="toggleR(this,'q-data')">❓ Sample Questions</button>
+          <button class="reveal-btn" onclick="toggleR(this,'rle-data')">🌍 Real-Life Examples</button>
+        </div>
+        <div class="rpanel q" id="q-data">
+          <h4>Sample Questions</h4>
+          <ul>
+            <li>Who should own the personal data that platforms collect about users?</li>
+            <li>To what extent does big data improve healthcare outcomes — and at what cost to privacy?</li>
+            <li>How can biases in training data lead to discriminatory outcomes in AI systems?</li>
+            <li>Is metadata collection by governments a form of mass surveillance?</li>
+          </ul>
+        </div>
+        <div class="rpanel rle" id="rle-data">
+          <h4>Real-Life Examples</h4>
+          <ul>
+            <li>Google storing 10+ years of search histories to train AI and personalize ads</li>
+            <li>Thailand's PDPA (Personal Data Protection Act, 2022) — first major Thai data protection law</li>
+            <li>Spotify Wrapped using 12 months of listening data to generate personalized annual summaries</li>
+            <li>Amazon's Alexa storing voice recordings — who has access, and for how long?</li>
+          </ul>
+        </div>
+      </div>
+      <div class="diagram-panel">
+        <!-- DIKW Pyramid + Data Lifecycle -->
+        <svg viewBox="0 0 280 240" width="260" height="240">
+          <!-- Pyramid -->
+          <polygon points="140,15 40,185 240,185" fill="none" stroke="#dce1ec" stroke-width="1.5"/>
+          <!-- Layers -->
+          <polygon points="140,15 95,90 185,90" fill="rgba(59,91,219,0.18)" stroke="#3b5bdb" stroke-width="1.2"/>
+          <polygon points="95,90 68,140 212,140" fill="rgba(12,142,224,0.14)" stroke="#0c8ee0" stroke-width="1.2"/>
+          <polygon points="68,140 50,185 230,185" fill="rgba(12,166,120,0.12)" stroke="#0ca678" stroke-width="1.2"/>
+          <polygon points="50,185 40,205 240,205" fill="rgba(224,53,114,0.1)" stroke="#e03572" stroke-width="1.2"/>
+          <!-- Labels -->
+          <text x="140" y="60" text-anchor="middle" font-size="10.5" fill="#3b5bdb" font-weight="700">Wisdom</text>
+          <text x="140" y="120" text-anchor="middle" font-size="10.5" fill="#0c8ee0" font-weight="700">Knowledge</text>
+          <text x="140" y="168" text-anchor="middle" font-size="10" fill="#0ca678">Information</text>
+          <text x="140" y="200" text-anchor="middle" font-size="10" fill="#e03572">Data (raw)</text>
+          <!-- Annotations -->
+          <text x="250" y="58" font-size="8" fill="#5c6880">Context +</text>
+          <text x="250" y="68" font-size="8" fill="#5c6880">Judgment</text>
+          <text x="250" y="120" font-size="8" fill="#5c6880">Patterns +</text>
+          <text x="250" y="130" font-size="8" fill="#5c6880">Meaning</text>
+          <text x="250" y="168" font-size="8" fill="#5c6880">Processed</text>
+          <text x="250" y="200" font-size="8" fill="#5c6880">Raw facts</text>
+          <line x1="245" y1="63" x2="188" y2="63" stroke="#dce1ec" stroke-width=".8" stroke-dasharray="3,2"/>
+          <line x1="245" y1="125" x2="213" y2="125" stroke="#dce1ec" stroke-width=".8" stroke-dasharray="3,2"/>
+          <line x1="245" y1="167" x2="230" y2="167" stroke="#dce1ec" stroke-width=".8" stroke-dasharray="3,2"/>
+          <line x1="245" y1="200" x2="240" y2="200" stroke="#dce1ec" stroke-width=".8" stroke-dasharray="3,2"/>
+          <text x="140" y="225" text-anchor="middle" font-size="9" fill="#5c6880">DIKW Hierarchy of Data</text>
+        </svg>
+        <p>The DIKW model shows how raw data becomes wisdom through layers of processing and human interpretation.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 3.2 ALGORITHMS ====== -->
+  <div class="tab-pane" id="tab-1">
+    <div class="topic-grid">
+      <div class="topic-left">
+        <h2>3.2 Algorithms</h2>
+        <p class="t-intro">An algorithm is a precise, step-by-step set of instructions for solving a problem. Algorithms power search engines, social media feeds, recommendation systems and AI — and raise profound ethical questions about bias, transparency and accountability.</p>
+        <ul class="bl">
+          <li><strong>Characteristics:</strong> Unambiguous, finite, well-defined inputs and outputs</li>
+          <li><strong>Building blocks:</strong> Sequence, Selection (if/else), Iteration (loops)</li>
+          <li><strong>Representation:</strong> Flowcharts, pseudocode, programming languages</li>
+          <li><strong>Types:</strong> Sorting, searching, encryption, machine learning, recommendation</li>
+          <li><strong>Black box algorithms:</strong> Outputs that cannot be explained or audited</li>
+          <li><strong>Algorithmic bias:</strong> Unfair outcomes caused by biased training data or design</li>
+          <li><strong>Dilemmas:</strong> Transparency, accountability, loss of human judgment</li>
+        </ul>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem;">
+          <button class="reveal-btn" onclick="toggleR(this,'q-algo')">❓ Sample Questions</button>
+          <button class="reveal-btn" onclick="toggleR(this,'rle-algo')">🌍 Real-Life Examples</button>
+        </div>
+        <div class="rpanel q" id="q-algo">
+          <h4>Sample Questions</h4>
+          <ul>
+            <li>Should companies be legally required to explain how their algorithms make decisions that affect people?</li>
+            <li>To what extent do recommendation algorithms benefit or harm society?</li>
+            <li>Can an algorithm be held accountable for discriminatory outcomes, or is it always a human problem?</li>
+            <li>Who decides what values are embedded in the design of a content moderation algorithm?</li>
+          </ul>
+        </div>
+        <div class="rpanel rle" id="rle-algo">
+          <h4>Real-Life Examples</h4>
+          <ul>
+            <li>Netflix's recommendation algorithm — responsible for 80% of content watched, optimized for engagement over quality</li>
+            <li>COMPAS recidivism algorithm (US) — predicted criminal re-offending and was found to be twice as likely to falsely flag Black defendants as high risk</li>
+            <li>TikTok's For You Page algorithm — opaque, powerful, and capable of making an unknown creator viral overnight</li>
+            <li>Google's search algorithm demoting "misinformation" — who decides what counts as misinformation?</li>
+          </ul>
+        </div>
+      </div>
+      <div class="diagram-panel">
+        <!-- Algorithm flowchart diagram with feedback loop -->
+        <svg viewBox="0 0 240 300" width="210" height="300">
+          <defs><marker id="ar2" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="#3b5bdb"/></marker>
+          <marker id="ar3" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="#e03572"/></marker></defs>
+          <!-- INPUT -->
+          <rect x="70" y="12" width="100" height="32" rx="6" fill="rgba(12,142,224,0.12)" stroke="#0c8ee0" stroke-width="1.5"/>
+          <text x="120" y="32" text-anchor="middle" font-size="10" fill="#1a1a2e" font-weight="700">Input / Data</text>
+          <line x1="120" y1="44" x2="120" y2="65" stroke="#3b5bdb" stroke-width="1.5" marker-end="url(#ar2)"/>
+          <!-- PROCESS -->
+          <rect x="60" y="65" width="120" height="32" rx="6" fill="rgba(59,91,219,0.12)" stroke="#3b5bdb" stroke-width="1.5"/>
+          <text x="120" y="85" text-anchor="middle" font-size="10" fill="#1a1a2e" font-weight="700">Process (Steps)</text>
+          <line x1="120" y1="97" x2="120" y2="118" stroke="#3b5bdb" stroke-width="1.5" marker-end="url(#ar2)"/>
+          <!-- CONDITION DIAMOND -->
+          <polygon points="120,118 160,148 120,178 80,148" fill="rgba(12,142,224,0.1)" stroke="#0c8ee0" stroke-width="1.5"/>
+          <text x="120" y="146" text-anchor="middle" font-size="9" fill="#1a1a2e">Condition</text>
+          <text x="120" y="157" text-anchor="middle" font-size="9" fill="#1a1a2e">met?</text>
+          <!-- YES -->
+          <line x1="120" y1="178" x2="120" y2="200" stroke="#0ca678" stroke-width="1.5" marker-end="url(#ar2)"/>
+          <text x="127" y="192" font-size="9" fill="#0ca678" font-weight="700">YES</text>
+          <!-- OUTPUT -->
+          <rect x="70" y="200" width="100" height="32" rx="6" fill="rgba(12,166,120,0.12)" stroke="#0ca678" stroke-width="1.5"/>
+          <text x="120" y="220" text-anchor="middle" font-size="10" fill="#1a1a2e" font-weight="700">Output / Result</text>
+          <!-- NO loop back -->
+          <line x1="160" y1="148" x2="210" y2="148" stroke="#e03572" stroke-width="1.5"/>
+          <text x="178" y="143" font-size="9" fill="#e03572" font-weight="700">NO</text>
+          <line x1="210" y1="148" x2="210" y2="81" stroke="#e03572" stroke-width="1.5"/>
+          <line x1="180" y1="81" x2="210" y2="81" stroke="#e03572" stroke-width="1.5" marker-end="url(#ar3)"/>
+          <text x="215" y="118" font-size="8" fill="#e03572">Loop back</text>
+          <!-- BIAS box -->
+          <rect x="15" y="200" width="48" height="40" rx="5" fill="rgba(224,53,114,0.1)" stroke="#e03572" stroke-width="1" stroke-dasharray="4,2"/>
+          <text x="39" y="217" text-anchor="middle" font-size="8" fill="#e03572">Bias</text>
+          <text x="39" y="229" text-anchor="middle" font-size="8" fill="#e03572">enters</text>
+          <text x="39" y="241" text-anchor="middle" font-size="8" fill="#e03572">here ↑</text>
+          <text x="120" y="260" text-anchor="middle" font-size="9" fill="#5c6880">Algorithm = precise instructions</text>
+          <text x="120" y="272" text-anchor="middle" font-size="9" fill="#5c6880">that a machine can follow</text>
+          <text x="120" y="284" text-anchor="middle" font-size="9" fill="#e03572">Bias in data = biased output</text>
+        </svg>
+        <p>Algorithms are logical, but not neutral — biased inputs or design choices produce unfair outcomes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 3.3 COMPUTERS ====== -->
+  <div class="tab-pane" id="tab-2">
+    <div class="topic-grid">
+      <div class="topic-left">
+        <h2>3.3 Computers</h2>
+        <p class="t-intro">A computer is a device that automatically processes data according to instructions. From room-sized mainframes to wearable sensors, five generations of computers have reshaped society — and new architectures (quantum, neuromorphic) are emerging.</p>
+        <ul class="bl">
+          <li><strong>Types:</strong> Mainframe, Server, Desktop PC, Laptop, Tablet, Mobile, Wearable, Embedded</li>
+          <li><strong>Hardware components:</strong> CPU (fetch-decode-execute), RAM, ROM, Storage, I/O devices, GPU, Sensors</li>
+          <li><strong>Software layers:</strong> Firmware → OS → Applications → User</li>
+          <li><strong>5 Generations:</strong> Vacuum tubes → Transistors → ICs → Microprocessors → AI chips</li>
+          <li><strong>Moore's Law:</strong> Transistor count doubles ~every 2 years; slowing since ~2015</li>
+          <li><strong>Emerging:</strong> Quantum computing, neuromorphic chips, photonic processors</li>
+          <li><strong>Dilemmas:</strong> E-waste, planned obsolescence, energy consumption, right to repair</li>
+        </ul>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem;">
+          <button class="reveal-btn" onclick="toggleR(this,'q-comp')">❓ Sample Questions</button>
+          <button class="reveal-btn" onclick="toggleR(this,'rle-comp')">🌍 Real-Life Examples</button>
+        </div>
+        <div class="rpanel q" id="q-comp">
+          <h4>Sample Questions</h4>
+          <ul>
+            <li>How has the miniaturization of computers changed everyday life and social interactions?</li>
+            <li>Will quantum computing make current encryption and digital security obsolete?</li>
+            <li>Who is responsible for the 53 million tonnes of e-waste generated globally each year?</li>
+            <li>To what extent is planned obsolescence an ethical issue for computer manufacturers?</li>
+          </ul>
+        </div>
+        <div class="rpanel rle" id="rle-comp">
+          <h4>Real-Life Examples</h4>
+          <ul>
+            <li>Apple Watch detecting irregular heartbeats (AFib) and alerting wearers — wearable computers saving lives</li>
+            <li>IBM's quantum computer with 1,000+ qubits (2023) solving optimization problems impossible on classical hardware</li>
+            <li>Right to Repair movement — Apple, John Deere and others face lawsuits over making repair artificially difficult</li>
+            <li>NVIDIA A100 GPU chip shortage (2023) limiting AI development globally — hardware as geopolitical bottleneck</li>
+          </ul>
+        </div>
+      </div>
+      <div class="diagram-panel">
+        <!-- Von Neumann Architecture -->
+        <svg viewBox="0 0 280 260" width="265" height="260">
+          <!-- Central CPU -->
+          <rect x="90" y="95" width="100" height="75" rx="8" fill="rgba(59,91,219,0.13)" stroke="#3b5bdb" stroke-width="2"/>
+          <text x="140" y="120" text-anchor="middle" font-size="10" fill="#3b5bdb" font-weight="800">CPU</text>
+          <rect x="100" y="127" width="38" height="22" rx="3" fill="rgba(59,91,219,0.1)" stroke="#3b5bdb" stroke-width="1"/>
+          <text x="119" y="142" text-anchor="middle" font-size="7.5" fill="#1a1a2e">Control</text>
+          <rect x="142" y="127" width="38" height="22" rx="3" fill="rgba(12,142,224,0.1)" stroke="#0c8ee0" stroke-width="1"/>
+          <text x="161" y="142" text-anchor="middle" font-size="7.5" fill="#1a1a2e">ALU</text>
+          <!-- Memory bus -->
+          <rect x="90" y="30" width="100" height="38" rx="6" fill="rgba(12,142,224,0.12)" stroke="#0c8ee0" stroke-width="1.5"/>
+          <text x="140" y="53" text-anchor="middle" font-size="10" fill="#0c8ee0" font-weight="700">Memory (RAM)</text>
+          <line x1="140" y1="68" x2="140" y2="95" stroke="#0c8ee0" stroke-width="2.5" stroke-dasharray="4,2"/>
+          <text x="147" y="85" font-size="8" fill="#0c8ee0">Data Bus</text>
+          <!-- Storage -->
+          <rect x="90" y="200" width="100" height="35" rx="6" fill="rgba(12,166,120,0.12)" stroke="#0ca678" stroke-width="1.5"/>
+          <text x="140" y="222" text-anchor="middle" font-size="10" fill="#0ca678" font-weight="700">Storage (SSD/HDD)</text>
+          <line x1="140" y1="170" x2="140" y2="200" stroke="#0ca678" stroke-width="2" stroke-dasharray="4,2"/>
+          <!-- Input -->
+          <rect x="8" y="115" width="70" height="35" rx="6" fill="rgba(224,53,114,0.1)" stroke="#e03572" stroke-width="1.5"/>
+          <text x="43" y="134" text-anchor="middle" font-size="8.5" fill="#e03572" font-weight="700">Input</text>
+          <text x="43" y="144" text-anchor="middle" font-size="7.5" fill="#5c6880">keyboard, mic, sensor</text>
+          <line x1="78" y1="132" x2="90" y2="132" stroke="#e03572" stroke-width="2" marker-end="url(#ar-e)"/>
+          <!-- Output -->
+          <rect x="202" y="115" width="70" height="35" rx="6" fill="rgba(217,119,6,0.1)" stroke="#d97706" stroke-width="1.5"/>
+          <text x="237" y="134" text-anchor="middle" font-size="8.5" fill="#d97706" font-weight="700">Output</text>
+          <text x="237" y="144" text-anchor="middle" font-size="7.5" fill="#5c6880">screen, speaker, printer</text>
+          <line x1="190" y1="132" x2="202" y2="132" stroke="#d97706" stroke-width="2" marker-end="url(#ar-d)"/>
+          <defs>
+            <marker id="ar-e" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="#e03572"/></marker>
+            <marker id="ar-d" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="#d97706"/></marker>
+          </defs>
+          <text x="140" y="250" text-anchor="middle" font-size="9" fill="#5c6880">Von Neumann Architecture</text>
+          <text x="140" y="260" text-anchor="middle" font-size="8.5" fill="#5c6880">CPU + Memory + Storage + I/O</text>
+        </svg>
+        <p>Every modern computer — from your phone to a supercomputer — is based on this architecture, invented in 1945.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 3.4 NETWORKS ====== -->
+  <div class="tab-pane" id="tab-3">
+    <div class="topic-grid">
+      <div class="topic-left">
+        <h2>3.4 Networks &amp; the Internet</h2>
+        <p class="t-intro">A network connects devices to share resources and data. The internet — a global network of networks — is the defining infrastructure of digital society. Understanding how it works reveals why some information flows freely and some doesn't.</p>
+        <ul class="bl">
+          <li><strong>Network types:</strong> PAN (personal), LAN (local), MAN (metro), WAN (wide/global)</li>
+          <li><strong>Key components:</strong> Client, Server, Router, Switch, Modem, Access Point</li>
+          <li><strong>Internet vs WWW:</strong> The internet is the physical infrastructure; the Web is a service on top</li>
+          <li><strong>Protocols:</strong> TCP/IP (data transport), HTTP/S (web), DNS (domain names), SMTP (email)</li>
+          <li><strong>Security:</strong> Encryption (HTTPS), VPN, Firewalls, Two-factor authentication</li>
+          <li><strong>Cloud computing:</strong> Storing/processing data on remote servers — convenience vs control</li>
+          <li><strong>Dilemmas:</strong> Surveillance, censorship, cybercrime, net neutrality, digital divide</li>
+        </ul>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem;">
+          <button class="reveal-btn" onclick="toggleR(this,'q-net')">❓ Sample Questions</button>
+          <button class="reveal-btn" onclick="toggleR(this,'rle-net')">🌍 Real-Life Examples</button>
+        </div>
+        <div class="rpanel q" id="q-net">
+          <h4>Sample Questions</h4>
+          <ul>
+            <li>Should access to the internet be considered a fundamental human right?</li>
+            <li>How does net neutrality affect who benefits from the internet — and who controls it?</li>
+            <li>To what extent does internet censorship by governments undermine human rights?</li>
+            <li>Are the benefits of cloud computing worth the loss of data sovereignty?</li>
+          </ul>
+        </div>
+        <div class="rpanel rle" id="rle-net">
+          <h4>Real-Life Examples</h4>
+          <ul>
+            <li>Myanmar government shutting down mobile internet during the 2021 military coup — using infrastructure as a tool of political control</li>
+            <li>WannaCry ransomware (2017) — infected 200,000+ computers in 150 countries, shutting down UK NHS hospitals</li>
+            <li>Starlink providing satellite internet to Ukraine during war and to remote Pacific island communities</li>
+            <li>Thailand's Computer Crimes Act — used to prosecute citizens for social media posts critical of the government</li>
+          </ul>
+        </div>
+      </div>
+      <div class="diagram-panel">
+        <!-- Internet layers diagram: physical → data link → internet → transport → application -->
+        <svg viewBox="0 0 260 260" width="245" height="260">
+          <!-- TCP/IP stack -->
+          <rect x="30" y="20" width="200" height="36" rx="6" fill="rgba(59,91,219,0.13)" stroke="#3b5bdb" stroke-width="1.5"/>
+          <text x="130" y="39" text-anchor="middle" font-size="10" fill="#3b5bdb" font-weight="700">Application Layer</text>
+          <text x="130" y="51" text-anchor="middle" font-size="8" fill="#5c6880">HTTP, HTTPS, SMTP, DNS, FTP</text>
+
+          <rect x="30" y="66" width="200" height="36" rx="6" fill="rgba(12,142,224,0.12)" stroke="#0c8ee0" stroke-width="1.5"/>
+          <text x="130" y="85" text-anchor="middle" font-size="10" fill="#0c8ee0" font-weight="700">Transport Layer</text>
+          <text x="130" y="97" text-anchor="middle" font-size="8" fill="#5c6880">TCP (reliable) / UDP (fast)</text>
+
+          <rect x="30" y="112" width="200" height="36" rx="6" fill="rgba(12,166,120,0.12)" stroke="#0ca678" stroke-width="1.5"/>
+          <text x="130" y="131" text-anchor="middle" font-size="10" fill="#0ca678" font-weight="700">Internet Layer</text>
+          <text x="130" y="143" text-anchor="middle" font-size="8" fill="#5c6880">IP addresses, routing, packets</text>
+
+          <rect x="30" y="158" width="200" height="36" rx="6" fill="rgba(224,53,114,0.1)" stroke="#e03572" stroke-width="1.5"/>
+          <text x="130" y="177" text-anchor="middle" font-size="10" fill="#e03572" font-weight="700">Network Access Layer</text>
+          <text x="130" y="189" text-anchor="middle" font-size="8" fill="#5c6880">Wi-Fi, Ethernet, cables, radio waves</text>
+
+          <!-- arrows between layers -->
+          <line x1="130" y1="56" x2="130" y2="66" stroke="#5c6880" stroke-width="1.2"/>
+          <line x1="130" y1="102" x2="130" y2="112" stroke="#5c6880" stroke-width="1.2"/>
+          <line x1="130" y1="148" x2="130" y2="158" stroke="#5c6880" stroke-width="1.2"/>
+
+          <text x="130" y="215" text-anchor="middle" font-size="9" fill="#5c6880">TCP/IP Model — 4 Layers</text>
+          <text x="130" y="226" text-anchor="middle" font-size="8.5" fill="#5c6880">Data travels DOWN to send, UP to receive</text>
+          <text x="130" y="238" text-anchor="middle" font-size="8.5" fill="#3b5bdb">Each layer wraps data in a new "envelope"</text>
+          <text x="130" y="250" text-anchor="middle" font-size="8" fill="#e03572">(called "encapsulation")</text>
+        </svg>
+        <p>The TCP/IP stack explains how a message typed on your phone reaches a server on another continent in milliseconds.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 3.5 MEDIA ====== -->
+  <div class="tab-pane" id="tab-4">
+    <div class="topic-grid">
+      <div class="topic-left">
+        <h2>3.5 Digital Media</h2>
+        <p class="t-intro">Digital media is the convergence of computing, communication and content. From memes to deepfakes, user-generated content to synthetic AI media, understanding how digital media works — and spreads — is essential for navigating information in the 21st century.</p>
+        <ul class="bl">
+          <li><strong>Types:</strong> Text, images, audio, video, interactive, gaming, podcasts, live streams</li>
+          <li><strong>Web 2.0:</strong> User-generated content; everyone is a publisher and broadcaster</li>
+          <li><strong>Immersive media:</strong> AR (Augmented Reality), VR (Virtual Reality), Mixed Reality (XR)</li>
+          <li><strong>AI-generated media:</strong> Deepfakes, synthetic voice, AI images and text</li>
+          <li><strong>Virality:</strong> How content spreads — algorithms, sharing behavior, emotional triggers</li>
+          <li><strong>Copyright &amp; IP:</strong> Creative Commons, DMCA, platform takedowns</li>
+          <li><strong>Dilemmas:</strong> Misinformation, addiction, filter bubbles, copyright, mental health</li>
+        </ul>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem;">
+          <button class="reveal-btn" onclick="toggleR(this,'q-media')">❓ Sample Questions</button>
+          <button class="reveal-btn" onclick="toggleR(this,'rle-media')">🌍 Real-Life Examples</button>
+        </div>
+        <div class="rpanel q" id="q-media">
+          <h4>Sample Questions</h4>
+          <ul>
+            <li>Should social media platforms be legally responsible for the spread of misinformation on their networks?</li>
+            <li>How do deepfakes threaten trust in digital media — and in democracy?</li>
+            <li>To what extent has social media replaced traditional journalism as a news source?</li>
+            <li>Is it ethical for news organizations to use AI to generate articles without disclosure?</li>
+          </ul>
+        </div>
+        <div class="rpanel rle" id="rle-media">
+          <h4>Real-Life Examples</h4>
+          <ul>
+            <li>Deepfake video of Ukrainian President Zelensky telling troops to surrender (2022) — shared widely before debunked</li>
+            <li>YouTube's Content ID system automatically removing music using copyright fingerprinting — creators fighting false claims</li>
+            <li>Facebook's internal research showing its algorithm recommended extremist groups to new users (leaked, 2021)</li>
+            <li>Thailand's Computer Crimes Act prosecuting citizens for social media shares deemed offensive to the monarchy</li>
+          </ul>
+        </div>
+      </div>
+      <div class="diagram-panel">
+        <!-- Media convergence + deepfake detection diagram -->
+        <svg viewBox="0 0 270 270" width="255" height="270">
+          <!-- Center: Digital Media -->
+          <circle cx="135" cy="120" r="42" fill="rgba(59,91,219,0.12)" stroke="#3b5bdb" stroke-width="2"/>
+          <text x="135" y="116" text-anchor="middle" font-size="10" fill="#3b5bdb" font-weight="800">Digital</text>
+          <text x="135" y="130" text-anchor="middle" font-size="10" fill="#3b5bdb" font-weight="800">Media</text>
+          <!-- Orbiting types -->
+          <circle cx="75" cy="55" r="28" fill="rgba(12,142,224,0.12)" stroke="#0c8ee0" stroke-width="1.5"/>
+          <text x="75" y="53" text-anchor="middle" font-size="9" fill="#0c8ee0" font-weight="700">Text &amp;</text>
+          <text x="75" y="65" text-anchor="middle" font-size="9" fill="#0c8ee0">Images</text>
+          <circle cx="195" cy="55" r="28" fill="rgba(12,166,120,0.12)" stroke="#0ca678" stroke-width="1.5"/>
+          <text x="195" y="53" text-anchor="middle" font-size="9" fill="#0ca678" font-weight="700">Audio &amp;</text>
+          <text x="195" y="65" text-anchor="middle" font-size="9" fill="#0ca678">Video</text>
+          <circle cx="55" cy="168" r="28" fill="rgba(224,53,114,0.1)" stroke="#e03572" stroke-width="1.5"/>
+          <text x="55" y="166" text-anchor="middle" font-size="9" fill="#e03572" font-weight="700">AR /</text>
+          <text x="55" y="178" text-anchor="middle" font-size="9" fill="#e03572">VR / XR</text>
+          <circle cx="215" cy="168" r="28" fill="rgba(217,119,6,0.1)" stroke="#d97706" stroke-width="1.5"/>
+          <text x="215" y="166" text-anchor="middle" font-size="9" fill="#d97706" font-weight="700">AI-Gen</text>
+          <text x="215" y="178" text-anchor="middle" font-size="9" fill="#d97706">Deepfakes</text>
+          <!-- Lines to center -->
+          <line x1="99" y1="73" x2="112" y2="89" stroke="#dce1ec" stroke-width="1.2"/>
+          <line x1="171" y1="73" x2="158" y2="89" stroke="#dce1ec" stroke-width="1.2"/>
+          <line x1="77" y1="144" x2="100" y2="139" stroke="#dce1ec" stroke-width="1.2"/>
+          <line x1="193" y1="144" x2="170" y2="139" stroke="#dce1ec" stroke-width="1.2"/>
+          <!-- Filter bubble annotation -->
+          <rect x="20" y="215" width="230" height="40" rx="6" fill="rgba(224,53,114,0.07)" stroke="#e03572" stroke-width="1" stroke-dasharray="4,2"/>
+          <text x="135" y="231" text-anchor="middle" font-size="8.5" fill="#e03572" font-weight="700">⚠️ Filter Bubble Risk</text>
+          <text x="135" y="244" text-anchor="middle" font-size="8" fill="#5c6880">Algorithms show you more of what you already like</text>
+          <text x="135" y="256" text-anchor="middle" font-size="8" fill="#5c6880">→ Narrowing your view of the world over time</text>
+        </svg>
+        <p>Digital media is not just text and images — it now includes synthetic AI-generated media that is indistinguishable from real.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 3.6 AI ====== -->
+  <div class="tab-pane" id="tab-5">
+    <div class="topic-grid">
+      <div class="topic-left">
+        <h2>3.6 Artificial Intelligence</h2>
+        <p class="t-intro">AI systems perform tasks that typically require human cognition — recognizing faces, translating languages, generating images and text. AI is both the most powerful and most contested technology of the current era.</p>
+        <ul class="bl">
+          <li><strong>Narrow AI:</strong> Does one specific task well (face recognition, chess, recommendation)</li>
+          <li><strong>General AI (AGI):</strong> Hypothetical AI that can do any intellectual task — does not yet exist</li>
+          <li><strong>Machine Learning:</strong> Systems that learn from data, not explicit rules</li>
+          <li><strong>Types of ML:</strong> Supervised, Unsupervised, Reinforcement Learning</li>
+          <li><strong>Deep Learning:</strong> Neural networks with many layers — powers LLMs, image AI</li>
+          <li><strong>The Turing Test:</strong> Can a machine convince a human it is human? (Alan Turing, 1950)</li>
+          <li><strong>Dilemmas:</strong> Bias, opacity, job displacement, autonomous weapons, AGI risk</li>
+        </ul>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem;">
+          <button class="reveal-btn" onclick="toggleR(this,'q-ai')">❓ Sample Questions</button>
+          <button class="reveal-btn" onclick="toggleR(this,'rle-ai')">🌍 Real-Life Examples</button>
+        </div>
+        <div class="rpanel q" id="q-ai">
+          <h4>Sample Questions</h4>
+          <ul>
+            <li>To what extent should AI systems be used in medical diagnosis — and who is accountable when they are wrong?</li>
+            <li>Will AI create more jobs than it destroys, or is this time different from previous industrial revolutions?</li>
+            <li>Should the development of Artificial General Intelligence (AGI) be paused or regulated internationally?</li>
+            <li>How do biases in AI training data reflect and amplify existing social inequalities?</li>
+          </ul>
+        </div>
+        <div class="rpanel rle" id="rle-ai">
+          <h4>Real-Life Examples</h4>
+          <ul>
+            <li>ChatGPT reaching 100 million users in 2 months (2023) — the fastest-growing consumer application in history</li>
+            <li>Amazon scrapping its AI hiring tool after it was found to systematically downrank women's CVs (2018)</li>
+            <li>Google's DeepMind AlphaFold solving the protein folding problem — a 50-year scientific challenge — in 2020</li>
+            <li>EU Artificial Intelligence Act (2024) — first major law classifying AI by risk and imposing legal obligations on developers</li>
+          </ul>
+        </div>
+      </div>
+      <div class="diagram-panel">
+        <!-- Neural network + ML types -->
+        <svg viewBox="0 0 275 270" width="260" height="270">
+          <!-- Input layer -->
+          <circle cx="35" cy="60" r="12" fill="rgba(12,142,224,0.15)" stroke="#0c8ee0" stroke-width="1.5"/>
+          <circle cx="35" cy="100" r="12" fill="rgba(12,142,224,0.15)" stroke="#0c8ee0" stroke-width="1.5"/>
+          <circle cx="35" cy="140" r="12" fill="rgba(12,142,224,0.15)" stroke="#0c8ee0" stroke-width="1.5"/>
+          <circle cx="35" cy="180" r="12" fill="rgba(12,142,224,0.15)" stroke="#0c8ee0" stroke-width="1.5"/>
+          <text x="35" y="205" text-anchor="middle" font-size="8" fill="#0c8ee0">Input</text>
+          <!-- Hidden 1 -->
+          <circle cx="105" cy="50" r="12" fill="rgba(59,91,219,0.15)" stroke="#3b5bdb" stroke-width="1.5"/>
+          <circle cx="105" cy="88" r="12" fill="rgba(59,91,219,0.15)" stroke="#3b5bdb" stroke-width="1.5"/>
+          <circle cx="105" cy="126" r="12" fill="rgba(59,91,219,0.15)" stroke="#3b5bdb" stroke-width="1.5"/>
+          <circle cx="105" cy="164" r="12" fill="rgba(59,91,219,0.15)" stroke="#3b5bdb" stroke-width="1.5"/>
+          <circle cx="105" cy="195" r="12" fill="rgba(59,91,219,0.15)" stroke="#3b5bdb" stroke-width="1.5"/>
+          <text x="105" y="218" text-anchor="middle" font-size="8" fill="#3b5bdb">Hidden</text>
+          <!-- Hidden 2 -->
+          <circle cx="175" cy="65" r="12" fill="rgba(59,91,219,0.12)" stroke="#3b5bdb" stroke-width="1.5"/>
+          <circle cx="175" cy="105" r="12" fill="rgba(59,91,219,0.12)" stroke="#3b5bdb" stroke-width="1.5"/>
+          <circle cx="175" cy="145" r="12" fill="rgba(59,91,219,0.12)" stroke="#3b5bdb" stroke-width="1.5"/>
+          <circle cx="175" cy="185" r="12" fill="rgba(59,91,219,0.12)" stroke="#3b5bdb" stroke-width="1.5"/>
+          <!-- Output -->
+          <circle cx="245" cy="95" r="14" fill="rgba(12,166,120,0.15)" stroke="#0ca678" stroke-width="1.5"/>
+          <circle cx="245" cy="145" r="14" fill="rgba(12,166,120,0.15)" stroke="#0ca678" stroke-width="1.5"/>
+          <text x="245" y="175" text-anchor="middle" font-size="8" fill="#0ca678">Output</text>
+          <!-- Connections (sample) -->
+          <line x1="47" y1="60" x2="93" y2="50" stroke="#dce1ec" stroke-width=".8"/>
+          <line x1="47" y1="60" x2="93" y2="88" stroke="#dce1ec" stroke-width=".8"/>
+          <line x1="47" y1="100" x2="93" y2="88" stroke="#dce1ec" stroke-width=".8"/>
+          <line x1="47" y1="100" x2="93" y2="126" stroke="#dce1ec" stroke-width=".8"/>
+          <line x1="47" y1="140" x2="93" y2="126" stroke="#dce1ec" stroke-width=".8"/>
+          <line x1="47" y1="140" x2="93" y2="164" stroke="#dce1ec" stroke-width=".8"/>
+          <line x1="47" y1="180" x2="93" y2="164" stroke="#dce1ec" stroke-width=".8"/>
+          <line x1="47" y1="180" x2="93" y2="195" stroke="#dce1ec" stroke-width=".8"/>
+          <line x1="117" y1="50" x2="163" y2="65" stroke="#dce1ec" stroke-width=".8"/>
+          <line x1="117" y1="50" x2="163" y2="105" stroke="#dce1ec" stroke-width=".8"/>
+          <line x1="117" y1="88" x2="163" y2="65" stroke="#dce1ec" stroke-width=".8"/>
+          <line x1="117" y1="126" x2="163" y2="105" stroke="#dce1ec" stroke-width=".8"/>
+          <line x1="117" y1="126" x2="163" y2="145" stroke="#dce1ec" stroke-width=".8"/>
+          <line x1="117" y1="164" x2="163" y2="145" stroke="#dce1ec" stroke-width=".8"/>
+          <line x1="117" y1="164" x2="163" y2="185" stroke="#dce1ec" stroke-width=".8"/>
+          <line x1="117" y1="195" x2="163" y2="185" stroke="#dce1ec" stroke-width=".8"/>
+          <line x1="187" y1="65" x2="231" y2="95" stroke="#3b5bdb" stroke-width="1"/>
+          <line x1="187" y1="105" x2="231" y2="95" stroke="#3b5bdb" stroke-width="1"/>
+          <line x1="187" y1="105" x2="231" y2="145" stroke="#3b5bdb" stroke-width="1"/>
+          <line x1="187" y1="145" x2="231" y2="145" stroke="#3b5bdb" stroke-width="1"/>
+          <line x1="187" y1="185" x2="231" y2="145" stroke="#3b5bdb" stroke-width="1"/>
+          <text x="137" y="235" text-anchor="middle" font-size="9" fill="#5c6880">Deep Neural Network</text>
+          <text x="137" y="247" text-anchor="middle" font-size="8.5" fill="#5c6880">Learns patterns from millions of examples</text>
+          <text x="137" y="259" text-anchor="middle" font-size="8" fill="#3b5bdb">Powers: ChatGPT, image recognition, translation</text>
+        </svg>
+        <p>A deep neural network has multiple hidden layers — each learns more abstract features from the data.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 3.7 ROBOTS ====== -->
+  <div class="tab-pane" id="tab-6">
+    <div class="topic-grid">
+      <div class="topic-left">
+        <h2>3.7 Robots &amp; Autonomous Technologies</h2>
+        <p class="t-intro">Robots are physical systems that sense their environment, process information, and take action with some degree of autonomy. From factory arms to self-driving cars, autonomous technologies are reshaping labor, safety and our understanding of agency.</p>
+        <ul class="bl">
+          <li><strong>Types:</strong> Industrial, Service, Social, Medical, Military, Autonomous vehicles, Drones</li>
+          <li><strong>Core capabilities:</strong> Sensing (cameras, LiDAR, microphones), Reasoning (AI), Acting (motors, effectors)</li>
+          <li><strong>IoT:</strong> Everyday objects (fridges, doorbells, thermostats) connected and sending data</li>
+          <li><strong>Levels of autonomy:</strong> Remote-controlled → Assisted → Semi-autonomous → Fully autonomous</li>
+          <li><strong>The Uncanny Valley:</strong> Robots that look almost human cause discomfort — relevant for social robots</li>
+          <li><strong>Robot rights:</strong> Emerging philosophical debate — do autonomous systems deserve moral consideration?</li>
+          <li><strong>Dilemmas:</strong> Job displacement, liability, military use, surveillance, dependency</li>
+        </ul>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem;">
+          <button class="reveal-btn" onclick="toggleR(this,'q-robot')">❓ Sample Questions</button>
+          <button class="reveal-btn" onclick="toggleR(this,'rle-robot')">🌍 Real-Life Examples</button>
+        </div>
+        <div class="rpanel q" id="q-robot">
+          <h4>Sample Questions</h4>
+          <ul>
+            <li>Should self-driving cars be programmed to sacrifice the driver to save a greater number of pedestrians in an unavoidable crash? Who decides?</li>
+            <li>To what extent do social robots reduce loneliness in elderly care — or do they raise ethical concerns about replacing human connection?</li>
+            <li>Who should be legally responsible if an autonomous vehicle kills a pedestrian — the manufacturer, the owner, or the AI system?</li>
+            <li>Does the use of autonomous drones in warfare change the ethics of war — by making killing more distant and easier?</li>
+          </ul>
+        </div>
+        <div class="rpanel rle" id="rle-robot">
+          <h4>Real-Life Examples</h4>
+          <ul>
+            <li>Waymo's self-driving taxis operating commercially in San Francisco and Phoenix — real crashes and near-misses are now happening</li>
+            <li>Boston Dynamics' Spot robot deployed by NYPD for surveillance — discontinued after public outcry about robot policing</li>
+            <li>Amazon's 750,000+ warehouse robots reducing human roles while the company simultaneously hires more human workers (for different tasks)</li>
+            <li>PARO robotic seal used in Japanese elderly care homes to reduce dementia patients' anxiety — effective, but controversial</li>
+          </ul>
+        </div>
+      </div>
+      <div class="diagram-panel">
+        <!-- Robot autonomy spectrum + sense-plan-act loop -->
+        <svg viewBox="0 0 270 275" width="255" height="275">
+          <!-- Sense-Plan-Act cycle -->
+          <circle cx="135" cy="115" r="80" fill="none" stroke="#dce1ec" stroke-width="1.2" stroke-dasharray="6,3"/>
+          <!-- SENSE -->
+          <rect x="75" y="25" width="120" height="35" rx="8" fill="rgba(12,142,224,0.13)" stroke="#0c8ee0" stroke-width="1.8"/>
+          <text x="135" y="44" text-anchor="middle" font-size="10.5" fill="#0c8ee0" font-weight="800">👁 SENSE</text>
+          <text x="135" y="55" text-anchor="middle" font-size="8" fill="#5c6880">cameras · LiDAR · mic · touch</text>
+          <!-- PLAN -->
+          <rect x="170" y="110" width="100" height="35" rx="8" fill="rgba(59,91,219,0.13)" stroke="#3b5bdb" stroke-width="1.8"/>
+          <text x="220" y="129" text-anchor="middle" font-size="10.5" fill="#3b5bdb" font-weight="800">🧠 PLAN</text>
+          <text x="220" y="140" text-anchor="middle" font-size="8" fill="#5c6880">AI · algorithms · decision</text>
+          <!-- ACT -->
+          <rect x="0" y="110" width="100" height="35" rx="8" fill="rgba(12,166,120,0.13)" stroke="#0ca678" stroke-width="1.8"/>
+          <text x="50" y="129" text-anchor="middle" font-size="10.5" fill="#0ca678" font-weight="800">🦾 ACT</text>
+          <text x="50" y="140" text-anchor="middle" font-size="8" fill="#5c6880">motors · grippers · wheels</text>
+          <!-- Arrows -->
+          <path d="M 195 60 Q 230 80 220 110" fill="none" stroke="#3b5bdb" stroke-width="2" marker-end="url(#rbot-ar)"/>
+          <path d="M 170 145 Q 130 175 100 145" fill="none" stroke="#0ca678" stroke-width="2" marker-end="url(#rbot-ar2)"/>
+          <path d="M 50 110 Q 60 70 75 60" fill="none" stroke="#0c8ee0" stroke-width="2" marker-end="url(#rbot-ar3)"/>
+          <defs>
+            <marker id="rbot-ar" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="#3b5bdb"/></marker>
+            <marker id="rbot-ar2" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="#0ca678"/></marker>
+            <marker id="rbot-ar3" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="#0c8ee0"/></marker>
+          </defs>
+          <!-- Autonomy scale -->
+          <rect x="10" y="168" width="250" height="12" rx="6" fill="var(--surface2)" stroke="#dce1ec" stroke-width="1"/>
+          <rect x="10" y="168" width="250" height="12" rx="6" fill="url(#autoGrad)"/>
+          <defs><linearGradient id="autoGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0c8ee0"/><stop offset="100%" stop-color="#3b5bdb"/></linearGradient></defs>
+          <text x="10" y="196" font-size="7.5" fill="#0c8ee0">Remote</text>
+          <text x="75" y="196" font-size="7.5" fill="#0c8ee0">Assisted</text>
+          <text x="145" y="196" font-size="7.5" fill="#3b5bdb">Semi-auto</text>
+          <text x="218" y="196" font-size="7.5" fill="#3b5bdb">Full auto</text>
+          <text x="135" y="215" text-anchor="middle" font-size="9" fill="#5c6880">Sense → Plan → Act Loop</text>
+          <text x="135" y="227" text-anchor="middle" font-size="8.5" fill="#5c6880">All autonomous systems repeat this cycle</text>
+          <text x="135" y="240" text-anchor="middle" font-size="8.5" fill="#5c6880">The faster the loop, the more "autonomous" the robot</text>
+          <text x="135" y="255" text-anchor="middle" font-size="8" fill="#e03572">Key ethical question: who is responsible</text>
+          <text x="135" y="267" text-anchor="middle" font-size="8" fill="#e03572">when an autonomous decision causes harm?</text>
+        </svg>
+        <p>All robots — from a Roomba to a self-driving car — follow the same Sense → Plan → Act cycle, at different speeds and with different levels of human oversight.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="nav-bottom">
+  <a href="03_concepts.html" class="btn-nav">← 03 Concepts</a>
+  <a href="05_contexts.html" class="btn-nav">05 Contexts →</a>
+</div>
+<footer><p>IB Digital Society · 04 Content Topics · <a href="index.html">Back to Home</a></p></footer>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+function switchTab(i){
+  document.querySelectorAll('.tab-pane').forEach((p,j)=>p.classList.toggle('active',j===i));
+  document.querySelectorAll('.tab-btn').forEach((b,j)=>b.classList.toggle('active',j===i));
+}
+function toggleR(btn,id){
+  const p=document.getElementById(id);
+  const open=p.classList.contains('open');
+  // close siblings in same row
+  const row=btn.closest('.topic-left');
+  row.querySelectorAll('.rpanel').forEach(x=>x.classList.remove('open'));
+  if(!open)p.classList.add('open');
+}
+</script>
+</body>
+</html>
